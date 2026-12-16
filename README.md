@@ -13,6 +13,7 @@ This repository preserves conversation evidence and will become the consolidated
 - [Recovered index blocks](reconciliation/ultimate-index/RECOVERED_BLOCKS.md) — 23 historical governance/concept blocks and 12 narrative artifacts, pinned to source nodes.
 - [Server mod concept and contract reconciliation](reconciliation/mod-ecosystem/) — 17 dedicated conversations, including CSA, PEF, Unified Races / Classes, Cata Races, IBS, ABG, and optional authority, explanation, telemetry, UI and transport concepts.
 - [Addon reconciliation](reconciliation/addons/) — four conversations; ExosAddons charter, ExosInsight, and both MyGrid histories with 98 fenced artifacts plus directly pasted Core.lua.
+- [Operational conversation reconciliation](reconciliation/operational/) — historical realm builds, AHBot/derived realms, launcher and control-plane development, source variant comparison, historical file-creation payloads and sanitized recovery records.
 - [Project status](PROJECT_STATUS.md).
 
 Original repositories remain independent evidence sources:

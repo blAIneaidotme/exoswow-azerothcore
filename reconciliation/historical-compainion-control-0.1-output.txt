@@ -1,0 +1,252 @@
+local ADDON_NAME = ...
+local PANEL_WIDTH = 230
+local PANEL_HEIGHT = 112
+
+local panel
+
+local function Print(message)
+    DEFAULT_CHAT_FRAME:AddMessage("|cff7f5af0blAIne compAInion:|r " .. message)
+end
+
+local function EnsureDatabase()
+    if type(blAIneCompAInionControlDB) ~= "table" then
+        blAIneCompAInionControlDB = {}
+    end
+
+    if blAIneCompAInionControlDB.visible == nil then
+        blAIneCompAInionControlDB.visible = true
+    end
+end
+
+local function SavePosition()
+    local point, _, relativePoint, xOffset, yOffset = panel:GetPoint(1)
+
+    blAIneCompAInionControlDB.point = point or "CENTER"
+    blAIneCompAInionControlDB.relativePoint = relativePoint or point or "CENTER"
+    blAIneCompAInionControlDB.xOffset = xOffset or 0
+    blAIneCompAInionControlDB.yOffset = yOffset or 0
+end
+
+local function RestorePosition()
+    panel:ClearAllPoints()
+    panel:SetPoint(
+        blAIneCompAInionControlDB.point or "CENTER",
+        UIParent,
+        blAIneCompAInionControlDB.relativePoint or "CENTER",
+        blAIneCompAInionControlDB.xOffset or 0,
+        blAIneCompAInionControlDB.yOffset or 0
+    )
+end
+
+local function SetPanelVisible(visible)
+    blAIneCompAInionControlDB.visible = visible
+
+    if visible then
+        panel:Show()
+    else
+        panel:Hide()
+    end
+end
+
+local function SendCompAInionCommand(command, action)
+    SendChatMessage(command, "SAY")
+    Print(action .. " command sent.")
+end
+
+local function CreateActionButton(parent, text, xOffset, command, action)
+    local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+    button:SetSize(94, 28)
+    button:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT", xOffset, 18)
+    button:SetText(text)
+    button:SetScript("OnClick", function()
+        SendCompAInionCommand(command, action)
+    end)
+    return button
+end
+
+local function CreatePanel()
+    panel = CreateFrame("Frame", "blAIneCompAInionControlPanel", UIParent)
+    panel:SetSize(PANEL_WIDTH, PANEL_HEIGHT)
+    panel:SetFrameStrata("DIALOG")
+    panel:SetClampedToScreen(true)
+    panel:SetMovable(true)
+    panel:EnableMouse(true)
+    panel:RegisterForDrag("LeftButton")
+    panel:SetBackdrop({
+        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+        tile = true,
+        tileSize = 32,
+        edgeSize = 32,
+        insets = {
+            left = 11,
+            right = 12,
+            top = 12,
+            bottom = 11,
+        },
+    })
+
+    panel:SetScript("OnDragStart", function(self)
+        self:StartMoving()
+    end)
+
+    panel:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        SavePosition()
+    end)
+
+    local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    title:SetPoint("TOP", panel, "TOP", 0, -17)
+    title:SetText("blAIne compAInion")
+
+    local subtitle = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    subtitle:SetPoint("TOP", title, "BOTTOM", 0, -5)
+    subtitle:SetText("Companion controls")
+
+    local closeButton = CreateFrame(
+        "Button",
+        "blAIneCompAInionControlCloseButton",
+        panel,
+        "UIPanelCloseButton"
+    )
+    closeButton:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -4, -4)
+    closeButton:SetScript("OnClick", function()
+        SetPanelVisible(false)
+    end)
+
+    CreateActionButton(panel, "Summon", 17, ".cs", "Summon")
+    CreateActionButton(panel, "Dismiss", 119, ".cd", "Dismiss")
+
+    RestorePosition()
+end
+
+local function ResetPanel()
+    blAIneCompAInionControlDB.point = "CENTER"
+    blAIneCompAInionControlDB.relativePoint = "CENTER"
+    blAIneCompAInionControlDB.xOffset = 0
+    blAIneCompAInionControlDB.yOffset = 0
+    RestorePosition()
+    SetPanelVisible(true)
+    Print("panel position reset.")
+end
+
+local function HandleSlashCommand(message)
+    local command = string.lower(string.match(message or "", "^%s*(.-)%s*$"))
+
+    if command == "" or command == "toggle" then
+        SetPanelVisible(not panel:IsShown())
+    elseif command == "show" then
+        SetPanelVisible(true)
+    elseif command == "hide" then
+        SetPanelVisible(false)
+    elseif command == "reset" then
+        ResetPanel()
+    elseif command == "summon" then
+        SendCompAInionCommand(".cs", "Summon")
+    elseif command == "dismiss" then
+        SendCompAInionCommand(".cd", "Dismiss")
+    else
+        Print("commands: /cai, /cai show, /cai hide, /cai reset, /cai summon, /cai dismiss")
+    end
+end
+
+local eventFrame = CreateFrame("Frame")
+eventFrame:RegisterEvent("PLAYER_LOGIN")
+eventFrame:SetScript("OnEvent", function()
+    EnsureDatabase()
+    CreatePanel()
+
+    SLASH_BLAINECOMPAINIONCONTROL1 = "/cai"
+    SlashCmdList.BLAINECOMPAINIONCONTROL = HandleSlashCommand
+
+    SetPanelVisible(blAIneCompAInionControlDB.visible)
+end)
+
+## Interface: 30300
+## Title: blAIne compAInion Control
+## Notes: Simple summon and dismiss controls for blAIne-compAInion.
+## Author: Blaine Smith
+## Version: 0.1.0
+## SavedVariables: blAIneCompAInionControlDB
+
+Core.lua
+# blAIne compAInion Control
+
+An in-game control panel for the
+[blAIne-compAInion](https://github.com/blainesmith33/mod-compainion)
+AzerothCore module.
+
+Version 0.1.0 targets the World of Warcraft 3.3.5a client and provides:
+
+- A compact, draggable control panel
+- **Summon** and **Dismiss** buttons
+- Persistent panel position and visibility
+- `/cai` slash commands
+
+The addon uses the server module's existing `.cs` and `.cd` commands. It does
+not display companion status because milestone 0.1 has no authoritative
+server-to-addon status protocol.
+
+## Installation
+
+1. Copy the `blAIne_compAInion_Control` folder into:
+   `World of Warcraft/Interface/AddOns/`
+2. Confirm this file exists:
+   `Interface/AddOns/blAIne_compAInion_Control/blAIne_compAInion_Control.toc`
+3. Start the WoW 3.3.5a client.
+4. On the character-selection screen, open **AddOns** and make sure
+   **blAIne compAInion Control** is enabled.
+
+## Controls
+
+- Click **Summon** to send `.cs`.
+- Click **Dismiss** to send `.cd`.
+- Drag the panel by holding the left mouse button anywhere on its background.
+- Click the close button or use `/cai hide` to hide the panel.
+
+## Slash commands
+
+- `/cai` or `/cai toggle` — toggle the panel
+- `/cai show` — show the panel
+- `/cai hide` — hide the panel
+- `/cai reset` — center and show the panel
+- `/cai summon` — send `.cs`
+- `/cai dismiss` — send `.cd`
+
+## Compatibility
+
+- World of Warcraft 3.3.5a
+- AzerothCore with `mod-compainion`
+- Server commands `.cs` and `.cd`
+
+## License
+
+MIT
+*.zip
+.DS_Store
+MIT License
+
+Copyright (c) 2026 Blaine Smith
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+.git: directory
+total 4
+dr-xr-xr-x 2 root root   40 Jul 29 11:11 .
+drwxr-xr-x 6 root root 4096 Jul 29 11:11 ..
+fatal: not a git repository (or any of the parent directories): .git

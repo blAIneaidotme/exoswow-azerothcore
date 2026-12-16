@@ -1,0 +1,278 @@
+# Historical artifact — sanitized derivative
+# Source conversation: 6a5ab32a-0730-83e8-9988-f74067eec891; raw tool request node: 822635e7-c61c-4d1f-81a3-a2bac0966ca7
+# Original payload 8119 characters; local paths withheld; not executable as delivered.
+
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+ROOT=[local-project-path]
+PARENT_SOURCE="$ROOT/repositories/derived/azerothcore-wotlk-vanilla"
+PARENT_RUNTIME="$ROOT/linux/runtime/vanilla-wotlk"
+DATABASE=blaine-ac-vanilla-wotlk-database
+
+FF_REMOTE=https://github.com/gitdalisar/mod-Faction-Free.git
+FF_PIN=14c62fee2f97df3bb52b3ac5ffcc5686ec05a2fa
+ALE_REMOTE=https://github.com/azerothcore/mod-ale.git
+
+CURRENT_CPP="$PARENT_SOURCE/src/server/game/Entities/Player/PlayerUpdates.cpp"
+
+fail() {
+    printf '\nERROR: %s\n' "$1" >&2
+    exit 1
+}
+
+TMP="$(mktemp -d /tmp/faction-free-audit.XXXXXX)"
+trap 'rm -rf "$TMP"' EXIT
+
+FF="$TMP/mod-Faction-Free"
+DIFF_FILE="$TMP/PlayerUpdates.diff"
+
+printf '\n== Verify Vanilla WotLK parent ==\n'
+
+[[ -d "$PARENT_SOURCE/.git" ]] ||
+    fail "Missing parent source: $PARENT_SOURCE"
+
+[[ -f "$CURRENT_CPP" ]] ||
+    fail "Missing current PlayerUpdates.cpp: $CURRENT_CPP"
+
+[local-home-path] inspect "$DATABASE" >/dev/null 2>&1 ||
+    fail "Vanilla database container is missing: $DATABASE"
+
+printf 'Core commit: '
+git -C "$PARENT_SOURCE" rev-parse HEAD
+
+printf 'Core status:\n'
+git -C "$PARENT_SOURCE" status --short || true
+
+printf '\n== Clone exact Faction Free revision ==\n'
+
+git clone --quiet "$FF_REMOTE" "$FF"
+git -C "$FF" checkout --quiet --detach "$FF_PIN"
+
+ACTUAL_PIN="$(git -C "$FF" rev-parse HEAD)"
+[[ "$ACTUAL_PIN" == "$FF_PIN" ]] ||
+    fail "Faction Free pin mismatch: $ACTUAL_PIN"
+
+printf 'Remote: '
+git -C "$FF" remote get-url origin
+printf 'Commit: '
+git -C "$FF" rev-parse HEAD
+
+printf '\n== Installation instructions ==\n'
+if [[ -f "$FF/README.md" ]]; then
+    sed -n '1,260p' "$FF/README.md"
+else
+    echo 'README.md is missing.'
+fi
+
+printf '\n== PlayerUpdates.cpp compatibility surface ==\n'
+
+FF_CPP="$(find "$FF" -type f -name PlayerUpdates.cpp -print -quit)"
+
+[[ -n "$FF_CPP" && -f "$FF_CPP" ]] ||
+    fail 'Faction Free PlayerUpdates.cpp is missing'
+
+printf 'Current core file: %s\n' "$CURRENT_CPP"
+printf 'Faction Free file: %s\n' "$FF_CPP"
+
+sha256sum "$CURRENT_CPP" "$FF_CPP"
+
+set +e
+diff -u \
+    --label current-core/PlayerUpdates.cpp \
+    --label faction-free/PlayerUpdates.cpp \
+    "$CURRENT_CPP" \
+    "$FF_CPP" > "$DIFF_FILE"
+DIFF_STATUS=$?
+set -e
+
+case "$DIFF_STATUS" in
+    0) echo 'Files are identical.' ;;
+    1) echo 'Files differ.' ;;
+    *) fail "diff failed with status $DIFF_STATUS" ;;
+esac
+
+printf 'Current lines:      '
+wc -l < "$CURRENT_CPP"
+printf 'Faction Free lines: '
+wc -l < "$FF_CPP"
+printf 'Diff lines:         '
+wc -l < "$DIFF_FILE"
+
+printf '\nChanged function regions:\n'
+grep '^@@' "$DIFF_FILE" | head -n 100 || true
+
+printf '\nFaction-related added/removed lines:\n'
+grep -Ei \
+    '^[+-].*(faction|reputation|language|hostile|friendly|pvp|mount|quest|item)' \
+    "$DIFF_FILE" |
+    head -n 200 || true
+
+printf '\nFirst 260 lines of structural diff:\n'
+sed -n '1,260p' "$DIFF_FILE"
+
+printf '\n== Current official Lua engine revision ==\n'
+git ls-remote "$ALE_REMOTE" HEAD refs/heads/master refs/heads/main || true
+
+printf '\n== Lua API calls used by Faction Free ==\n'
+if [[ -d "$FF/lua" ]]; then
+    grep -RhoE \
+        '\b(Register[A-Za-z]+Event|CreateLuaEvent|PerformIngameSpawn|[A-Za-z]+:[A-Za-z][A-Za-z0-9_]*)\b' \
+        "$FF/lua" |
+        sort -u || true
+else
+    echo 'No lua directory found.'
+fi
+
+printf '\n== Faction Free asset inventory ==\n'
+find "$FF" \
+    -type f \
+    -not -path '*/.git/*' \
+    -printf '%10s  %P\n' |
+    sort -k2
+
+printf '\n== MPQ verification ==\n'
+mapfile -d '' MPQS < <(
+    find "$FF" -type f -iname '*.mpq' -print0
+)
+
+if ((${#MPQS[@]} == 0)); then
+    echo 'No MPQ file found in the pinned repository.'
+else
+    for MPQ in "${MPQS[@]}"; do
+        file "$MPQ"
+        sha256sum "$MPQ"
+    done
+fi
+
+printf '\n== Replacement DBC comparison ==\n'
+for DBC in Achievement.dbc Faction.dbc FactionTemplate.dbc; do
+    FF_DBC="$FF/dbc/$DBC"
+    LIVE_DBC="$PARENT_RUNTIME/data/dbc/$DBC"
+
+    printf '\n-- %s --\n' "$DBC"
+
+    [[ -f "$FF_DBC" ]] ||
+        fail "Faction Free DBC is missing: $FF_DBC"
+
+    if [[ -f "$LIVE_DBC" ]]; then
+        sha256sum "$LIVE_DBC" "$FF_DBC"
+        stat -c '%s bytes  %n' "$LIVE_DBC" "$FF_DBC"
+    else
+        echo "Parent runtime DBC not found at: $LIVE_DBC"
+        stat -c '%s bytes  %n' "$FF_DBC"
+    fi
+done
+
+printf '\n== Included SQL summary ==\n'
+find "$FF/sql" -type f -name '*.sql' -print | sort |
+while IFS= read -r SQL; do
+    printf '\n-- %s --\n' "${SQL#"$FF/"}"
+    wc -l "$SQL"
+    printf 'Referenced tables:\n'
+    grep -Eio \
+        '(INSERT[[:space:]]+INTO|UPDATE|DELETE[[:space:]]+FROM)[[:space:]]+`?[A-Za-z0-9_]+' \
+        "$SQL" |
+        sed -E 's/.*[[:space:]]+`?//' |
+        sort -u || true
+    printf 'Large numeric identifiers:\n'
+    grep -Eo '\b[0-9]{6,}\b' "$SQL" |
+        sort -nu |
+        paste -sd, - || true
+done
+
+printf '\n== Live database broad collision audit ==\n'
+[local-home-path] exec "$DATABASE" \
+    sh -lc 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -Nse "
+        SELECT '\''creature_template 500000-500999'\'', COUNT(*)
+          FROM acore_world.creature_template
+         WHERE entry BETWEEN 500000 AND 500999;
+
+        SELECT '\''gameobject_template 500000-500999'\'', COUNT(*)
+          FROM acore_world.gameobject_template
+         WHERE entry BETWEEN 500000 AND 500999;
+
+        SELECT '\''broadcast_text 500000-500999'\'', COUNT(*)
+          FROM acore_world.broadcast_text
+         WHERE ID BETWEEN 500000 AND 500999;
+
+        SELECT '\''npc_text 500000-500999'\'', COUNT(*)
+          FROM acore_world.npc_text
+         WHERE ID BETWEEN 500000 AND 500999;
+
+        SELECT '\''creature GUID 5000000-5000999'\'', COUNT(*)
+          FROM acore_world.creature
+         WHERE guid BETWEEN 5000000 AND 5000999;
+
+        SELECT '\''gameobject GUID 5000000-5000999'\'', COUNT(*)
+          FROM acore_world.gameobject
+         WHERE guid BETWEEN 5000000 AND 5000999;
+    "' || echo 'Database collision query failed; review schema/table names manually.'
+
+printf '\n== Exact rows in broad reserved ranges ==\n'
+[local-home-path] exec "$DATABASE" \
+    sh -lc 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -Nse "
+        SELECT '\''creature_template'\'', entry
+          FROM acore_world.creature_template
+         WHERE entry BETWEEN 500000 AND 500999
+         ORDER BY entry;
+
+        SELECT '\''gameobject_template'\'', entry
+          FROM acore_world.gameobject_template
+         WHERE entry BETWEEN 500000 AND 500999
+         ORDER BY entry;
+
+        SELECT '\''broadcast_text'\'', ID
+          FROM acore_world.broadcast_text
+         WHERE ID BETWEEN 500000 AND 500999
+         ORDER BY ID;
+
+        SELECT '\''npc_text'\'', ID
+          FROM acore_world.npc_text
+         WHERE ID BETWEEN 500000 AND 500999
+         ORDER BY ID;
+
+        SELECT '\''creature'\'', guid
+          FROM acore_world.creature
+         WHERE guid BETWEEN 5000000 AND 5000999
+         ORDER BY guid;
+
+        SELECT '\''gameobject'\'', guid
+          FROM acore_world.gameobject
+         WHERE guid BETWEEN 5000000 AND 5000999
+         ORDER BY guid;
+    "' || echo 'Exact-row query failed; review schema/table names manually.'
+
+printf '\n== Storage capacity before duplication ==\n'
+df -h "$ROOT"
+df -B1 "$ROOT" |
+    awk 'NR==2 { print "Available bytes: " $4 }'
+
+du -sh \
+    "$PARENT_SOURCE" \
+    "$PARENT_RUNTIME" \
+    "$ROOT/linux/databases/vanilla-wotlk"
+
+printf '\n== Child destinations remain unused ==\n'
+for PATHNAME in \
+    "$ROOT/repositories/derived/azerothcore-wotlk-faction-free" \
+    "$ROOT/linux/containers/faction-free" \
+    "$ROOT/linux/runtime/faction-free" \
+    "$ROOT/linux/databases/faction-free" \
+    "$ROOT/linux/builds/faction-free"
+do
+    if [[ -e "$PATHNAME" ]]; then
+        echo "ALREADY EXISTS: $PATHNAME"
+    else
+        echo "AVAILABLE: $PATHNAME"
+    fi
+done
+
+printf '\n== Vanilla WotLK remains running ==\n'
+[local-home-path] compose \
+    --project-directory "$ROOT/linux/containers/vanilla-wotlk" \
+    -p blaine-ac-vanilla-wotlk \
+    -f "$ROOT/linux/containers/vanilla-wotlk/compose.yaml" \
+    ps -a
+
+printf '\n== Audit complete; no persistent changes made ==\n'

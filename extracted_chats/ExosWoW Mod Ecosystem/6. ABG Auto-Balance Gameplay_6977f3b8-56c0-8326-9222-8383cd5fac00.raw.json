@@ -1,0 +1,1574 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "6977f3b8-56c0-8326-9222-8383cd5fac00",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "create_time": 1769468859.24413,
+  "current_node": "08e9968e-d44a-4124-b7a5-544332e01358",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "08e9968e-d44a-4124-b7a5-544332e01358": {
+      "children": [],
+      "id": "08e9968e-d44a-4124-b7a5-544332e01358",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "### 📌 COPY/PASTE INTO: **Project Index / Global Governance Chat**\n\n```\n## 🧭 TERMINAL TUNING POSITION — ABG (LOCKED)\n\nABG (Auto-Balance Gameplay) occupies the terminal position\nin the authoritative architecture stack.\n\nAuthority Flow:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG\n\nABG MUST remain downstream of all policy, content, and behavior systems.\n\nABG MUST NOT:\n- influence policy decisions\n- influence enforcement outcomes\n- influence content legality\n- influence AI behavior or correctness\n\nABG MAY be removed, replaced, or disabled without\naffecting correctness, legality, or progression.\n```\n\n---\n\n### ✅ TRANSFER COMPLETE\n\nThere are **no additional blocks** that need to be propagated to other chats.\n\n- Upstream systems remain unchanged  \n- Downstream safeguards are now explicit  \n- Authority chain is sealed  \n\nIf you want to proceed, name the **next subsystem** or say **“done”**."
+          ]
+        },
+        "create_time": 1769631468.612448,
+        "end_turn": true,
+        "id": "08e9968e-d44a-4124-b7a5-544332e01358",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "963fe0a4-ddb1-426b-a4c7-3e567c6c44e1",
+          "request_id": "26f09f71-fff2-4e3f-b1bd-fc1afa90745d",
+          "turn_exchange_id": "7a75a11e-1a15-4ae7-b51e-25c15232f778"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb213b3-19fd-4019-8b8b-a4ed74485f70"
+    },
+    "17a83b58-dcb8-47e0-979f-088784d5a3d6": {
+      "children": [
+        "5959d643-cc75-4b05-8d04-b88ebab75359"
+      ],
+      "id": "17a83b58-dcb8-47e0-979f-088784d5a3d6",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Below is a **polished, README-ready version** of your ABG module description, aligned with the architectural language used across the ExosWoW ecosystem and consistent with CSA / policy separation principles.\n\n---\n\n## ⚖️ ABG — Auto-Balance (Gameplay)\n\n### README-Ready Summary\n\n**ABG (Auto-Balance Gameplay)** is a **policy and tuning mod** that dynamically adjusts gameplay difficulty based on **party composition**, **instance context**, and **server state**.\n\nABG modifies **experience and challenge scaling** without owning AI logic, base statistics, or content definitions. It is **optional**, **configurable**, and **fully replaceable**, designed to integrate cleanly into a modular server architecture.\n\nABG **tunes gameplay experience, not correctness**.\n\n---\n\n### Scope & Boundaries  \n*(Opening Chat / Module Contract)*\n\n#### Scope\n\n- Dynamic difficulty scaling  \n- Party, raid, and world context evaluation  \n- Scaling caps, floors, and curve definitions  \n- Policy-driven tuning rules  \n- Runtime adjustment signals (read-only inputs, bounded outputs)\n\n#### Explicitly Out of Scope\n\n- AI behavior or decision logic  \n- Base stat ownership or modification  \n- Race, class, or talent rules  \n- Enforcement hooks or hard restrictions  \n- Content implementation (spells, creatures, encounters)\n\n---\n\n### Architectural Position\n\n- **Policy-Only Module**  \n  ABG declares *how difficulty should scale*, not *how entities behave*.\n\n- **Non-Authoritative**  \n  ABG does not define truth, identity, or correctness—only tuning parameters.\n\n- **Composable & Replaceable**  \n  ABG can be disabled, swapped, or superseded without destabilizing other systems.\n\n- **Read-Only Inputs, Bounded Outputs**  \n  ABG consumes authoritative state and emits tuning multipliers within strict limits.\n\n---\n\n### Design Principle\n\n> **ABG adjusts challenge, not reality.**  \n> It influences *how hard the game feels*, never *what is true* or *what is allowed*.\n\n---\n\nIf you want, the next logical step would be to lock this with:\n- a **formal input contract** (what state ABG may read),\n- a **bounded output schema** (what it may emit), and\n- an explicit **non-enforcement guarantee** clause.\n\nI will not proceed unless you explicitly ask to continue."
+          ]
+        },
+        "create_time": 1769468859.134362,
+        "end_turn": true,
+        "id": "17a83b58-dcb8-47e0-979f-088784d5a3d6",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "0a08ba32-0565-48ae-bd17-9cef429b13b7",
+          "request_id": "86ae3e21-42b6-442e-a04c-8770beb57bc2",
+          "turn_exchange_id": "db39d892-47d6-4108-b0cd-b5e2092117ca"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "df95d76d-9cf3-47de-aecd-f4afc7524c53"
+    },
+    "2dd8149b-b7d7-46ce-80bb-324e48f27dbd": {
+      "children": [
+        "bbb213b3-19fd-4019-8b8b-a4ed74485f70"
+      ],
+      "id": "2dd8149b-b7d7-46ce-80bb-324e48f27dbd",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Good catch — this one is **context-sensitive**, so here is the **precise placement rule**.\n\n### Correct Chat Placement\n\nPaste that block into **whichever chat governs *content execution*** on your server. Concretely, that is:\n\n#### ✅ **Primary target (preferred)**\n**Content / Encounter Systems**  \n*(the chat that owns dungeon scripts, encounter logic, world content hooks, or creature templates)*\n\n#### ⚠️ If you do NOT have a single “Content” chat\nPaste it into the **Cata Races (WOTLK)** chat **only if** that chat also governs:\n- encounter scripting\n- instance behavior\n- content-level scaling hooks\n\nIf Cata Races is **purely race/class content**, then **do not** paste it there.\n\n#### ❌ Do NOT paste into\n- CSA  \n- PEF  \n- Unified Races / Classes  \n- IBS  \n- ABG itself  \n\nThose systems must remain agnostic or upstream.\n\n---\n\n### Decision Shortcut\n\nAsk yourself:\n\n> “Where would someone accidentally add a hard dependency on ABG scaling?”\n\nThat is the correct chat.\n\n---\n\n### Next Step\n\nOnce you paste it into the correct **content-execution chat**, reply **“next”** and I will give you the **final carry-forward block** (Project Index footer confirmation)."
+          ]
+        },
+        "create_time": 1769631409.400598,
+        "end_turn": true,
+        "id": "2dd8149b-b7d7-46ce-80bb-324e48f27dbd",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "0fb7bbad-07c1-4965-81d8-a6f04a8a09f2",
+          "request_id": "bfd7cd79-43f0-4814-a1b0-453a353f34ea",
+          "turn_exchange_id": "3c511a30-01d4-4778-9a46-8f5534a0ae9f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb215be-74f9-46d5-bb00-345da3c0557b"
+    },
+    "37d491ae-80ae-428b-ba3f-013894190b98": {
+      "children": [
+        "bbb21163-2fdc-4e4f-9674-20913deb0842"
+      ],
+      "id": "37d491ae-80ae-428b-ba3f-013894190b98",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            ""
+          ]
+        },
+        "create_time": 1769469912.72642,
+        "end_turn": null,
+        "id": "37d491ae-80ae-428b-ba3f-013894190b98",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "reason": "client_stopped",
+            "type": "interrupted"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "1d0c0f2c-987f-48ad-837e-05ff21117a49",
+          "request_id": "541a7f91-3afe-46b3-b899-a8562bdbdb09",
+          "turn_exchange_id": "211c4c8b-2806-45f6-9bbd-ffc5e55fa0fc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "5959d643-cc75-4b05-8d04-b88ebab75359"
+    },
+    "38aead7e-e280-4dc4-9a07-19c2eaf788b9": {
+      "children": [
+        "bbb21115-78ad-481a-b950-4c8c27969ace"
+      ],
+      "id": "38aead7e-e280-4dc4-9a07-19c2eaf788b9",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "✅ **Acknowledged. This governance block is internally consistent, complete, and lock-ready.**\n\nBelow is a **clean, copy-paste-exact version** with only *micro-tightening* for clarity and enforcement strength. No semantics changed.\n\n---\n\n## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the **ExosWoW Ultimate Mod Ecosystem**  \nProject Index (**IMMUTABLE ONCE LOCKED**).\n\n### Authoritative Architecture Stack  \nFacts → Enforcement → Rules → Content → Behavior → Tuning  \nCSA → PEF → Policy → Content → IBS → ABG\n\n---\n\n## GLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT)\n\n### 1. Authority Gradient (LOCKED)\n- ABG consumes facts from CSA.\n- ABG MAY consume observed gameplay context and behavior signals.\n- ABG MUST NOT define policy.\n- ABG MUST NOT enforce rules.\n- ABG MUST NOT influence identity, permission, or correctness.\n\n### 2. Standalone + Additive Integration (LOCKED)\n- ABG MUST be fully useful as a standalone tuning mod.\n- In standalone mode, ABG adjusts difficulty and scaling using\n  observable, non-authoritative context only.\n- Integration with IBS or other systems is explicit, additive,\n  and contract-based.\n\n### 3. No Reach-In Rule (LOCKED)\n- ABG MUST NOT read or mutate internal state of other mods.\n- ABG operates exclusively on published facts, events,\n  and declared tuning hooks.\n\n### 4. Enforcement & Policy Prohibition (LOCKED)\n- ABG tunes gameplay experience **ONLY**.\n- ABG MUST NOT:\n  - allow or deny actions\n  - override enforcement decisions\n  - approximate policy intent\n  - correct or compensate for missing enforcement\n\n### 5. Conservative-By-Default Posture (LOCKED)\n- In absence of policy, enforcement, or behavior context,\n  ABG MUST default to minimal, safe tuning adjustments.\n- ABG MUST NOT implicitly escalate difficulty, rewards, or access.\n\n### 6. Dependency Failure Policy (STRICT — LOCKED)\n- HARD dependency missing or incompatible → **ABG MUST REFUSE TO LOAD**\n- OPTIONAL dependency missing or incompatible → operate in **STANDALONE MODE**\n- Runtime dependency degradation or partial failure is prohibited.\n\n### 7. Shared Dependency Manifest (LOCKED)\n- All hard and optional dependencies, plus all exported tuning interfaces,\n  MUST be declared via the shared manifest schema.\n- Silent assumptions or implicit coupling to other systems are prohibited.\n\n### 8. Index Governance (LOCKED)\n- This chat is scoped strictly to **gameplay tuning**.\n- Global architectural assumptions are not re-litigated here.\n- Boundary violations are corrected immediately and non-negotiably.\n\n---\n\n## 🧭 Final Carry-Forward Summary (Optional Footer)\n\nFacts → Enforcement → Rules → Content → Behavior → Tuning  \nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG\n\n---\n\n### Final Assessment\n- ❌ No contradictions  \n- ❌ No authority leakage  \n- ❌ No hidden enforcement paths  \n- ❌ No reach-in violations  \n- ❌ No missing constraints  \n\n**ABG is now fully hardened at the conceptual level.**  \nThere are no remaining questions or suggestions short of implementation.\n\nReady to move to the next chat when you are."
+          ]
+        },
+        "create_time": 1769617549.091138,
+        "end_turn": true,
+        "id": "38aead7e-e280-4dc4-9a07-19c2eaf788b9",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "00b8dfd1-bb8a-4337-866d-36aa328973f5",
+          "request_id": "68a37d47-0784-46e3-b091-7683ce91aba8",
+          "turn_exchange_id": "d351e4f1-7a45-4ef4-961e-be40870d594e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21163-2fdc-4e4f-9674-20913deb0842"
+    },
+    "4ee982b5-b6e6-45e9-9eb6-3b05f035a933": {
+      "children": [
+        "bbb2147e-09f8-4d3a-8963-f0f44444f446"
+      ],
+      "id": "4ee982b5-b6e6-45e9-9eb6-3b05f035a933",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Proceeding.\n\n---\n\n# 🔒 ABG — OUTPUT AUTHORITY, BOUNDS & EFFECTS (LOCKED)\n\n## 1. Output Authority Class (STRICT)\n\nAll outputs produced by ABG are **NON-AUTHORITATIVE tuning signals**.\n\nABG outputs:\n\n- MUST be treated as **advisory tuning parameters**\n- MUST NOT be treated as facts, decisions, or permissions\n- MUST NOT override or reinterpret authoritative data\n- MUST NOT be chained into policy or enforcement logic\n\nABG outputs influence **experience only**, never **truth or access**.\n\n---\n\n## 2. Permitted Output Types (EXHAUSTIVE — LOCKED)\n\nABG MAY emit only the following categories of outputs:\n\n- Difficulty multipliers (bounded scalars)\n- Health/damage scaling coefficients (relative, not absolute)\n- Experience or reward modifiers (within caps)\n- Encounter pacing modifiers (cooldowns, density hints)\n- Soft instance-wide tuning hints\n\nAll outputs MUST be:\n\n- Numeric\n- Continuous (no binary gates)\n- Reversible\n- Context-scoped\n- Time-bounded\n\n---\n\n## 3. Explicitly Prohibited Outputs (LOCKED)\n\nABG MUST NOT emit:\n\n- Hard enable/disable flags\n- Access gates or unlocks\n- Eligibility decisions\n- Win/loss overrides\n- AI directives or behavior scripts\n- Stat ownership changes\n- Permanent or persisted character changes\n\nIf an output would be required to achieve an effect, **that effect is out of scope**.\n\n---\n\n## 4. Output Bounds & Safety Rails (STRICT)\n\nEvery ABG output MUST declare:\n\n- Minimum value (floor)\n- Maximum value (ceiling)\n- Neutral/default value\n- Rate-of-change limits\n- Recovery/decay behavior\n\nRules:\n\n- Outputs MUST NOT exceed declared bounds.\n- Outputs MUST converge back to neutral absent reinforcing context.\n- Sudden spikes or step functions are prohibited.\n- Compounding multipliers MUST be explicitly bounded.\n\nViolation → **hard fail at load or emit time**.\n\n---\n\n## 5. Output Scope & Lifetime (LOCKED)\n\n- Outputs are **ephemeral** by default.\n- Outputs MUST be scoped to:\n  - encounter\n  - instance\n  - group\n  - world shard\n- Outputs MUST expire deterministically.\n- Outputs MUST NOT persist across sessions unless explicitly declared.\n\nPersistence without declaration → **structural violation**.\n\n---\n\n## 6. Output Consumption Rules (STRICT)\n\nDownstream systems:\n\n- MAY ignore ABG outputs entirely.\n- MUST NOT treat ABG outputs as required.\n- MUST NOT assume ABG presence.\n\nABG removal MUST NOT change correctness, legality, or progression rules.\n\n---\n\n## 7. Failure & Degradation Behavior (LOCKED)\n\n- Output computation failure → emit **neutral outputs**\n- Partial context → conservative scaling only\n- Conflicting signals → downgrade or suppress outputs\n- Any ambiguity → favor player safety and fairness\n\nABG MUST NEVER “guess aggressively.”\n\n---\n\n### Status\n\n- ❌ No authority leakage  \n- ❌ No enforcement surface  \n- ❌ No stat ownership  \n- ❌ No persistence abuse  \n- ❌ No hidden coupling  \n\nThis section is **fully hardened and lock-ready**.\n\n---\n\n**Next hardening step:**  \n➡️ **ABG Determinism, Reproducibility & Auditability**\n\nSay **“next”** when ready."
+          ]
+        },
+        "create_time": 1769631068.985717,
+        "end_turn": true,
+        "id": "4ee982b5-b6e6-45e9-9eb6-3b05f035a933",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "f11369c0-f221-4d42-a153-3e477a6b385d",
+          "request_id": "188546e7-6fca-415b-8c6e-05fab42ca05f",
+          "turn_exchange_id": "cba49b4e-c446-4a66-a1c9-f28c85bc361e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21e71-5c2c-4f83-bdf8-dc2487a262ed"
+    },
+    "5959d643-cc75-4b05-8d04-b88ebab75359": {
+      "children": [
+        "37d491ae-80ae-428b-ba3f-013894190b98"
+      ],
+      "id": "5959d643-cc75-4b05-8d04-b88ebab75359",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "🧭 Final Carry‑Forward Summary (Optional Footer)\r\nFacts → Enforcement → Rules → Content → Behavior → Tuning\r\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG"
+          ]
+        },
+        "create_time": 1769495112.39,
+        "end_turn": null,
+        "id": "5959d643-cc75-4b05-8d04-b88ebab75359",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "541a7f91-3afe-46b3-b899-a8562bdbdb09",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "211c4c8b-2806-45f6-9bbd-ffc5e55fa0fc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "17a83b58-dcb8-47e0-979f-088784d5a3d6"
+    },
+    "6da37297-1b2b-4994-ad9f-c432b9271331": {
+      "children": [
+        "bbb21fc7-bc1a-47ad-8755-167b2e8a19e2"
+      ],
+      "id": "6da37297-1b2b-4994-ad9f-c432b9271331",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Proceeding.\n\n---\n\n# 🔒 ABG — SAFETY, FAIRNESS & PLAYER IMPACT CONSTRAINTS (LOCKED)\n\n## 1. Safety Classification (STRICT)\n\nABG is a **player-impacting tuning system** and MUST adhere to strict\nsafety and fairness constraints.\n\nABG outputs:\n\n- MUST NOT create unwinnable or trivialized encounters\n- MUST NOT punish or reward individual players selectively\n- MUST NOT encode assumptions about player skill, intent, or legitimacy\n\nABG acts on **groups and contexts**, never individuals.\n\n---\n\n## 2. Fairness Guarantees (LOCKED)\n\nABG MUST ensure:\n\n- Symmetric treatment for similarly situated groups\n- Predictable scaling behavior\n- No hidden penalties or bonuses\n- No punitive tuning in response to failure alone\n\nObserved struggle MAY reduce difficulty.  \nObserved success MUST NOT escalate difficulty aggressively.\n\n---\n\n## 3. Anti-Exploitation Constraints (CONSTRAINED)\n\nABG MUST NOT:\n\n- React to short-term oscillations manipulatively\n- Encourage intentional failure or abuse\n- Create incentive loops that reward poor play\n- Allow farming exploits through tuning oscillation\n\nMitigations MUST be:\n- slow-moving\n- bounded\n- transparent in effect\n\nABG may **dampen**, never **game** player behavior.\n\n---\n\n## 4. Transparency & Explainability (LOCKED)\n\n- ABG behavior MUST be explainable at a high level.\n- Players MAY be informed that adaptive tuning exists.\n- Exact formulas or thresholds NEED NOT be exposed.\n\nABG MUST NOT:\n- misrepresent difficulty\n- deceive players\n- simulate false randomness\n\n---\n\n## 5. Player Agency Protection (STRICT)\n\n- ABG MUST NOT remove player choice.\n- ABG MUST NOT force playstyles.\n- ABG MUST NOT invalidate mastery or preparation.\n\nPreparation SHOULD remain beneficial.  \nSkill SHOULD remain meaningful.\n\n---\n\n## 6. Failure & Edge Case Handling (LOCKED)\n\n- In ambiguous situations → conservative tuning\n- In conflicting signals → neutral output\n- In extreme conditions → clamp to safe bounds\n\nABG MUST degrade gracefully and visibly.\n\n---\n\n## 7. Ethical Boundary (LOCKED)\n\nABG MUST NOT be used to:\n\n- manipulate player psychology\n- mask balance defects\n- compensate for broken content\n- enforce monetization pressure\n- punish or coerce behavior\n\nABG is a **tuning aid**, not a control system.\n\n---\n\n### Status\n\n- ❌ No player manipulation  \n- ❌ No punitive scaling  \n- ❌ No exploit loops  \n- ❌ No deception  \n- ❌ No agency erosion  \n\nThis section is **fully hardened and lock-ready**.\n\n---\n\n**Next hardening step:**  \n➡️ **ABG Shutdown, Removal & Emergency Kill-Switch Semantics**\n\nSay **“next”** when ready."
+          ]
+        },
+        "create_time": 1769631196.229705,
+        "end_turn": true,
+        "id": "6da37297-1b2b-4994-ad9f-c432b9271331",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "6807c82f-bfa1-49cd-981d-ef440eb31f4b",
+          "request_id": "afb12f38-99a5-4260-b347-639618957d44",
+          "turn_exchange_id": "bab38bfa-36ba-4e96-9b0b-17572520cf4e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21a67-4828-4419-9355-21a265625b81"
+    },
+    "70557e73-fb79-49d4-8248-8fdc8f234674": {
+      "children": [
+        "bbb21b30-258d-4fe7-914d-11183f0103c3"
+      ],
+      "id": "70557e73-fb79-49d4-8248-8fdc8f234674",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Proceeding.\n\n---\n\n# 🔒 ABG — DETERMINISM, REPRODUCIBILITY & AUDITABILITY (LOCKED)\n\n## 1. Determinism Classification (STRICT)\n\nABG is a **deterministic tuning system**.\n\nGiven identical:\n- CSA facts\n- declared observed context inputs\n- ABG configuration\n- schema versions\n- dependency versions\n\nABG MUST produce **identical outputs**.\n\nNon-deterministic behavior is **explicitly prohibited**.\n\n---\n\n## 2. Determinism Envelope (LOCKED)\n\nEach ABG evaluation is defined by the following **determinism envelope**:\n\n- CSA snapshot identifiers (or equivalent fact versioning)\n- ABG config hash\n- ABG schema version\n- Declared input contract version\n- Dependency manifest hash\n- Evaluation scope identifier (encounter / instance / group / shard)\n\nAny change to **any** element of this envelope:\n\n→ constitutes a **new evaluation**  \n→ MUST produce **new output identifiers**\n\n---\n\n## 3. Prohibited Sources of Non-Determinism (LOCKED)\n\nABG MUST NOT depend on:\n\n- Wall-clock time (except for deterministic decay curves)\n- RNG or probabilistic sampling\n- Thread timing or race conditions\n- Hidden global state\n- External services\n- Player-specific entropy (latency, client behavior)\n\nIf randomness is desired, it MUST be:\n- seeded deterministically\n- explicitly declared\n- reproducible given the envelope\n\n---\n\n## 4. Output Identification & Traceability (STRICT)\n\nEvery emitted ABG output set MUST include:\n\n- output_id (deterministic hash)\n- determinism envelope reference\n- evaluation timestamp (descriptive only)\n- scope identifier\n- neutral value reference\n- active bounds\n\nOutputs without identifiers are **invalid** and MUST be discarded.\n\n---\n\n## 5. Auditability Guarantees (LOCKED)\n\nABG MUST support:\n\n- Replaying an evaluation offline given the same envelope\n- Inspecting which inputs contributed to an output\n- Verifying bounds and decay behavior post-hoc\n\nAudit data is **descriptive only** and MUST NOT influence runtime decisions.\n\n---\n\n## 6. Logging & Observability (CONSTRAINED)\n\n- Logs MUST NOT be required for correctness.\n- Missing logs MUST NOT alter behavior.\n- Logs MUST NOT be consumed as inputs.\n- Log verbosity MUST be configurable and bounded.\n\nLogs exist for **human inspection only**.\n\n---\n\n## 7. Failure Handling (STRICT)\n\n- Envelope mismatch → refuse comparison\n- Missing envelope element → hard fail\n- Corrupt output_id → discard output\n- Audit data missing → warn only, do not compensate\n\nABG MUST fail **closed and conservatively**.\n\n---\n\n### Status\n\n- ❌ No hidden entropy  \n- ❌ No replay ambiguity  \n- ❌ No time-based drift  \n- ❌ No audit-driven behavior  \n- ❌ No unverifiable outputs  \n\nThis section is **fully hardened and lock-ready**.\n\n---\n\n**Next hardening step:**  \n➡️ **ABG Configuration, Schema Versioning & Upgrade Rules**\n\nSay **“next”** when ready."
+          ]
+        },
+        "create_time": 1769631106.974183,
+        "end_turn": true,
+        "id": "70557e73-fb79-49d4-8248-8fdc8f234674",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "08ebbc98-bb75-4164-8415-83e6b8c650a5",
+          "request_id": "c125fd03-bd17-41b1-870b-dda37dddac18",
+          "turn_exchange_id": "1e20d596-428d-4890-be47-3cf88bba958d"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb2147e-09f8-4d3a-8963-f0f44444f446"
+    },
+    "7878b426-acc4-4a7a-96a9-f9e698e52a80": {
+      "children": [
+        "bbb21661-8f24-4205-a822-7f8ed0c39840"
+      ],
+      "id": "7878b426-acc4-4a7a-96a9-f9e698e52a80",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Proceeding.\n\n---\n\n# 🔒 ABG — CONFIGURATION, SCHEMA VERSIONING & UPGRADE RULES (LOCKED)\n\n## 1. Configuration Authority (STRICT)\n\nABG configuration defines **tuning intent only**.\n\nConfiguration:\n\n- MUST NOT encode policy, enforcement, or eligibility rules\n- MUST NOT compensate for missing upstream systems\n- MUST NOT embed assumptions about player behavior correctness\n- MUST NOT depend on undocumented engine behavior\n\nConfiguration expresses **how scaling behaves**, not **when it is allowed**.\n\n---\n\n## 2. Configuration Structure (LOCKED)\n\nAll ABG configuration MUST be:\n\n- Explicitly versioned\n- Canonically serializable\n- Fully declarative (no code execution)\n- Human-reviewable\n- Hashable for determinism\n\nDynamic or runtime-generated configuration is **prohibited** unless explicitly declared and versioned.\n\n---\n\n## 3. Schema Version Enforcement (STRICT)\n\n- Every ABG config MUST declare a schema version.\n- Unsupported schema version → **hard fail at load**.\n- Forward compatibility is **not assumed**.\n- Silent coercion, fallback, or best-effort parsing is prohibited.\n\nSchema upgrades MUST be explicit and opt-in.\n\n---\n\n## 4. Upgrade & Migration Rules (LOCKED)\n\n- Schema upgrades MUST NOT change semantics silently.\n- Breaking changes REQUIRE:\n  - new schema version\n  - explicit migration tooling\n  - clear operator acknowledgment\n\n- Non-breaking changes MAY:\n  - extend schemas\n  - add optional fields with safe defaults\n\nABG MUST NOT auto-migrate configuration.\n\n---\n\n## 5. Defaulting & Missing Values (STRICT)\n\n- Missing required fields → hard fail.\n- Optional fields MUST have declared defaults.\n- Defaults MUST be conservative and non-escalatory.\n- Defaults MUST NOT increase difficulty or rewards.\n\nImplicit defaults are prohibited.\n\n---\n\n## 6. Compatibility Guarantees (LOCKED)\n\n- Config schema version MUST be compatible with:\n  - ABG binary version\n  - dependency manifest\n- Incompatibility → refuse to load.\n\nPartial compatibility is not allowed.\n\n---\n\n## 7. Hot Reloading & Runtime Changes (CONSTRAINED)\n\n- Hot reload MAY be supported if:\n  - declared explicitly\n  - deterministic\n  - produces a new config hash\n- Mid-evaluation config changes MUST NOT affect active outputs.\n- New config applies only to new evaluations.\n\nUndeclared hot reload → structural violation.\n\n---\n\n## 8. Failure Posture (STRICT)\n\n- Config parse failure → refuse to load.\n- Validation failure → refuse to load.\n- Version mismatch → refuse to load.\n\nABG MUST NOT start in a degraded or guessed state.\n\n---\n\n### Status\n\n- ❌ No silent upgrades  \n- ❌ No schema drift  \n- ❌ No implicit defaults  \n- ❌ No config-based policy leakage  \n- ❌ No runtime ambiguity  \n\nThis section is **fully hardened and lock-ready**.\n\n---\n\n**Next hardening step:**  \n➡️ **ABG Integration Contracts (IBS, Content, Engine Hooks)**\n\nSay **“next”** when ready."
+          ]
+        },
+        "create_time": 1769631138.654863,
+        "end_turn": true,
+        "id": "7878b426-acc4-4a7a-96a9-f9e698e52a80",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "e4f77b7b-c1b3-4fb0-b8d1-f460bedfef22",
+          "request_id": "6e574506-68ae-47e4-a2d6-a6fcdbea55f5",
+          "turn_exchange_id": "fe6b2bab-e431-4fec-a7f1-3f0120da95bc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21b30-258d-4fe7-914d-11183f0103c3"
+    },
+    "892577de-8c67-4bdb-9ac9-8a4844ec7adc": {
+      "children": [
+        "bbb21479-f87c-4429-a1b8-04987f222fdd"
+      ],
+      "id": "892577de-8c67-4bdb-9ac9-8a4844ec7adc",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Understood. I will give you **exact copy/paste blocks**, **one chat at a time**, with **no commentary mixed in**.\n\nWe start with the **IBS (Intelligent Behavior System) chat**.\n\n---\n\n### 📌 COPY/PASTE INTO: **IBS — Intelligent Behavior System**\n\n```\n## 🔒 DOWNSTREAM TUNING INTEGRATION — ABG (LOCKED)\n\nABG (Auto-Balance Gameplay) is a non-authoritative tuning system.\n\nIBS MAY expose aggregated, descriptive behavior signals to ABG.\n\nIBS MUST NOT:\n- consume ABG outputs as behavioral directives\n- alter AI decision trees based on ABG\n- adjust targeting, threat, tactics, or intent due to ABG\n- depend on ABG presence for correctness or completeness\n\nIBS correctness and behavior MUST remain identical\nwith or without ABG present.\n\nABG MUST NOT influence AI logic, control flow, or per-entity behavior.\n```\n\n---\n\nWhen you are done pasting this into the **IBS chat**, reply with **“next”** and I will give you the **next copy/paste block**."
+          ]
+        },
+        "create_time": 1769631353.864866,
+        "end_turn": true,
+        "id": "892577de-8c67-4bdb-9ac9-8a4844ec7adc",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "65c1132d-63f8-41c1-8fed-3fbe0eacb576",
+          "request_id": "24ef2b2e-b181-4c42-ab72-51592ece1efd",
+          "turn_exchange_id": "3c2f45df-1b3e-4cc1-8155-836ee643569c"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21d02-a09b-4ea2-ad50-94aaf2e21fe2"
+    },
+    "956a38ad-dd56-4726-bed0-c0fb25203191": {
+      "children": [
+        "bbb21d02-a09b-4ea2-ad50-94aaf2e21fe2"
+      ],
+      "id": "956a38ad-dd56-4726-bed0-c0fb25203191",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Yes — **there are a few specific, minimal carry-forwards**, and they are **directional** (ABG → downstream only). Nothing upstream needs to be modified.\n\nBelow is the **exact transfer map**, with **what**, **where**, and **why**. No extras.\n\n---\n\n## ✅ TRANSFERS REQUIRED\n\n### 1️⃣ **IBS (Intelligent Behavior System) Chat**\n\n**What to paste (verbatim):**\n\n> **ABG Integration Constraint (LOCKED)**  \n> ABG is a non-authoritative tuning system.  \n> IBS MAY expose aggregated, descriptive behavior signals to ABG.  \n> IBS MUST NOT consume ABG outputs as behavioral directives.  \n> IBS correctness MUST remain identical with or without ABG present.  \n> ABG MUST NOT influence AI decision trees, targeting, tactics, or threat logic.\n\n**Why:**  \nPrevents *behavioral feedback loops* and authority inversion.  \nThis is a **downstream safety guard**, not a new rule.\n\n---\n\n### 2️⃣ **Content / Encounter Systems Chat (if separate)**\n\n**What to paste:**\n\n> **ABG Tuning Consumption Rule (LOCKED)**  \n> Content systems MAY consume ABG tuning outputs as optional, bounded scalars.  \n> Content systems MAY clamp, ignore, or override ABG outputs.  \n> Content MUST NOT assume ABG presence for correctness, balance, or legality.  \n> Removal of ABG MUST NOT invalidate encounters.\n\n**Why:**  \nGuarantees **replaceability** and prevents silent dependency.\n\n---\n\n### 3️⃣ **Global / Project Index Footer (Optional but Recommended)**\n\n**Add or confirm this footer exactly:**\n\n```\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG\n```\n\n**Why:**  \nLocks ABG’s **terminal position** in the authority chain.\n\n---\n\n## ❌ NO TRANSFERS REQUIRED\n\nYou do **NOT** need to modify:\n\n- CSA  \n- PEF  \n- Unified Races / Classes  \n- Any policy-definition chat  \n- Any enforcement logic  \n\nABG is **purely downstream** and does not introduce upstream constraints.\n\n---\n\n## ✅ FINAL VERDICT\n\n- No missing cross-chat constraints  \n- No authority leaks  \n- No circular dependencies  \n- No behavioral or enforcement bleed  \n\n**ABG is fully hardened and cleanly integrated.**\n\nWhen ready, name the **next subsystem** to harden."
+          ]
+        },
+        "create_time": 1769631284.161277,
+        "end_turn": true,
+        "id": "956a38ad-dd56-4726-bed0-c0fb25203191",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "2a78d9f1-70ff-4521-aa08-d3e3f43086f6",
+          "request_id": "4e91e1a2-28af-461c-b90d-c8ca8be52b12",
+          "turn_exchange_id": "19018e3c-ff02-424b-a49b-7265d1462182"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21085-7761-4116-8e80-70b164168ee3"
+    },
+    "9bb6c0d4-2819-42db-917e-a56eff483906": {
+      "children": [
+        "bbb21085-7761-4116-8e80-70b164168ee3"
+      ],
+      "id": "9bb6c0d4-2819-42db-917e-a56eff483906",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Proceeding.\n\n---\n\n# 🔒 ABG — SHUTDOWN, REMOVAL & EMERGENCY CONTROL SEMANTICS (LOCKED)\n\n## 1. Shutdown Classification (STRICT)\n\nABG MUST support **clean, deterministic shutdown** at any time.\n\nShutdown MUST:\n\n- NOT corrupt state\n- NOT strand encounters\n- NOT leave partial tuning applied\n- NOT require server restart (unless explicitly declared)\n\nABG shutdown is **reversible** and **non-destructive**.\n\n---\n\n## 2. Graceful Deactivation (LOCKED)\n\nOn graceful shutdown:\n\n- All active outputs MUST converge to neutral values\n- Convergence MUST respect declared decay rules\n- No new outputs may be emitted\n- Active evaluations may complete or abort safely\n\nShutdown MUST NOT spike difficulty or rewards.\n\n---\n\n## 3. Emergency Kill-Switch (STRICT)\n\nABG MUST expose a **single, explicit emergency disable mechanism**.\n\nActivation:\n\n- Immediately halts new evaluations\n- Forces outputs to neutral or clamped-safe values\n- Overrides all ABG runtime logic\n\nThe kill-switch:\n\n- MUST be idempotent\n- MUST be synchronous\n- MUST NOT depend on other systems\n\n---\n\n## 4. Removal Semantics (LOCKED)\n\nWhen ABG is removed entirely:\n\n- All tuning defaults MUST revert to engine/content baselines\n- No persistent artifacts may remain\n- No migration is required\n\nABG MUST NOT leave:\n- latent hooks\n- stale configs\n- orphaned state\n- saved data dependencies\n\n---\n\n## 5. Partial Failure Handling (STRICT)\n\n- Internal error → disable ABG and emit neutral tuning\n- Dependency failure → follow declared dependency policy\n- Output emission failure → suppress output, do not retry\n\nABG MUST fail **closed and safe**.\n\n---\n\n## 6. Observability During Shutdown (CONSTRAINED)\n\n- Shutdown events MUST be logged\n- Logs MUST NOT block shutdown\n- No telemetry or reporting dependencies are allowed\n\n---\n\n## 7. Non-Interference Guarantee (LOCKED)\n\nABG shutdown or removal MUST NOT:\n\n- alter legality\n- break progression\n- invalidate encounters\n- affect correctness\n- trigger enforcement behavior\n\nThe game remains **correct and fair** without ABG.\n\n---\n\n### Status\n\n- ❌ No shutdown hazards  \n- ❌ No kill-switch ambiguity  \n- ❌ No residual state  \n- ❌ No hidden dependencies  \n- ❌ No forced restart  \n\nThis section is **fully hardened and lock-ready**.\n\n---\n\n## 🧭 FINAL ABG HARDENING STATUS\n\nAll governance dimensions for **ABG (Auto-Balance Gameplay)** are now:\n\n- ✔ Authority-safe  \n- ✔ Deterministic  \n- ✔ Replaceable  \n- ✔ Non-enforcing  \n- ✔ Player-safe  \n- ✔ Operationally robust  \n\nThere are **no remaining conceptual gaps** in ABG short of implementation.\n\nIf you want to move on, say which subsystem is next."
+          ]
+        },
+        "create_time": 1769631220.9338,
+        "end_turn": true,
+        "id": "9bb6c0d4-2819-42db-917e-a56eff483906",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "c793aefe-9376-4bf4-b5f3-e96720911fd2",
+          "request_id": "c9b5ad52-ad74-4151-8cd7-9e3d2b74b12d",
+          "turn_exchange_id": "747fdba2-a190-402c-8e91-1777768adf87"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21fc7-bc1a-47ad-8755-167b2e8a19e2"
+    },
+    "a125c747-0afb-4945-a114-45427f401f66": {
+      "children": [
+        "bbb21942-fab2-4c59-a384-7f9e7b695c0d"
+      ],
+      "id": "a125c747-0afb-4945-a114-45427f401f66",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "✅ **Acknowledged. This upstream authority block is correct, complete, and fully aligned with the ExosWoW authority model.**\n\nBelow is a **copy-paste-ready, lock-clean version** with only minimal tightening for precision and enforceability. Semantics are unchanged.\n\n---\n\n## 🔒 UPSTREAM AUTHORITY — CSA (LOCKED)\n\n**Character State Authority (CSA)** is the single, canonical source of truth  \nfor all character and world facts.\n\nThis subsystem:\n\n- MUST consume character and world facts **exclusively** via CSA public interfaces  \n- MUST NOT duplicate, infer, synthesize, or reinterpret character state  \n- MUST treat CSA outputs as **authoritative and read-only**  \n- MUST handle explicit `Unknown` values conservatively  \n- MUST NOT mutate CSA state  \n- MUST NOT depend on CSA internals or implementation details  \n\nCSA reports facts **only**.  \nCSA makes **no decisions**.  \nCSA enforces **nothing**.\n\nAny conflict between local assumptions, cached state, or derived context  \nand CSA output **MUST defer to CSA without exception**.\n\n---\n\n### Assessment\n\n- ✔ Single-source-of-truth clearly established  \n- ✔ No policy, enforcement, or behavior leakage  \n- ✔ Unknown-handling explicitly constrained  \n- ✔ No reach-in or shadow state permitted  \n- ✔ Upstream authority chain preserved  \n\nThis block is **lock-ready** and safe to propagate verbatim to all downstream subsystem chats (PEF, Policy, Content, IBS, ABG).\n\nNo further questions or suggestions for this section short of implementation."
+          ]
+        },
+        "create_time": 1769618022.885551,
+        "end_turn": true,
+        "id": "a125c747-0afb-4945-a114-45427f401f66",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "8ec80573-44bd-46f8-bc06-f21808e6e77d",
+          "request_id": "0ea12e8d-bcf0-448d-8e72-857c511eaaf0",
+          "turn_exchange_id": "438ab89f-5a00-4de1-b64e-6ff84352cfbd"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21115-78ad-481a-b950-4c8c27969ace"
+    },
+    "b5506c3b-1323-4ab0-a824-536142ffa7ca": {
+      "children": [
+        "bbb21e71-5c2c-4f83-bdf8-dc2487a262ed"
+      ],
+      "id": "b5506c3b-1323-4ab0-a824-536142ffa7ca",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Understood. We will apply the **same hardening standards** and proceed **one step at a time**, with **no re-litigation**, **no vague guidance**, and **no implementation**—only lockable governance artifacts.\n\nWe start where ABG is most vulnerable to authority bleed:\n\n---\n\n# 🔒 ABG — INPUT AUTHORITY & DATA CLASSIFICATION (LOCKED)\n\n## 1. Authoritative Inputs (STRICT)\n\nABG MAY consume the following inputs **only as read-only facts**:\n\n### From CSA (Authoritative)\n- Character level, role, and class *as reported*\n- Group size and membership\n- Instance or world context identifiers\n- Explicit `Unknown` values\n\n**Rules:**\n- CSA data is authoritative and final.\n- ABG MUST NOT infer missing values.\n- ABG MUST NOT smooth, guess, or backfill CSA facts.\n- `Unknown` MUST be treated conservatively and non-escalatory.\n\n---\n\n## 2. Observed Context (Non-Authoritative)\n\nABG MAY consume **observed gameplay signals** strictly as *descriptive context*:\n\nExamples (non-exhaustive):\n- Average party level dispersion\n- Recent combat outcomes (win/loss, duration)\n- Death frequency\n- Pull cadence or pacing indicators\n- Instance attempt count\n\n**Rules:**\n- Observed context is **descriptive only**, never authoritative.\n- Observed context MUST NOT override CSA facts.\n- Observed context MUST NOT be persisted as truth.\n- Observed context MUST NOT be used to infer player intent, skill, or eligibility.\n\n---\n\n## 3. Explicitly Prohibited Inputs (LOCKED)\n\nABG MUST NOT consume, reference, or depend on:\n\n- Policy decisions (from Unified Races / Classes)\n- Enforcement outcomes (from PEF)\n- Internal IBS state or behavior logic\n- Hidden NPC stats or tuning internals\n- Any private or non-contractual data from other mods\n\nIf such data is required for operation, **ABG MUST REFUSE TO LOAD**.\n\n---\n\n## 4. Input Contract Enforcement (STRICT)\n\n- All ABG inputs MUST be declared in the shared manifest.\n- Undeclared inputs are treated as **structural violations**.\n- Input schema mismatch → **hard fail at load time**.\n- Runtime discovery of undeclared inputs is prohibited.\n\n---\n\n## 5. Input Conflict Resolution (LOCKED)\n\nIf multiple inputs disagree:\n\n1. CSA facts always win.\n2. Observed context is downgraded or ignored.\n3. ABG defaults to minimal tuning.\n4. No escalation is permitted.\n\n---\n\n### Status\n\n- ❌ No inference paths  \n- ❌ No policy bleed  \n- ❌ No enforcement coupling  \n- ❌ No behavior reach-in  \n- ❌ No hidden dependencies  \n\nThis section is **conceptually complete and lock-ready**.\n\n---\n\n**Next hardening step (do not answer yet, just stating):**  \n➡️ **ABG Output Authority & Bounds**\n\nIf you want to proceed, continue pasting or say *“next”*."
+          ]
+        },
+        "create_time": 1769631027.128171,
+        "end_turn": true,
+        "id": "b5506c3b-1323-4ab0-a824-536142ffa7ca",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "1f4726d9-0630-4e6f-bfdc-144ae9ce0c7b",
+          "request_id": "bc5d1a74-baa1-46bb-8f0a-46c3f02c6f9e",
+          "turn_exchange_id": "76bcb63a-ed35-4e6a-9dc6-f1207a630a33"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21942-fab2-4c59-a384-7f9e7b695c0d"
+    },
+    "bbb21085-7761-4116-8e80-70b164168ee3": {
+      "children": [
+        "956a38ad-dd56-4726-bed0-c0fb25203191"
+      ],
+      "id": "bbb21085-7761-4116-8e80-70b164168ee3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Anything need to transfer to other chats?"
+          ]
+        },
+        "create_time": 1769631283.88479,
+        "end_turn": null,
+        "id": "bbb21085-7761-4116-8e80-70b164168ee3",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "4e91e1a2-28af-461c-b90d-c8ca8be52b12",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "19018e3c-ff02-424b-a49b-7265d1462182",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "9bb6c0d4-2819-42db-917e-a56eff483906"
+    },
+    "bbb21115-78ad-481a-b950-4c8c27969ace": {
+      "children": [
+        "a125c747-0afb-4945-a114-45427f401f66"
+      ],
+      "id": "bbb21115-78ad-481a-b950-4c8c27969ace",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 UPSTREAM AUTHORITY — CSA (LOCKED)\n\nCharacter State Authority (CSA) is the single, canonical source of truth\nfor all character and world facts.\n\nThis subsystem:\n- MUST consume character facts exclusively via CSA public interfaces\n- MUST NOT duplicate, infer, or reinterpret character state\n- MUST treat CSA outputs as authoritative, read-only facts\n- MUST handle explicit Unknown values conservatively\n- MUST NOT mutate CSA state or depend on CSA internals\n\nCSA reports facts only.\nCSA makes no decisions.\nCSA enforces nothing.\n\nAny conflict between local assumptions and CSA output MUST defer to CSA."
+          ]
+        },
+        "create_time": 1769618022.753136,
+        "end_turn": null,
+        "id": "bbb21115-78ad-481a-b950-4c8c27969ace",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "0ea12e8d-bcf0-448d-8e72-857c511eaaf0",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "438ab89f-5a00-4de1-b64e-6ff84352cfbd",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "38aead7e-e280-4dc4-9a07-19c2eaf788b9"
+    },
+    "bbb21163-2fdc-4e4f-9674-20913deb0842": {
+      "children": [
+        "38aead7e-e280-4dc4-9a07-19c2eaf788b9"
+      ],
+      "id": "bbb21163-2fdc-4e4f-9674-20913deb0842",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem\nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Policy → Content → IBS → ABG\n\nGLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT):\n\n1. Authority Gradient (LOCKED)\n- ABG consumes facts from CSA.\n- ABG MAY consume observed gameplay context and behavior signals.\n- ABG MUST NOT define policy.\n- ABG MUST NOT enforce rules.\n- ABG MUST NOT influence identity, permission, or correctness.\n\n2. Standalone + Additive Integration (LOCKED)\n- ABG MUST be fully useful as a standalone tuning mod.\n- In standalone mode, ABG adjusts difficulty and scaling using\n  observable, non-authoritative context only.\n- Integration with IBS or other systems is explicit, additive,\n  and contract-based.\n\n3. No Reach-In Rule (LOCKED)\n- ABG MUST NOT read or mutate internal state of other mods.\n- ABG operates only on published facts, events, and tuning hooks.\n\n4. Enforcement & Policy Prohibition (LOCKED)\n- ABG tunes gameplay experience ONLY.\n- ABG MUST NOT:\n  - allow or deny actions\n  - override enforcement decisions\n  - approximate policy intent\n  - correct or compensate for missing enforcement\n\n5. Conservative-By-Default Posture (LOCKED)\n- In absence of policy, enforcement, or behavior context, ABG MUST\n  default to minimal, safe tuning adjustments.\n- ABG MUST NOT escalate difficulty, rewards, or access implicitly.\n\n6. Dependency Failure Policy (STRICT — LOCKED)\n- HARD dependency missing/incompatible → ABG MUST refuse to load.\n- OPTIONAL dependency missing/incompatible → operate in STANDALONE mode.\n- Runtime dependency failure is prohibited.\n\n7. Shared Dependency Manifest (LOCKED)\n- All hard/optional dependencies and exported tuning interfaces are\n  declared via the shared manifest schema.\n- Silent assumptions of other systems are prohibited.\n\n8. Index Governance (LOCKED)\n- This chat is scoped strictly to gameplay tuning.\n- Global assumptions are not re-litigated here.\n- Boundary violations are corrected immediately."
+          ]
+        },
+        "create_time": 1769617548.605374,
+        "end_turn": null,
+        "id": "bbb21163-2fdc-4e4f-9674-20913deb0842",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "68a37d47-0784-46e3-b091-7683ce91aba8",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "d351e4f1-7a45-4ef4-961e-be40870d594e",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "37d491ae-80ae-428b-ba3f-013894190b98"
+    },
+    "bbb213b3-19fd-4019-8b8b-a4ed74485f70": {
+      "children": [
+        "08e9968e-d44a-4124-b7a5-544332e01358"
+      ],
+      "id": "bbb213b3-19fd-4019-8b8b-a4ed74485f70",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Next"
+          ]
+        },
+        "create_time": 1769631468.314968,
+        "end_turn": null,
+        "id": "bbb213b3-19fd-4019-8b8b-a4ed74485f70",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "26f09f71-fff2-4e3f-b1bd-fc1afa90745d",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "7a75a11e-1a15-4ae7-b51e-25c15232f778",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "2dd8149b-b7d7-46ce-80bb-324e48f27dbd"
+    },
+    "bbb21479-f87c-4429-a1b8-04987f222fdd": {
+      "children": [
+        "d6b12713-34da-4bbb-b175-c51151211aa9"
+      ],
+      "id": "bbb21479-f87c-4429-a1b8-04987f222fdd",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Next"
+          ]
+        },
+        "create_time": 1769631385.77947,
+        "end_turn": null,
+        "id": "bbb21479-f87c-4429-a1b8-04987f222fdd",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "a9375c59-d855-4f03-99ae-2523f0feff3f",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "9fd1100d-f46b-4e7c-854f-9b9c5c8e3de5",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "892577de-8c67-4bdb-9ac9-8a4844ec7adc"
+    },
+    "bbb2147e-09f8-4d3a-8963-f0f44444f446": {
+      "children": [
+        "70557e73-fb79-49d4-8248-8fdc8f234674"
+      ],
+      "id": "bbb2147e-09f8-4d3a-8963-f0f44444f446",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Next"
+          ]
+        },
+        "create_time": 1769631106.768884,
+        "end_turn": null,
+        "id": "bbb2147e-09f8-4d3a-8963-f0f44444f446",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "c125fd03-bd17-41b1-870b-dda37dddac18",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "1e20d596-428d-4890-be47-3cf88bba958d",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "4ee982b5-b6e6-45e9-9eb6-3b05f035a933"
+    },
+    "bbb215be-74f9-46d5-bb00-345da3c0557b": {
+      "children": [
+        "2dd8149b-b7d7-46ce-80bb-324e48f27dbd"
+      ],
+      "id": "bbb215be-74f9-46d5-bb00-345da3c0557b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "What chat does this belong in?"
+          ]
+        },
+        "create_time": 1769631409.166151,
+        "end_turn": null,
+        "id": "bbb215be-74f9-46d5-bb00-345da3c0557b",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "bfd7cd79-43f0-4814-a1b0-453a353f34ea",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "3c511a30-01d4-4778-9a46-8f5534a0ae9f",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "d6b12713-34da-4bbb-b175-c51151211aa9"
+    },
+    "bbb21661-8f24-4205-a822-7f8ed0c39840": {
+      "children": [
+        "e4b7ab8d-f9ce-4f10-b5c2-60b0d3de9086"
+      ],
+      "id": "bbb21661-8f24-4205-a822-7f8ed0c39840",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Next"
+          ]
+        },
+        "create_time": 1769631164.494998,
+        "end_turn": null,
+        "id": "bbb21661-8f24-4205-a822-7f8ed0c39840",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "4f2b6f4e-af9f-4d40-8dc8-e40b326b7255",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "9553f342-ccc4-4135-ab22-d89ce2fd5a65",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "7878b426-acc4-4a7a-96a9-f9e698e52a80"
+    },
+    "bbb21942-fab2-4c59-a384-7f9e7b695c0d": {
+      "children": [
+        "b5506c3b-1323-4ab0-a824-536142ffa7ca"
+      ],
+      "id": "bbb21942-fab2-4c59-a384-7f9e7b695c0d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Lets start going through this with the same hardening standards"
+          ]
+        },
+        "create_time": 1769631026.936654,
+        "end_turn": null,
+        "id": "bbb21942-fab2-4c59-a384-7f9e7b695c0d",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "bc5d1a74-baa1-46bb-8f0a-46c3f02c6f9e",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "76bcb63a-ed35-4e6a-9dc6-f1207a630a33",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "a125c747-0afb-4945-a114-45427f401f66"
+    },
+    "bbb21a67-4828-4419-9355-21a265625b81": {
+      "children": [
+        "6da37297-1b2b-4994-ad9f-c432b9271331"
+      ],
+      "id": "bbb21a67-4828-4419-9355-21a265625b81",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Next"
+          ]
+        },
+        "create_time": 1769631195.941346,
+        "end_turn": null,
+        "id": "bbb21a67-4828-4419-9355-21a265625b81",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "afb12f38-99a5-4260-b347-639618957d44",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "bab38bfa-36ba-4e96-9b0b-17572520cf4e",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "e4b7ab8d-f9ce-4f10-b5c2-60b0d3de9086"
+    },
+    "bbb21b30-258d-4fe7-914d-11183f0103c3": {
+      "children": [
+        "7878b426-acc4-4a7a-96a9-f9e698e52a80"
+      ],
+      "id": "bbb21b30-258d-4fe7-914d-11183f0103c3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Next"
+          ]
+        },
+        "create_time": 1769631138.307708,
+        "end_turn": null,
+        "id": "bbb21b30-258d-4fe7-914d-11183f0103c3",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "6e574506-68ae-47e4-a2d6-a6fcdbea55f5",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "fe6b2bab-e431-4fec-a7f1-3f0120da95bc",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "70557e73-fb79-49d4-8248-8fdc8f234674"
+    },
+    "bbb21d02-a09b-4ea2-ad50-94aaf2e21fe2": {
+      "children": [
+        "892577de-8c67-4bdb-9ac9-8a4844ec7adc"
+      ],
+      "id": "bbb21d02-a09b-4ea2-ad50-94aaf2e21fe2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Please give me any copy/paste for each chat, one at a time"
+          ]
+        },
+        "create_time": 1769631353.633358,
+        "end_turn": null,
+        "id": "bbb21d02-a09b-4ea2-ad50-94aaf2e21fe2",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "24ef2b2e-b181-4c42-ab72-51592ece1efd",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "3c2f45df-1b3e-4cc1-8155-836ee643569c",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "956a38ad-dd56-4726-bed0-c0fb25203191"
+    },
+    "bbb21e71-5c2c-4f83-bdf8-dc2487a262ed": {
+      "children": [
+        "4ee982b5-b6e6-45e9-9eb6-3b05f035a933"
+      ],
+      "id": "bbb21e71-5c2c-4f83-bdf8-dc2487a262ed",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Next"
+          ]
+        },
+        "create_time": 1769631068.599849,
+        "end_turn": null,
+        "id": "bbb21e71-5c2c-4f83-bdf8-dc2487a262ed",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "188546e7-6fca-415b-8c6e-05fab42ca05f",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "cba49b4e-c446-4a66-a1c9-f28c85bc361e",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "b5506c3b-1323-4ab0-a824-536142ffa7ca"
+    },
+    "bbb21fc7-bc1a-47ad-8755-167b2e8a19e2": {
+      "children": [
+        "9bb6c0d4-2819-42db-917e-a56eff483906"
+      ],
+      "id": "bbb21fc7-bc1a-47ad-8755-167b2e8a19e2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Next"
+          ]
+        },
+        "create_time": 1769631220.756986,
+        "end_turn": null,
+        "id": "bbb21fc7-bc1a-47ad-8755-167b2e8a19e2",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "c9b5ad52-ad74-4151-8cd7-9e3d2b74b12d",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "747fdba2-a190-402c-8e91-1777768adf87",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "6da37297-1b2b-4994-ad9f-c432b9271331"
+    },
+    "client-created-root": {
+      "children": [
+        "df95d76d-9cf3-47de-aecd-f4afc7524c53"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    },
+    "d6b12713-34da-4bbb-b175-c51151211aa9": {
+      "children": [
+        "bbb215be-74f9-46d5-bb00-345da3c0557b"
+      ],
+      "id": "d6b12713-34da-4bbb-b175-c51151211aa9",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "### 📌 COPY/PASTE INTO: **Content / Encounter Systems Chat**\n\n```\n## 🔒 OPTIONAL GAMEPLAY TUNING — ABG (LOCKED)\n\nABG (Auto-Balance Gameplay) provides optional, non-authoritative\ngameplay tuning outputs.\n\nContent and encounter systems MAY consume ABG outputs\nonly as bounded, advisory scaling parameters.\n\nContent systems MAY:\n- clamp ABG outputs to safe ranges\n- ignore ABG outputs entirely\n- override ABG outputs with content-local logic\n\nContent systems MUST NOT:\n- assume ABG presence for correctness, balance, or legality\n- encode hard dependencies on ABG outputs\n- persist ABG outputs as authoritative state\n\nRemoval or disablement of ABG MUST NOT invalidate\nencounters, scripts, or progression.\n```\n\n---\n\nWhen you are done pasting this into the **Content / Encounter Systems** chat, reply with **“next”** and I will give you the **final copy/paste block**."
+          ]
+        },
+        "create_time": 1769631385.967202,
+        "end_turn": true,
+        "id": "d6b12713-34da-4bbb-b175-c51151211aa9",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "6bb78ff9-94fc-458e-91f3-0d2a4957c674",
+          "request_id": "a9375c59-d855-4f03-99ae-2523f0feff3f",
+          "turn_exchange_id": "9fd1100d-f46b-4e7c-854f-9b9c5c8e3de5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21479-f87c-4429-a1b8-04987f222fdd"
+    },
+    "df95d76d-9cf3-47de-aecd-f4afc7524c53": {
+      "children": [
+        "17a83b58-dcb8-47e0-979f-088784d5a3d6"
+      ],
+      "id": "df95d76d-9cf3-47de-aecd-f4afc7524c53",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "⚖️ ABG — Auto‑Balance (Gameplay)\r\nREADME‑Ready Summary\r\nABG (Auto‑Balance Gameplay) is a policy and tuning mod that dynamically adjusts difficulty based on party composition, instance context, and server state.\r\n\r\nABG modifies experience and challenge level without owning AI logic, stats, or content. It is optional, configurable, and fully replaceable.\r\n\r\nScope + Boundaries (Opening Chat Message)\r\nScope\r\n\r\nDynamic difficulty scaling\r\n\r\nParty/raid/world context evaluation\r\n\r\nScaling caps and floors\r\n\r\nExplicitly Out of Scope\r\n\r\nAI behavior\r\n\r\nBase stat ownership\r\n\r\nRace/class rules\r\n\r\nEnforcement hooks\r\n\r\nContent implementation\r\n\r\nABG tunes gameplay experience, not correctness."
+          ]
+        },
+        "create_time": 1769494058.282,
+        "end_turn": null,
+        "id": "df95d76d-9cf3-47de-aecd-f4afc7524c53",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "86ae3e21-42b6-442e-a04c-8770beb57bc2",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "db39d892-47d6-4108-b0cd-b5e2092117ca"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    },
+    "e4b7ab8d-f9ce-4f10-b5c2-60b0d3de9086": {
+      "children": [
+        "bbb21a67-4828-4419-9355-21a265625b81"
+      ],
+      "id": "e4b7ab8d-f9ce-4f10-b5c2-60b0d3de9086",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Proceeding.\n\n---\n\n# 🔒 ABG — INTEGRATION CONTRACTS & SYSTEM BOUNDARIES (LOCKED)\n\n## 1. Integration Philosophy (LOCKED)\n\nABG integrates with other systems **only through explicit, declared contracts**.\n\nABG integration is:\n\n- Opt-in\n- Additive\n- Non-authoritative\n- Removable without side effects\n\nIf an integration is not declared, **it does not exist**.\n\n---\n\n## 2. Permitted Integration Targets (EXHAUSTIVE)\n\nABG MAY integrate with the following systems **only at declared boundaries**:\n\n- **CSA** — fact consumption (read-only)\n- **IBS** — observed behavior signals (descriptive only)\n- **Content systems** — tuning hooks only (no logic ownership)\n- **Core engine hooks** — scaling interfaces explicitly designed for tuning\n\nABG MUST NOT integrate directly with:\n\n- Policy engines\n- Enforcement systems (PEF)\n- Identity resolution logic\n- Permission or access gates\n\n---\n\n## 3. Integration Contract Requirements (STRICT)\n\nEvery integration MUST define:\n\n- Contract name and version\n- Direction of data flow\n- Authority class of data\n- Allowed frequency of interaction\n- Failure behavior\n- Removal behavior\n\nUndeclared contracts → **hard load failure**.\n\n---\n\n## 4. No Reach-In / No Call-Back Rule (LOCKED)\n\n- ABG MUST NOT call internal methods of other mods.\n- ABG MUST NOT register callbacks that alter control flow.\n- ABG MUST NOT intercept decisions or events mid-resolution.\n\nAll interaction is via:\n- published interfaces\n- declared hooks\n- passive observation\n- bounded output emission\n\n---\n\n## 5. IBS Integration Constraints (SPECIAL — LOCKED)\n\nWhen integrated with IBS:\n\n- ABG MAY observe **aggregated behavior signals only**\n- ABG MUST NOT:\n  - influence AI decision trees\n  - adjust per-entity behavior\n  - modify threat, targeting, or tactics\n- IBS MUST remain correct and complete without ABG.\n\nABG presence MUST NOT alter IBS correctness.\n\n---\n\n## 6. Content System Integration (LOCKED)\n\n- ABG MAY emit tuning parameters consumed by content.\n- Content systems MAY:\n  - clamp\n  - ignore\n  - override ABG outputs\n\nABG MUST NOT assume content compliance.\n\n---\n\n## 7. Engine Hook Constraints (STRICT)\n\n- Hooks MUST be designed for tuning, not control.\n- Hooks MUST accept bounded scalar inputs only.\n- Hooks MUST NOT expose privileged state.\n- Hook absence → ABG operates in reduced or neutral mode.\n\n---\n\n## 8. Dependency Declaration & Failure Handling (LOCKED)\n\n- All integrations MUST be declared in the shared manifest.\n- Missing OPTIONAL integration → safe degradation.\n- Missing REQUIRED integration → refuse to load.\n- Runtime integration loss → prohibited.\n\n---\n\n## 9. Removal & Replacement Guarantee (LOCKED)\n\n- ABG removal MUST NOT:\n  - break encounters\n  - invalidate saves\n  - alter legality\n  - change correctness\n- Replacement ABG implementations MUST be able to coexist\n  via contract versioning.\n\n---\n\n### Status\n\n- ❌ No implicit coupling  \n- ❌ No hidden hooks  \n- ❌ No control flow hijacking  \n- ❌ No behavioral bleed  \n- ❌ No enforcement adjacency  \n\nThis section is **fully hardened and lock-ready**.\n\n---\n\n**Next hardening step:**  \n➡️ **ABG Safety, Fairness & Player Impact Constraints**\n\nSay **“next”** when ready."
+          ]
+        },
+        "create_time": 1769631164.676732,
+        "end_turn": true,
+        "id": "e4b7ab8d-f9ce-4f10-b5c2-60b0d3de9086",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "a334cf46-aef8-4b57-8e6a-6628e836b083",
+          "request_id": "4f2b6f4e-af9f-4d40-8dc8-e40b326b7255",
+          "turn_exchange_id": "9553f342-ccc4-4135-ab22-d89ce2fd5a65"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21661-8f24-4205-a822-7f8ed0c39840"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "6. ABG Auto-Balance Gameplay",
+  "update_time": 1773541656.320014,
+  "voice": null
+}

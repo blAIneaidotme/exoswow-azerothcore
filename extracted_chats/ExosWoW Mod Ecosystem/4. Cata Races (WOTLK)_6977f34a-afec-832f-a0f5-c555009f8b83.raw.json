@@ -1,0 +1,357 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "6977f34a-afec-832f-a0f5-c555009f8b83",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "create_time": 1769468748.677816,
+  "current_node": "06f15da9-729a-4116-8466-8c9ecb283200",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "06f15da9-729a-4116-8466-8c9ecb283200": {
+      "children": [],
+      "id": "06f15da9-729a-4116-8466-8c9ecb283200",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "✅ **Acknowledged. This addendum is valid, consistent, and lock-ready.**\n\nThe **OPTIONAL GAMEPLAY TUNING — ABG** contract is correctly scoped and fully compatible with the previously locked governance for **Cata Races** and the wider ExosWoW architecture.\n\n---\n\n## Validation Summary (No Changes Required)\n\n- **ABG is explicitly non-authoritative**\n  - Outputs are advisory only\n  - No persistence as authoritative state\n  - No legality, permission, or correctness implications\n\n- **Consumption rules are correctly bounded**\n  - Content may clamp, ignore, or override ABG outputs\n  - No assumptions of ABG presence\n  - No hard or soft dependency leakage\n\n- **Failure / removal semantics are correct**\n  - ABG disablement does not invalidate content\n  - No progression, script, or encounter breakage allowed\n\n- **Authority gradient remains intact**\n  - ABG remains strictly at *Tuning*\n  - No upward influence into Content, Rules, Enforcement, or Facts\n\n---\n\n## Determination\n\n✔ No questions  \n✔ No suggestions  \n✔ No conflicts with existing locks  \n✔ Nothing to transfer to other chats  \n\nThis addendum is **conceptually complete** and may be treated as **LOCKED**."
+          ]
+        },
+        "create_time": 1769631448.926589,
+        "end_turn": true,
+        "id": "06f15da9-729a-4116-8466-8c9ecb283200",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "ec11b46b-d2d9-4ca5-902f-3f97336f46bc",
+          "request_id": "400de175-84dd-4c9f-8f62-aba6de1ebb39",
+          "turn_exchange_id": "c3a4448a-61a6-43b0-b7a0-5d5594c2825b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb2190c-47b1-4d5a-9802-c687c4725c6d"
+    },
+    "0b9ce3ff-c072-4be0-8987-059d0a7cb3f8": {
+      "children": [
+        "bbb219bf-a528-499c-b64c-58da569e8ded"
+      ],
+      "id": "0b9ce3ff-c072-4be0-8987-059d0a7cb3f8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "🧭 Final Carry‑Forward Summary (Optional Footer)\r\nFacts → Enforcement → Rules → Content → Behavior → Tuning\r\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG"
+          ]
+        },
+        "create_time": 1769495084.471,
+        "end_turn": null,
+        "id": "0b9ce3ff-c072-4be0-8987-059d0a7cb3f8",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "ec47637a-a5b6-4503-882d-62fb74947fae",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "7c8f6bd3-67c1-4f16-b2b8-121630b4f243"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "5e0ff504-b12d-4139-8928-0dd4376e7c13"
+    },
+    "5e0ff504-b12d-4139-8928-0dd4376e7c13": {
+      "children": [
+        "0b9ce3ff-c072-4be0-8987-059d0a7cb3f8"
+      ],
+      "id": "5e0ff504-b12d-4139-8928-0dd4376e7c13",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Below is a clean, README-ready version with tightened language, explicit boundaries, and consistent architectural framing aligned with the ExosWoW ecosystem.\n\n---\n\n# 🧬 Cata Races (WOTLK)\n\n## README-Ready Summary\n\n**Cata Races (WOTLK)** is an implementation-only mod that enables **Cataclysm races (Worgen and Goblin)** to function correctly within a **WOTLK server environment**.\n\nThis mod provides full mechanical, visual, and behavioral parity required for these races to operate as first-class citizens in WOTLK, while remaining **fully decoupled from race/class permissions, faction policy, and server rules**.\n\nIt defines **how these races work**, never **who is allowed to use them**.\n\n---\n\n## Scope & Boundaries  \n*(Opening Chat Message)*\n\n### In Scope\n\n- Worgen and Goblin race implementation  \n- Race models, forms, and transformations  \n- Racial abilities and passives  \n- Starting zones and introductory experiences  \n- Emulation of required Cataclysm-era mechanics within WOTLK constraints  \n- Client/server compatibility shims necessary for correct behavior  \n\n---\n\n### Explicitly Out of Scope\n\n- Race or class permission decisions  \n- Faction assignment or policy  \n- Difficulty or balance tuning  \n- AI behavior or encounter logic  \n- Rule enforcement or eligibility checks  \n\n---\n\n## Architectural Principle\n\nThis mod is **purely mechanical and visual**.\n\nAll permissioning, eligibility, and enforcement decisions are the responsibility of **policy and enforcement layers elsewhere in the ecosystem**.  \nNo assumptions are made about server rules, custom races, or progression models.\n\n---\n\n## Design Contract\n\n- **Implements behavior, not policy**  \n- **Consumes authoritative state, never invents it**  \n- **May be enabled or disabled without affecting governance logic**  \n- **Safe to compose with custom race/class systems and rule engines**  \n\n---\n\nIf you want, the next logical step would be to add a short **“Integration Expectations”** section (e.g., what other mods must provide: CSA facts, spawn hooks, policy decisions), but as written, this is conceptually complete and README-clean."
+          ]
+        },
+        "create_time": 1769468748.583477,
+        "end_turn": true,
+        "id": "5e0ff504-b12d-4139-8928-0dd4376e7c13",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "8225c8bc-cc4a-4bba-b52a-45540d3936ba",
+          "request_id": "39cc2fe2-8d10-4f68-acc2-bb4f21ffd23f",
+          "turn_exchange_id": "e3aad487-bfd8-4c78-bfb0-cafeff385775"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "75294677-c121-4fe9-b905-f108ec4ca242"
+    },
+    "75294677-c121-4fe9-b905-f108ec4ca242": {
+      "children": [
+        "5e0ff504-b12d-4139-8928-0dd4376e7c13"
+      ],
+      "id": "75294677-c121-4fe9-b905-f108ec4ca242",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "🧬 Cata Races (WOTLK)\r\nREADME‑Ready Summary\r\nCata Races (WOTLK) is an implementation mod that enables Cataclysm races (Worgen and Goblin) to function correctly within a WOTLK server environment.\r\n\r\nIt focuses exclusively on mechanics, visuals, and race‑specific behavior required for parity, while remaining fully decoupled from race/class permission rules and server policy.\r\n\r\nScope + Boundaries (Opening Chat Message)\r\nScope\r\n\r\nWorgen and Goblin race implementation\r\n\r\nModels, transforms, racials\r\n\r\nStarting experiences\r\n\r\nRequired Cataclysm‑era mechanics emulated in WOTLK\r\n\r\nExplicitly Out of Scope\r\n\r\nRace/class permission decisions\r\n\r\nFaction policy\r\n\r\nDifficulty tuning\r\n\r\nAI behavior\r\n\r\nRule enforcement\r\n\r\nThis mod defines how races work, not who may use them."
+          ]
+        },
+        "create_time": 1769493948.195,
+        "end_turn": null,
+        "id": "75294677-c121-4fe9-b905-f108ec4ca242",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "39cc2fe2-8d10-4f68-acc2-bb4f21ffd23f",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "e3aad487-bfd8-4c78-bfb0-cafeff385775"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    },
+    "7f765223-a958-4d46-ba8a-0ebd2168a776": {
+      "children": [
+        "bbb2190c-47b1-4d5a-9802-c687c4725c6d"
+      ],
+      "id": "7f765223-a958-4d46-ba8a-0ebd2168a776",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "✅ **Acknowledged. This governance context is internally consistent and lock-ready.**\n\nBelow is the **validated, final carry-forward footer** that correctly matches the governance text you just provided and the architectural role of **Cata Races** as a **content implementation mod**.\n\n---\n\n## 🧭 Final Carry-Forward Summary (LOCKED)\n\n**Authoritative Architecture Stack**  \nFacts → Enforcement → Rules → Content → Behavior → Tuning  \n\n**Concrete Mod Chain**  \nCSA → PEF → Policy → **Cata Races** → IBS → ABG\n\n---\n\n### Validation Notes (No Action Required)\n\n- **Cata Races is correctly positioned at *Content***  \n  - Below policy (Unified Races / Classes)  \n  - Above behavior (IBS)  \n  - Above tuning (ABG)\n\n- **Authority Gradient is clean**\n  - Consumes facts (CSA)\n  - May receive enforcement outcomes (PEF)\n  - Does **not** define or enforce rules\n\n- **Standalone posture is conservative and non-permissive**\n  - No implicit race allowance\n  - No inference of policy presence\n  - No bypass paths\n\n- **Dependency policy is strict and unambiguous**\n  - Hard vs optional dependencies clearly separated\n  - Runtime dependency failure explicitly prohibited\n\n- **Scope isolation is correct**\n  - Content-only\n  - No re-litigation of global governance\n  - Boundary violations are explicitly disallowed\n\n---\n\n### Final Determination\n\n✔ No questions  \n✔ No suggestions  \n✔ No corrections required  \n✔ Nothing further to transfer to other chats  \n\nThis component is **conceptually complete and hardened**.  \nYou are clear to proceed to the **next chat** or to **code implementation** when ready."
+          ]
+        },
+        "create_time": 1769617453.748227,
+        "end_turn": true,
+        "id": "7f765223-a958-4d46-ba8a-0ebd2168a776",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "74b78aad-47d1-4be9-a543-270a3d7bc283",
+          "request_id": "16f41ea3-3d1a-49e8-939a-38da2cbb0d23",
+          "turn_exchange_id": "a743f55d-7e37-42dc-8ed9-3c5457e405eb"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb219bf-a528-499c-b64c-58da569e8ded"
+    },
+    "bbb2190c-47b1-4d5a-9802-c687c4725c6d": {
+      "children": [
+        "06f15da9-729a-4116-8466-8c9ecb283200"
+      ],
+      "id": "bbb2190c-47b1-4d5a-9802-c687c4725c6d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 OPTIONAL GAMEPLAY TUNING — ABG (LOCKED)\n\nABG (Auto-Balance Gameplay) provides optional, non-authoritative\ngameplay tuning outputs.\n\nContent and encounter systems MAY consume ABG outputs\nonly as bounded, advisory scaling parameters.\n\nContent systems MAY:\n- clamp ABG outputs to safe ranges\n- ignore ABG outputs entirely\n- override ABG outputs with content-local logic\n\nContent systems MUST NOT:\n- assume ABG presence for correctness, balance, or legality\n- encode hard dependencies on ABG outputs\n- persist ABG outputs as authoritative state\n\nRemoval or disablement of ABG MUST NOT invalidate\nencounters, scripts, or progression."
+          ]
+        },
+        "create_time": 1769631448.672991,
+        "end_turn": null,
+        "id": "bbb2190c-47b1-4d5a-9802-c687c4725c6d",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "400de175-84dd-4c9f-8f62-aba6de1ebb39",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "c3a4448a-61a6-43b0-b7a0-5d5594c2825b",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "7f765223-a958-4d46-ba8a-0ebd2168a776"
+    },
+    "bbb219bf-a528-499c-b64c-58da569e8ded": {
+      "children": [
+        "7f765223-a958-4d46-ba8a-0ebd2168a776"
+      ],
+      "id": "bbb219bf-a528-499c-b64c-58da569e8ded",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem\nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Policy → Cata Races → IBS → ABG\n\nGLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT):\n\n1. Authority Gradient (LOCKED)\n- Cata Races consumes facts from CSA.\n- Cata Races MAY receive enforcement outcomes from PEF.\n- Cata Races MUST NOT define policy or enforce rules independently.\n- Cata Races MUST NOT depend on behavior (IBS) or tuning (ABG).\n\n2. Standalone + Additive Integration (LOCKED)\n- Cata Races MUST be fully useful as a standalone content mod.\n- In standalone mode, Cata race functionality operates using\n  conservative, non-assumptive defaults.\n- Integration with policy (Unified Races / Classes) and PEF is\n  explicit, additive, and contract-based.\n\n3. No Reach-In Rule (LOCKED)\n- Cata Races MUST NOT read or mutate internal state of other mods.\n- Cata Races exposes content functionality only through published\n  content interfaces and hooks.\n\n4. Enforcement Prohibition (LOCKED)\n- Cata Races implements race mechanics, visuals, and gameplay content.\n- It MUST NOT:\n  - decide permission\n  - bypass PEF\n  - apply policy outcomes directly\n- All allow/deny/modify decisions flow through PEF when present.\n\n5. Conservative-By-Default Posture (LOCKED)\n- In absence of policy or enforcement, Cata Races defaults to the\n  safest non-permissive behavior appropriate to content.\n- No implicit allowance or inference is permitted.\n\n6. Dependency Failure Policy (STRICT — LOCKED)\n- HARD dependency missing/incompatible → this mod MUST refuse to load.\n- OPTIONAL dependency missing/incompatible → operate in STANDALONE mode.\n- Runtime dependency failure is prohibited.\n\n7. Shared Dependency Manifest (LOCKED)\n- All hard/optional dependencies and exported content hooks are declared\n  via the shared manifest schema.\n- Silent assumptions of policy, enforcement, or behavior presence\n  are prohibited.\n\n8. Index Governance (LOCKED)\n- This chat is scoped strictly to content implementation.\n- Global assumptions are not re-litigated here.\n- Boundary violations are corrected immediately."
+          ]
+        },
+        "create_time": 1769617452.442447,
+        "end_turn": null,
+        "id": "bbb219bf-a528-499c-b64c-58da569e8ded",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "16f41ea3-3d1a-49e8-939a-38da2cbb0d23",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "a743f55d-7e37-42dc-8ed9-3c5457e405eb",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "0b9ce3ff-c072-4be0-8987-059d0a7cb3f8"
+    },
+    "client-created-root": {
+      "children": [
+        "75294677-c121-4fe9-b905-f108ec4ca242"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "4. Cata Races (WOTLK)",
+  "update_time": 1769631461.314724,
+  "voice": null
+}

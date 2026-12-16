@@ -1,0 +1,131 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": [],
+  "context_truncation_continuation": null,
+  "conversation_id": "697a87c3-c000-8328-976d-3a98aa993db3",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "create_time": 1769637828.811377,
+  "current_node": "768fd016-7ce8-443f-a1a7-4e5dcb0278b1",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "4b1c9b7e-ba2b-489e-ba0e-e7071dfbda54": {
+      "children": [
+        "768fd016-7ce8-443f-a1a7-4e5dcb0278b1"
+      ],
+      "id": "4b1c9b7e-ba2b-489e-ba0e-e7071dfbda54",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🧭 GCH — Gameplay Context HUD (CONCEPT / OPTIONAL)\n\nGCH (Gameplay Context HUD) is a proposed, OPTIONAL player-facing UI\ncomponent in the ExosWoW Ultimate Mod Ecosystem.\n\nGCH provides a READ-ONLY, authoritative visualization of current\ngameplay context so players can understand WHAT is happening and WHY.\n\nThis chat exists to park, refine, or discard the concept.\nNo implementation commitment is implied.\n\n---\n\n## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem\nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA / WSA → PEF → Policy → Content → IBS → ABG\n\nGCH sits OUTSIDE the authority stack as a PRESENTATION layer only.\n\n---\n\n## INTENDED ROLE (PLAYER VISIBILITY ONLY)\n\nGCH presents authoritative context to players, such as:\n- difficulty or mode context (e.g. Hard Mode active)\n- encounter or instance modifiers\n- world or zone danger level\n- behavior escalation state\n- tuning posture (high-level, non-numeric)\n\nGCH MAY:\n- display icons, meters, panels, or overlays\n- expose a clean, read-only addon API for context queries\n\nGCH MUST NOT:\n- define facts\n- influence policy\n- enforce rules\n- tune gameplay\n- grant or deny permissions\n- expose hidden math or exploitable internals\n\n---\n\n## GLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT)\n\n1. Non-Authoritative Presentation (LOCKED)\n- GCH is DISPLAY-ONLY.\n- GCH MUST NOT influence gameplay outcomes or decisions.\n\n2. Standalone + Additive Integration (LOCKED)\n- GCH MUST be useful as a standalone UI mod.\n- Integration with CSA, WSA, PEF, IBS, or ABG is explicit and additive.\n- No mod may require GCH to function.\n\n3. No Reach-In Rule (LOCKED)\n- GCH consumes published facts and signals ONLY.\n- GCH MUST NOT read or mutate internal state of any mod.\n\n4. Enforcement & Policy Prohibition (LOCKED)\n- GCH MUST NOT gate, block, or allow any action.\n- GCH MUST NOT approximate or explain policy intent beyond\n  what is explicitly published.\n\n5. Conservative-by-Default Posture (LOCKED)\n- If context information is unavailable or ambiguous, GCH MUST\n  display “unknown” or hide the element rather than infer.\n\n6. Dependency Failure Policy (STRICT — LOCKED)\n- GCH MUST have no HARD dependencies on other ExosWoW mods.\n- OPTIONAL integrations MUST degrade cleanly.\n- Runtime dependency failure is prohibited.\n\n7. Shared Dependency Manifest (LOCKED)\n- GCH declares consumed context interfaces and exported addon APIs\n  via the shared manifest schema.\n- Silent assumptions of system presence are prohibited.\n\n8. Index Governance (LOCKED)\n- This chat is scoped strictly to GCH concept and governance.\n- Global assumptions are not re-litigated here.\n- Boundary violations are corrected immediately.\n\n---\n\n## STATUS\n\n- Component: OPTIONAL / UI / PLAYER-FACING / CONCEPT\n- Authority: NONE\n- Standalone: YES\n- Removable: YES (loss of context visibility only)\n\nRemoving GCH MUST NOT affect gameplay correctness or enforcement."
+          ]
+        },
+        "create_time": 1769637827.98,
+        "end_turn": null,
+        "id": "4b1c9b7e-ba2b-489e-ba0e-e7071dfbda54",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "cb383e8d-8f1e-4f74-b176-c576573d0d13",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "ca8ec9ee-b351-4e43-987f-299d441de844"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    },
+    "768fd016-7ce8-443f-a1a7-4e5dcb0278b1": {
+      "children": [],
+      "id": "768fd016-7ce8-443f-a1a7-4e5dcb0278b1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This concept is internally consistent and *properly placed* outside the authority stack. At a governance level, it is already cleaner than most UI-layer proposals I see. That said, there **are a few concrete refinements and edge-case locks** worth addressing now, while this is still conceptual.\n\nBelow are **targeted questions + suggestions**, scoped strictly to GCH and aligned with your non-negotiables.\n\n---\n\n## 1. Clarify the Authority Source Contract (Suggestion)\n\nRight now GCH is described as “authoritative visualization,” which is correct *from the player’s point of view*, but you should explicitly lock this phrasing:\n\n**Recommendation (conceptual lock):**\n> GCH displays *authoritatively sourced* context, not *authoritative interpretations*.\n\nWhy this matters:\n- Prevents future drift where GCH is accused of “being wrong” when the underlying mod changes semantics.\n- Makes it explicit that *authority ends at the producer*, not the renderer.\n\nThis aligns perfectly with your CSA/PEF separation philosophy.\n\n---\n\n## 2. Add an Explicit “Visibility Budget” Rule (New Governance Suggestion)\n\nYou already prohibit exposing exploitable internals, but this can be tightened further.\n\n**Proposed rule: Visibility Budget (LOCKABLE)**\n- GCH may only display **coarse, categorical, or state-based context**\n- Numeric values are prohibited unless explicitly published as player-facing by the source mod\n- Any context that could be reverse-engineered into tuning parameters is disallowed by default\n\nExample:\n- ✅ “Hard Mode Active”\n- ❌ “Enemy damage +18%”\n- ✅ “Behavior Escalation: High”\n- ❌ “Threat threshold crossed at 0.73”\n\nThis prevents ABG/IBS leakage without relying on “good behavior.”\n\n---\n\n## 3. Define a Context Freshness & Staleness Policy (Gap)\n\nWhat happens if context becomes stale?\n\nRight now you say:\n> “If context information is unavailable or ambiguous, show unknown or hide.”\n\nThat’s good, but incomplete.\n\n**Add one of the following (pick one and lock it):**\n- **Strict live-only:** GCH displays only data refreshed within the current frame/tick window\n- **Soft stale indicator:** GCH may display last-known context *only if clearly marked as stale*\n\nI recommend **strict live-only** for safety. It reinforces:\n- No caching authority\n- No accidental inference\n- No desync blame\n\n---\n\n## 4. Add a “No Player Optimization Guarantee” (Strong Suggestion)\n\nThis is subtle but important.\n\n**Proposed invariant:**\n> GCH must not provide sufficient information for players to optimize or game systems beyond what emergent gameplay already allows.\n\nThis is **not** about hiding difficulty—it’s about preventing:\n- Pre-pull scouting advantages\n- Addon-driven min/max behavior\n- Soft enforcement via UI pressure\n\nThis protects IBS and ABG from becoming “solved” through UI telemetry.\n\n---\n\n## 5. API Shape Question (Clarification Needed)\n\nYou mention:\n> “expose a clean, read-only addon API for context queries”\n\nTwo clarifying questions (answering them locks this down):\n\n1. Is the API **pull-only**, or may it emit events?\n   - I strongly recommend **pull-only**, with optional change notifications that carry *no payload*, only “context updated.”\n\n2. Is the API **namespaced and versioned** from day one?\n   - If yes, state it explicitly now to avoid ABI debt.\n\nNeither question blocks the concept, but answering them prevents future churn.\n\n---\n\n## 6. Add a “UI Neutrality” Clause (Optional but Clean)\n\nThis is more philosophical, but fits your ecosystem tone.\n\n**Suggested clause:**\n> GCH must not editorialize, warn, instruct, or recommend player behavior.  \n> It reports context, not guidance.\n\nExample:\n- ✅ “Zone Danger: Elevated”\n- ❌ “You should leave this area”\n- ❌ “Group recommended”\n\nThis keeps GCH from creeping into soft policy or coaching.\n\n---\n\n## 7. Explicit Discard Criteria (Very Healthy Addition)\n\nSince this chat exists to *park, refine, or discard* the concept, define when it should be dropped.\n\n**Suggested discard triggers:**\n- If any core mod must add special-case logic “for GCH”\n- If gameplay balance discussions start referencing GCH visibility\n- If players treat GCH as required knowledge for success\n\nThis gives you a clean exit without sunk-cost bias.\n\n---\n\n## Bottom Line\n\n**No red flags. No boundary violations. No authority leaks.**  \nThis is a *well-disciplined, properly scoped presentation layer*.\n\n**Net assessment:**\n- ✔ Concept is viable\n- ✔ Governance alignment is strong\n- 🔧 A few locks would harden it further\n- ❌ Nothing here *requires* implementation\n\nIf you want, next steps could be:\n- Lock the additional rules above\n- Or formally mark GCH as “Archived Concept — Approved but Unscheduled”\n- Or discard it cleanly with rationale\n\nTell me which direction you want to go, and I’ll stay strictly within that scope."
+          ]
+        },
+        "create_time": 1769637828.714632,
+        "end_turn": true,
+        "id": "768fd016-7ce8-443f-a1a7-4e5dcb0278b1",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "eb83cab8-977d-40c2-b197-d8aeede2019e",
+          "request_id": "cb383e8d-8f1e-4f74-b176-c576573d0d13",
+          "turn_exchange_id": "ca8ec9ee-b351-4e43-987f-299d441de844"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "4b1c9b7e-ba2b-489e-ba0e-e7071dfbda54"
+    },
+    "client-created-root": {
+      "children": [
+        "4b1c9b7e-ba2b-489e-ba0e-e7071dfbda54"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "11. GCH — Gameplay Context HUD",
+  "update_time": 1773541385.064068,
+  "voice": null
+}

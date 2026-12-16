@@ -1,0 +1,131 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "697a88a9-d140-8329-b938-bede39bc54c0",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "create_time": 1769638064.484048,
+  "current_node": "5eb71c79-2710-478c-b345-008c69d28771",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "5eb71c79-2710-478c-b345-008c69d28771": {
+      "children": [],
+      "id": "5eb71c79-2710-478c-b345-008c69d28771",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Understood. Treating this as a **concept hardening pass** only. I’ll avoid re-litigating locked assumptions and focus on gaps, edge cases, and clarifications worth deciding **before** any code exists.\n\n---\n\n## ✅ Conceptual Soundness (High-Level)\n\nPIDS is **internally consistent** with the ExosWoW stack:\n\n- Correctly placed **at the UI boundary**\n- Emits **descriptive, player-declared facts only**\n- Cleanly non-authoritative\n- Fully removable without semantic impact\n- Aligns with CSA’s “reports facts, never decides” posture\n\nThere are **no architectural violations** in its current framing.\n\nThat said, there are a few areas where tightening now will prevent future ambiguity or misuse.\n\n---\n\n## 🔍 Key Questions to Lock Down\n\n### 1. What is the *semantic shape* of “intent”?\nRight now, intent is described narratively. You should decide **one** of the following and lock it:\n\n- **Enumerated declarations** (finite, versioned set)\n- **Freeform labels** (strings, tags, UI text)\n- **Hybrid** (enum + optional annotation)\n\n**Recommendation (strong):_unlock now):**\n- Intent = `intent_type (enum)` + `declared_at` + `confidence_level (optional)`  \n- No freeform text stored in CSA (UI-only display if needed)\n\nThis prevents:\n- Semantic drift\n- Policy authors inferring meaning from prose\n- Accidental authority leakage\n\n---\n\n### 2. Is intent **session-scoped or persistent**?\nThis is not stated, and it matters.\n\nOptions:\n- **Session-only** (clears on logout / instance exit)\n- **Character-persistent**\n- **Explicitly player-resettable**\n\n**Recommendation:**\n- Default = **session-scoped**\n- Persistence (if ever allowed) must be:\n  - Explicit\n  - Player-visible\n  - Policy-agnostic\n\nThis reinforces the “no entitlement” rule.\n\n---\n\n### 3. Can intent conflict with itself?\nExample:\n- Player declares `CASUAL` and later `SPEEDRUN`\n\nYou should define:\n- Can multiple intents coexist?\n- Is replacement allowed?\n- Is ambiguity surfaced or collapsed?\n\n**Recommendation:**\n- Allow **exactly one active intent**\n- New declaration replaces the previous one\n- Consumers receive either:\n  - a single intent, or\n  - `NO_INTENT`\n\nNo merging, no weighting.\n\n---\n\n### 4. What does CSA expose, exactly?\nYou state:\n> “feeds NON-AUTHORITATIVE FACTS into CSA”\n\nYou should lock the **fact model**, not just the philosophy.\n\nExample (conceptual, not code):\n\n- `player_declared_intent: {`\n  - `intent_id`\n  - `declared_at`\n  - `source = PLAYER_UI`\n  - `authority = NONE`\n`}`\n\n**Critical:**  \nCSA must not normalize, interpret, or “clean up” intent.  \nIt merely reports *that the player said X at time T*.\n\n---\n\n## 🧯 Abuse & Misuse Prevention (Conceptual)\n\nThese are not implementation details—they’re **governance protections**.\n\n### 5. No implicit promises in UI language\nYou should explicitly state (in governance, not UX copy):\n\n- UI text must not imply:\n  - better loot\n  - easier encounters\n  - preferential treatment\n- Even soft phrasing like *“helps the system understand you”* is risky\n\n**Recommendation:**\n- Add a rule:  \n  **UI language must frame intent as “informational only.”**\n\n---\n\n### 6. Intent must be ignorable without signaling error\nYou already imply this, but it’s worth locking explicitly:\n\n- Consumers may:\n  - ignore intent silently\n  - log it\n  - display it\n- They must **never** warn, fail, or alter correctness due to intent absence\n\nThis prevents “soft dependency” creep.\n\n---\n\n## 🔗 Integration Clarifications (Optional but Worth Locking)\n\n### 7. Intent ≠ Preference ≠ Consent\nFuture contributors may confuse these.\n\nYou may want a **terminology guardrail**:\n\n- Intent:\n  - Player-declared\n  - Non-binding\n- Preference:\n  - Policy-defined\n  - Opt-in\n- Consent:\n  - Explicit\n  - Enforced elsewhere\n\nPIDS supports **intent only**.\n\n---\n\n### 8. Telemetry / analytics prohibition?\nNot mentioned, but relevant.\n\nQuestion to decide now:\n- Is PIDS intent allowed to be aggregated for analytics?\n\n**Recommendation:**\n- Default: **NO**\n- If allowed later, must be:\n  - explicitly disclosed\n  - decoupled from gameplay systems\n\n---\n\n## 📌 Final Assessment\n\n- ✅ No architectural conflicts\n- ✅ Correct authority posture\n- ✅ Clean removal semantics\n- ⚠️ Needs clarification on:\n  - intent shape\n  - scope/lifetime\n  - coexistence rules\n  - CSA exposure contract\n  - UI language constraints\n\nIf you lock the 6–8 items above, **PIDS is conceptually complete** and safe to park indefinitely without risk to the ecosystem.\n\nIf you want, next we can:\n- formally declare this **“Conceptually Frozen / Parked”**, or\n- draft a **single governance addendum block** that captures all of the above in one place."
+          ]
+        },
+        "create_time": 1769638064.367091,
+        "end_turn": true,
+        "id": "5eb71c79-2710-478c-b345-008c69d28771",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "0a8ff1fa-54f7-4dec-b668-59a8f4ac773c",
+          "request_id": "f004ba39-a895-4b13-b679-5c8d5cc42053",
+          "turn_exchange_id": "b3dbe1d0-53ad-44a5-860e-e5890632f89b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "b6b1bf73-f46b-419a-8e04-017ba96f0469"
+    },
+    "b6b1bf73-f46b-419a-8e04-017ba96f0469": {
+      "children": [
+        "5eb71c79-2710-478c-b345-008c69d28771"
+      ],
+      "id": "b6b1bf73-f46b-419a-8e04-017ba96f0469",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🧭 PIDS — Player Intent Declaration System (CONCEPT / OPTIONAL)\n\nPIDS (Player Intent Declaration System) is a proposed, OPTIONAL\nplayer-facing declaration component in the ExosWoW Ultimate Mod Ecosystem.\n\nPIDS allows players to DECLARE INTENT via UI without granting authority,\npermission, or guarantees.\n\nThis chat exists to park, refine, or discard the concept.\nNo implementation commitment is implied.\n\n---\n\n## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem\nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA / WSA → PEF → Policy → Content → IBS → ABG\n\nPIDS sits AT THE UI BOUNDARY and feeds NON-AUTHORITATIVE FACTS into CSA.\n\n---\n\n## INTENDED ROLE (INTENT DECLARATION ONLY)\n\nPIDS allows players to declare non-authoritative intent such as:\n- challenge preference\n- learning mode\n- exploration focus\n- speedrun or efficiency focus\n- casual or relaxed play\n\nDeclared intent:\n- is recorded as a PLAYER-DECLARED FACT\n- does NOT grant permission\n- does NOT override policy\n- may be ignored by policy or enforcement\n\nPIDS MUST NOT:\n- grant access\n- bypass enforcement\n- guarantee outcomes\n- imply entitlement\n\n---\n\n## GLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT)\n\n1. Non-Authoritative Intent (LOCKED)\n- Player intent is DESCRIPTIVE, not PRESCRIPTIVE.\n- Intent MUST NOT influence decisions unless policy explicitly allows it.\n\n2. Standalone + Additive Integration (LOCKED)\n- PIDS MUST be useful as a standalone social/UI clarity mod.\n- Integrations with ABG, IBS, or UI addons are explicit and optional.\n- No mod may require PIDS to function.\n\n3. No Reach-In Rule (LOCKED)\n- PIDS MUST NOT read or mutate internal state of other mods.\n- PIDS emits intent ONLY via published interfaces.\n\n4. Enforcement & Policy Prohibition (LOCKED)\n- PIDS MUST NOT apply enforcement.\n- PIDS MUST NOT infer or suggest policy outcomes.\n\n5. Conservative-By-Default Posture (LOCKED)\n- If intent data is unavailable or ambiguous, consumers MUST assume\n  NO intent rather than infer.\n\n6. Dependency Failure Policy (STRICT — LOCKED)\n- PIDS MUST have no HARD dependencies on other ExosWoW mods.\n- OPTIONAL integrations MUST degrade cleanly.\n- Runtime dependency failure is prohibited.\n\n7. Shared Dependency Manifest (LOCKED)\n- PIDS declares exported intent interfaces and consumed CSA hooks\n  via the shared manifest schema.\n- Silent assumptions of system presence are prohibited.\n\n8. Index Governance (LOCKED)\n- This chat is scoped strictly to PIDS concept and governance.\n- Global assumptions are not re-litigated here.\n- Boundary violations are corrected immediately.\n\n---\n\n## STATUS\n\n- Component: OPTIONAL / UI / PLAYER-DECLARED CONTEXT / CONCEPT\n- Authority: NONE\n- Standalone: YES\n- Removable: YES (loss of intent visibility only)\n\nRemoving PIDS MUST NOT affect correctness, legality, or enforcement."
+          ]
+        },
+        "create_time": 1769638064.077,
+        "end_turn": null,
+        "id": "b6b1bf73-f46b-419a-8e04-017ba96f0469",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "f004ba39-a895-4b13-b679-5c8d5cc42053",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "b3dbe1d0-53ad-44a5-860e-e5890632f89b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    },
+    "client-created-root": {
+      "children": [
+        "b6b1bf73-f46b-419a-8e04-017ba96f0469"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "13. PIDS — Player Intent Declaration System",
+  "update_time": 1769638115.987439,
+  "voice": null
+}

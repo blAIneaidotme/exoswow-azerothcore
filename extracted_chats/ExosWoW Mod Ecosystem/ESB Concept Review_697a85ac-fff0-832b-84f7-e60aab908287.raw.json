@@ -1,0 +1,131 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "697a85ac-fff0-832b-84f7-e60aab908287",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "create_time": 1769637294.771608,
+  "current_node": "c75a9398-2696-4496-8599-6dcd58927291",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "0a57af3e-66fe-4a1a-9a21-3271049ae98d": {
+      "children": [
+        "c75a9398-2696-4496-8599-6dcd58927291"
+      ],
+      "id": "0a57af3e-66fe-4a1a-9a21-3271049ae98d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🧭 ESB — Event & Signal Bus (CONCEPT / OPTIONAL)\n\nESB (Event & Signal Bus) is a proposed, OPTIONAL infrastructure component\nin the ExosWoW Ultimate Mod Ecosystem.\n\nESB provides a standardized, non-authoritative mechanism for publishing\nand subscribing to EVENTS and SIGNALS across mods.\n\nThis chat exists to park, refine, or discard the concept.\nNo implementation commitment is implied.\n\n---\n\n## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem\nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA / WSA → PEF → Policy → Content → IBS → ABG\n\nESB sits OUTSIDE the authority stack as neutral infrastructure.\n\n---\n\n## INTENDED ROLE (PLUMBING ONLY)\n\nESB provides:\n- standardized event emission\n- standardized subscription contracts\n- explicit signal semantics\n\nExamples (non-exhaustive):\n- character state change events\n- policy decision notifications\n- enforcement outcome signals\n- content lifecycle hooks\n- behavior or tuning context signals\n\nESB MUST NOT:\n- define facts\n- define policy\n- enforce rules\n- modify gameplay state\n- infer intent or permission\n\n---\n\n## GLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT)\n\n1. Authority Neutrality (LOCKED)\n- ESB carries information ONLY.\n- ESB MUST NOT become a source of truth.\n- ESB MUST NOT change meaning or semantics of signals.\n\n2. Standalone + Additive Integration (LOCKED)\n- ESB MUST be fully removable.\n- Mods MUST NOT require ESB to function unless declared as a HARD dependency.\n- Integrations are additive and optional by default.\n\n3. No Reach-In Rule (LOCKED)\n- ESB MUST NOT read or mutate internal state of any mod.\n- ESB exposes only published, declared events and signals.\n\n4. Enforcement Prohibition (LOCKED)\n- ESB MUST NOT gate, block, allow, or modify any action.\n- ESB is transport, not decision-making.\n\n5. Conservative-by-Default Posture (LOCKED)\n- If a signal is missing, delayed, or unavailable, consumers MUST\n  degrade safely without inferring meaning.\n\n6. Dependency Failure Policy (STRICT — LOCKED)\n- ESB MUST have no HARD dependencies on other ExosWoW mods.\n- OPTIONAL integrations MUST degrade cleanly.\n- Runtime dependency failure is prohibited.\n\n7. Shared Dependency Manifest (LOCKED)\n- ESB declares exported event contracts via the shared manifest schema.\n- Mods consuming ESB MUST explicitly declare usage.\n\n8. Index Governance (LOCKED)\n- This chat is scoped strictly to ESB concept and governance.\n- Global assumptions are not re-litigated here.\n- Boundary violations are corrected immediately.\n\n---\n\n## STATUS\n\n- Component: OPTIONAL / INFRASTRUCTURE / CONCEPT\n- Authority: NONE (transport only)\n- Standalone: YES\n- Removable: YES (reduces integration richness only)\n\nRemoving ESB MUST NOT affect correctness, legality, or gameplay outcomes."
+          ]
+        },
+        "create_time": 1769637294.357,
+        "end_turn": null,
+        "id": "0a57af3e-66fe-4a1a-9a21-3271049ae98d",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "97f3b728-7efd-4809-b964-ca0338965b97",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "bad59aec-327c-421d-98c8-02e213e762e0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    },
+    "c75a9398-2696-4496-8599-6dcd58927291": {
+      "children": [],
+      "id": "c75a9398-2696-4496-8599-6dcd58927291",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This is already unusually clean. What follows is a **governance-level critique**, not a redesign. I’ll separate **affirmations**, **hardening suggestions**, and **explicit questions**. If none of the questions require answers and you accept or reject the suggestions, this chat can be considered *concept-complete*.\n\n---\n\n## ✅ What Is Already Correct / Well-Locked\n\nYou have successfully avoided the three classic failure modes of “event buses”:\n\n1. **Authority leakage**  \n   You explicitly deny ESB any truth-making, gating, or inferential power. That is the single most important constraint, and it’s stated repeatedly and unambiguously.\n\n2. **Implicit coupling**  \n   “Fully removable” + “additive integration” + “no hard dependency unless declared” is exactly the correct triad. This prevents ESB from becoming a shadow backbone.\n\n3. **Semantic neutrality**  \n   “ESB MUST NOT change meaning or semantics of signals” is a critical sentence. Many systems fail here by accident. You caught it.\n\nConceptually, ESB is positioned correctly as **plumbing**, not **architecture**.\n\n---\n\n## 🔧 Hardening Suggestions (Optional but Strong)\n\nThese are not corrections — they are **defensive clarifications** that would reduce future drift.\n\n### 1. Explicit Distinction: EVENT vs SIGNAL (Recommended)\n\nRight now, the terms are used intuitively but not formally.\n\nI recommend locking this distinction:\n\n- **Event**\n  - A notification that *something occurred*\n  - Past-tense, immutable\n  - No expectation of response\n  - Example: `CharacterLevelChanged`, `PolicyEvaluated`\n\n- **Signal**\n  - A broadcast of *current context or state hint*\n  - Ephemeral / transient\n  - May be repeated or updated\n  - Example: `InstanceDifficultyContext`, `RaidPopulationPressure`\n\nWhy this matters:\n- Prevents consumers from treating signals as facts\n- Reinforces conservative-by-default degradation\n- Makes it harder to sneak authority into “signals”\n\nThis can be a **definitions section**, not a spec.\n\n---\n\n### 2. Contract Immutability Rule (Strongly Recommended)\n\nYou already mention a shared manifest schema. I recommend adding one locked rule:\n\n> **Published ESB event/signal contracts are append-only.**  \n> Breaking changes require a new contract identifier/version.\n\nThis prevents:\n- Silent semantic drift\n- Consumers accidentally misinterpreting signals\n- ESB becoming a coordination hazard\n\nThis aligns perfectly with your broader ecosystem philosophy.\n\n---\n\n### 3. Explicit “No Ordering Guarantees” Clause (Recommended)\n\nTo avoid temporal inference bugs:\n\n> ESB provides **no ordering, delivery, or timing guarantees** unless explicitly declared per contract.\n\nThis reinforces:\n- Conservative consumer behavior\n- No reliance on “event X must precede Y”\n- Cleaner failure modes under load or removal\n\nThis is especially important if ESB is ever asynchronous.\n\n---\n\n### 4. Observability Without Introspection (Optional)\n\nYou may want to clarify that ESB may expose:\n- emission counts\n- subscriber counts\n- health/status metrics\n\n…but **never payload inspection or state reconstruction**.\n\nThis helps debugging without violating neutrality.\n\n---\n\n## ❓ Explicit Questions (Answer Only If You Care)\n\nThese are the only points that are not yet fully pinned.\n\n### Q1. Is ESB Allowed to Perform *Transformation*?\n\nExample:\n- Normalizing field names\n- Version translation (v1 → v2)\n- Envelope wrapping\n\nIf **yes**, you should explicitly constrain it to:\n> “Pure structural transformation with no semantic interpretation.”\n\nIf **no**, state:\n> “ESB transmits payloads verbatim.”\n\nEither answer is fine — ambiguity is the risk.\n\n---\n\n### Q2. Can Mods Emit *Private* Events via ESB?\n\nIn other words:\n- Is ESB strictly for **public ecosystem contracts**, or\n- Can mods use it as an internal bus with private namespaces?\n\nIf private is allowed:\n- Require explicit namespace scoping\n- Prohibit cross-mod consumption without declaration\n\nIf not allowed:\n- Say so now to prevent misuse.\n\n---\n\n### Q3. Are Consumers Allowed to Correlate Across Signals?\n\nYou correctly prohibit ESB itself from inference — but consumers might correlate.\n\nYou may want to state:\n> “Correlation across ESB signals does not confer authority and MUST NOT be used to derive facts, permissions, or enforcement outcomes.”\n\nThis mirrors your advisory-non-authority rules elsewhere.\n\n---\n\n## 🧭 Final Assessment\n\n**Nothing here is broken. Nothing violates the ecosystem. Nothing is unsafe.**\n\nAt most, you are missing:\n- a tighter EVENT vs SIGNAL definition\n- an immutability/versioning statement\n- a timing/ordering disclaimer\n\nNone of those require implementation decisions.\n\nIf you want, next we can:\n- lock this as **ESB v0 (Concept Locked)**  \n- or formally discard it with a justification note  \n- or draft a **one-page ESB Contract Manifest Template** (still no code)\n\nIf you want me to stop here and mark this chat as conceptually complete, say so and we’ll move on."
+          ]
+        },
+        "create_time": 1769637294.663242,
+        "end_turn": true,
+        "id": "c75a9398-2696-4496-8599-6dcd58927291",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "b2c30cc5-a4e1-4e5d-9bd3-3b3da3c3e469",
+          "request_id": "97f3b728-7efd-4809-b964-ca0338965b97",
+          "turn_exchange_id": "bad59aec-327c-421d-98c8-02e213e762e0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "0a57af3e-66fe-4a1a-9a21-3271049ae98d"
+    },
+    "client-created-root": {
+      "children": [
+        "0a57af3e-66fe-4a1a-9a21-3271049ae98d"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "ESB Concept Review",
+  "update_time": 1769637329.24862,
+  "voice": null
+}

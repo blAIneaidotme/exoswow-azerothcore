@@ -1,0 +1,1874 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "6977f2d3-7cb8-8325-9f87-4bf6cf925528",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "create_time": 1769468629.20285,
+  "current_node": "897f120f-754b-4cac-8c53-473043c2daeb",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "04fe928e-8b7b-4386-b782-1b8e27556726": {
+      "children": [
+        "ddd7fe13-a500-48ab-a86f-277be4fe2ff8"
+      ],
+      "id": "04fe928e-8b7b-4386-b782-1b8e27556726",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Below is a tightened, README-ready formulation that is consistent with the architectural principles you are applying across the ExosWoW ecosystem. It preserves your intent while making scope, authority, and non-responsibility unambiguous.\n\n---\n\n# 📜 Unified Races / Classes  \n**Policy Authority Module**\n\n## Overview\n\n**Unified Races / Classes** is a **pure policy mod** that declaratively defines which **race ↔ class combinations** are permitted, under which conditions, and at which **character lifecycle points** (e.g., creation, login).\n\nThis module **does not implement gameplay content** and **does not enforce outcomes directly**. Instead, it evaluates policy rules and produces **authoritative policy decisions** that are enforced by downstream systems.\n\nIt answers only one question:\n\n> *Is this race/class combination permitted under current policy and context?*\n\n## Core Characteristics\n\n- Declarative and rule-based  \n- Read-only with respect to character state  \n- Deterministic given identical inputs  \n- No side effects, mutations, or enforcement  \n\nThis mod defines **permission**, not **functionality**.\n\n---\n\n## Scope\n\n### In Scope\n\n- Race ↔ class availability rules  \n- Faction-based eligibility policy  \n- Lifecycle-specific validation policy:\n  - Character creation\n  - Character login\n  - Other explicitly declared evaluation points  \n\n### Explicitly Out of Scope\n\n- Models, spells, racials, or quests  \n- Enforcement or corrective actions  \n- AI behavior or decision-making  \n- Balance tuning or progression logic  \n- Content implementation of any kind  \n\n---\n\n## Architectural Role\n\n- Consumes **authoritative character facts** (via CSA or equivalent)  \n- Emits **policy outcomes** only  \n- Delegates enforcement to centralized enforcement systems  \n- Never mutates character data  \n- Never infers state not explicitly provided  \n\nIf enforcement occurs inside this module, that is a **design violation**.\n\n---\n\n## Design Principle (Non-Negotiable)\n\n> **Unified Races / Classes declares what is allowed.  \nIt does not decide what happens.**\n\nAll downstream behavior—blocking, messaging, correction, or fallback—is the responsibility of the appropriate enforcement layer.\n\n---\n\nIf you want, the next logical hardening step would be to formalize:\n- the policy output schema (e.g., ALLOWED / DENIED / CONDITIONALLY_ALLOWED), or  \n- lifecycle-point semantics (what inputs are guaranteed at creation vs. login)."
+          ]
+        },
+        "create_time": 1769468629.03237,
+        "end_turn": true,
+        "id": "04fe928e-8b7b-4386-b782-1b8e27556726",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "0c2dfd30-af90-4bcd-91d6-17617b1c22e9",
+          "request_id": "7ce9fb4f-35eb-4b6e-98f1-ebe10d36ed20",
+          "turn_exchange_id": "1b5e479c-e4a0-492c-91e8-61b0596c3fde"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "08c4148d-79d1-44ed-9663-40d1ca23e8ea"
+    },
+    "05206140-63d8-4571-93d2-08cff82b895a": {
+      "children": [
+        "bbb2188c-80c2-4f41-a3a9-962feb0629f7"
+      ],
+      "id": "05206140-63d8-4571-93d2-08cff82b895a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Yes — **two specific carry-forwards are required** to keep the ecosystem internally consistent. Everything else is correctly scoped to **Unified Races / Classes only** and must **not** leak outward.\n\nI’ll list them precisely, with *where* and *what*, in copy-paste terms.\n\n---\n\n## ✅ TRANSFER 1 — **PEF (Policy Enforcement Framework)**\n\n### Why\nPEF must enforce **freshness, replay protection, and revision binding** exactly as defined here. Without this transfer, PEF could accidentally:\n- accept stale PERMITs\n- cache decisions incorrectly\n- mis-handle DEFER\n\n### What to Transfer (Exact Scope)\nAdd a **Governance Addendum** to the **PEF chat** covering:\n\n**Policy Decision Consumption Contract (from Step 11):**\n- Mandatory verification of:\n  - `decision_contract_version`\n  - `policy_revision_id`\n  - `fact_set_fingerprint`\n  - `eval_point`\n- Replay protection requirement:\n  - Recompute current FactSet from CSA\n  - Reject mismatched fingerprints\n- Policy revision invalidation rules\n- DEFER handling (non-permit, explicit routing only)\n- Error vs DENY distinction\n- Enforcement audit requirements\n\n**This is enforcement-side only.**  \nNo rules, no schema, no predicates.\n\n---\n\n## ✅ TRANSFER 2 — **CSA (Character State Authority)**\n\n### Why\nCSA must explicitly guarantee **fact semantics** that Unified Races / Classes depends on. This avoids later ambiguity like:\n- Unknown vs missing collapsing\n- ID namespace drift\n- Fact capability mismatch\n\n### What to Transfer (Exact Scope)\nAdd a **CSA Output Contract Addendum** to the **CSA chat**:\n\n- Declaration that CSA provides:\n  - `race_id`\n  - `class_id`\n  - `faction_id` (if applicable)\n  - `id_namespace`\n- Explicit statement:\n  - `\"CSA_UNKNOWN:1\"` is the only Unknown sentinel\n  - CSA never emits `\"FACT_MISSING:1\"` (that is policy-side only)\n- Guarantee that declared facts are supported or CSA refuses compatibility\n- Stability guarantee for `IDNS_WOTLK_CANONICAL:1`\n\n**This does NOT add decisions to CSA.**  \nIt only clarifies fact guarantees.\n\n---\n\n## 🚫 DO NOT TRANSFER ANYTHING ELSE\n\nSpecifically **do NOT** copy anything from this chat into:\n\n- ❌ Cata Races  \n- ❌ IBS  \n- ❌ ABG  \n- ❌ Content mods  \n- ❌ Any future RAG / advisory systems  \n\nThose systems must remain consumers *downstream* of policy or entirely orthogonal.\n\n---\n\n## ✅ FINAL ANSWER (CRISP)\n\n**Yes, two transfers only:**\n\n1. **PEF** → Policy decision consumption + replay protection rules  \n2. **CSA** → Fact output guarantees + ID namespace declaration  \n\nEverything else is **correctly locked to Unified Races / Classes** and should not be duplicated elsewhere.\n\nIf you want, next I can:\n- give you **exact paste blocks** for PEF (one block), then\n- **exact paste blocks** for CSA (one block)\n\nOne at a time, as you prefer."
+          ]
+        },
+        "create_time": 1769630879.12842,
+        "end_turn": true,
+        "id": "05206140-63d8-4571-93d2-08cff82b895a",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "af97ab52-9223-4e28-a128-e8a7f415da7e",
+          "request_id": "efd12bd3-ac08-4a4f-9aaf-f8166673fd7c",
+          "turn_exchange_id": "ebe2999b-6d4d-4ac3-96ad-44a11265bd77"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21a04-e3eb-4ec7-a4f3-6a6df077324f"
+    },
+    "08c4148d-79d1-44ed-9663-40d1ca23e8ea": {
+      "children": [
+        "04fe928e-8b7b-4386-b782-1b8e27556726"
+      ],
+      "id": "08c4148d-79d1-44ed-9663-40d1ca23e8ea",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "📜 Unified Races / Classes\r\nREADME‑Ready Summary\r\nUnified Races / Classes is a pure policy mod that defines which race and class combinations are allowed, under what conditions, and at which lifecycle points (creation, login, etc.).\r\n\r\nThis mod is declarative and rule‑based. It does not implement races, classes, or abilities, and it does not enforce decisions directly. It produces policy outcomes that are enforced elsewhere.\r\n\r\nScope + Boundaries (Opening Chat Message)\r\nScope\r\n\r\nRace ↔ class availability rules\r\n\r\nFaction policy\r\n\r\nCreation and login validation policy\r\n\r\nExplicitly Out of Scope\r\n\r\nModels, spells, racials, or quests\r\n\r\nEnforcement logic\r\n\r\nAI behavior\r\n\r\nBalance tuning\r\n\r\nContent implementation\r\n\r\nThis mod defines permission, not functionality.\r\n\r"
+          ]
+        },
+        "create_time": 1769493828.548,
+        "end_turn": null,
+        "id": "08c4148d-79d1-44ed-9663-40d1ca23e8ea",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "7ce9fb4f-35eb-4b6e-98f1-ebe10d36ed20",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "1b5e479c-e4a0-492c-91e8-61b0596c3fde"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    },
+    "103d14d5-ae67-44a7-9942-61f2a5ce0708": {
+      "children": [
+        "bbb214a7-9842-4e0c-b58a-ac83278f3cd9"
+      ],
+      "id": "103d14d5-ae67-44a7-9942-61f2a5ce0708",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Locked: **A) constants allowed**.\n\n---\n\n## Step 12.7 — 🔒 Ruleset Constants Block (ALLOWED, LOCKED)\n\nUnifiedRaceClassPolicySchema:1 MAY include an optional top-level:\n\n```\n\"constants\": { \"<NAME>\": <literal_int>, ... }\n```\n\n### Constraints (LOCKED)\n- Keys MUST match: `^[A-Z0-9_]{2,64}$`\n- Values MUST be integers `>= 1`\n- No duplicate constant names\n- No constant cycles (constants cannot reference other constants; only literals)\n- A rule predicate MAY reference constants only where a literal int is permitted\n\n### Canonicalization + Hashing (LOCKED)\n- `constants` is part of the ruleset and therefore affects `policy_revision_id`\n- Constants MUST be resolved at load-time into literals for evaluation, but the original constants block remains hash-relevant\n\n### Failure policy (LOCKED)\n- Unknown constant referenced → **REFUSE_TO_LOAD** (ruleset invalid)\n- Constant value wrong type/range → **REFUSE_TO_LOAD**\n- Constant defined but never used → allowed (no warning needed)\n\nThis preserves strictness while improving authoring.\n\n---\n\n# Step 13 — 🔒 Rule Authoring Guardrails (LOCKED)\n\nNow we lock policy authoring so it can’t become a tangled, contradictory mess over time.\n\n## 13.1 — Mandatory Baseline Rule Pattern (LOCKED)\n\nEvery ruleset MUST include at least one explicit **PERMIT** rule and one explicit **DENY** rule, each with:\n\n- `applies_to_eval_points` covering all enabled eval points, OR\n- separate per-eval-point equivalents\n\nRationale: prevents accidental “deny everything” deployments and makes intent explicit.\n\nFailure: missing either → **REFUSE_TO_LOAD**\n\n(You can still effectively deny everything, but you must do it explicitly and knowingly.)\n\n---\n\n## 13.2 — Rule ID Naming Convention (LOCKED)\n\n`rule_id` MUST match:\n\n- `^[a-z][a-z0-9_]{2,80}$`\n\nNo spaces, no hyphens, no uppercase.\n\nFailure: invalid `rule_id` → **REFUSE_TO_LOAD**\n\n---\n\n## 13.3 — Priority Bands (LOCKED)\n\nTo prevent priority chaos, priorities MUST fall into defined bands:\n\n- **9000–9999**: emergency/global deny (e.g., “unsupported namespace” *if expressed as rule*)\n- **1000–8999**: explicit disallow rules (business constraints)\n- **1–999**: explicit allow rules\n- **-1 to -999**: informational denies / fallback denies\n- **-1000**: terminal default deny rule (exactly one)\n\nRuleset MUST contain exactly one rule with `priority = -1000` and `then = DENY`.\n\nFailure: violation → **REFUSE_TO_LOAD**\n\n---\n\n## 13.4 — Forbidden Constructs (LOCKED)\n\nRules MUST NOT:\n- attempt to “permit on missing facts”\n- use `is_unknown` to justify PERMIT\n- use comparisons (`lt`, `gt`, etc.) on non-numeric facts\n- reference `\"CSA_UNKNOWN:1\"` or `\"FACT_MISSING:1\"` as literal values\n\nIf any detected at load-time → **REFUSE_TO_LOAD**\n\n---\n\n## 13.5 — Coverage Requirements (LOCKED)\n\nFor each enabled eval point, the ruleset MUST guarantee:\n\n- there exists at least one rule whose `applies_to_eval_points` includes it AND whose predicate can evaluate to true when required facts are present\n\nThis is a static “no-dead-eval-point” check to avoid nonsense configs.\n\nIf not satisfiable → **REFUSE_TO_LOAD**\n\n(Implementation note later: this can be conservative—basic checks are fine.)\n\n---\n\n## Step 14 — 🔒 Minimal Authoring Example (Constants + Permit/Deny) (LOCKED REFERENCE)\n\n```json\n{\n  \"schema_version\": \"UnifiedRaceClassPolicySchema:1\",\n  \"ruleset_id\": \"baseline_with_constants\",\n  \"authoritative_scope\": {\n    \"module_name\": \"UnifiedRacesClasses\",\n    \"decision_contract_version\": \"DecisionContract:1\",\n    \"defer_to_modules\": []\n  },\n  \"constants\": {\n    \"RACE_HUMAN\": 1,\n    \"CLASS_WARRIOR\": 1\n  },\n  \"eval_points\": {\n    \"EVAL_CHARACTER_CREATE\": {\n      \"enabled\": true,\n      \"required_facts\": [\"id_namespace\", \"race_id\", \"class_id\"],\n      \"optional_facts\": [\"faction_id\"]\n    },\n    \"EVAL_CHARACTER_LOGIN\": {\n      \"enabled\": true,\n      \"required_facts\": [\"id_namespace\", \"race_id\", \"class_id\"],\n      \"optional_facts\": [\"faction_id\"]\n    },\n    \"EVAL_RACE_CHANGE\": { \"enabled\": false, \"required_facts\": [\"id_namespace\",\"race_id\",\"class_id\"], \"optional_facts\": [] },\n    \"EVAL_CLASS_CHANGE\": { \"enabled\": false, \"required_facts\": [\"id_namespace\",\"race_id\",\"class_id\"], \"optional_facts\": [] }\n  },\n  \"facts\": {\n    \"declared_facts\": [\"id_namespace\", \"race_id\", \"class_id\", \"faction_id\"]\n  },\n  \"rules\": [\n    {\n      \"rule_id\": \"permit_human_warrior\",\n      \"priority\": 100,\n      \"applies_to_eval_points\": [\"EVAL_CHARACTER_CREATE\", \"EVAL_CHARACTER_LOGIN\"],\n      \"when\": {\n        \"all\": [\n          { \"eq\": { \"fact\": \"id_namespace\", \"value\": \"IDNS_WOTLK_CANONICAL:1\" } },\n          { \"eq\": { \"fact\": \"race_id\", \"value\": \"RACE_HUMAN\" } },\n          { \"eq\": { \"fact\": \"class_id\", \"value\": \"CLASS_WARRIOR\" } }\n        ]\n      },\n      \"then\": \"PERMIT\"\n    },\n    {\n      \"rule_id\": \"explicit_deny_example\",\n      \"priority\": 2000,\n      \"applies_to_eval_points\": [\"EVAL_CHARACTER_CREATE\", \"EVAL_CHARACTER_LOGIN\"],\n      \"when\": { \"eq\": { \"fact\": \"race_id\", \"value\": 9999 } },\n      \"then\": \"DENY\"\n    },\n    {\n      \"rule_id\": \"default_deny\",\n      \"priority\": -1000,\n      \"applies_to_eval_points\": [\"EVAL_CHARACTER_CREATE\", \"EVAL_CHARACTER_LOGIN\"],\n      \"when\": { \"all\": [ { \"exists\": { \"fact\": \"race_id\" } }, { \"exists\": { \"fact\": \"class_id\" } } ] },\n      \"then\": \"DENY\"\n    }\n  ],\n  \"defaults\": {\n    \"default_decision\": \"DENY\",\n    \"on_conflict\": \"DENY\",\n    \"on_missing_required_fact\": \"DENY\",\n    \"on_unknown_required_fact\": \"DENY\"\n  }\n}\n```\n\n(At evaluation time, constant tokens in predicate `value` fields resolve to integer literals.)\n\n---\n\n## Step 15 — 🔒 Remaining Hardening Area: Config & Hot-Reload Policy\n\nNext we must lock:\n- whether rulesets can be hot-reloaded\n- what happens to in-flight decisions\n- whether policy_revision_id changes are allowed without restart\n- strict config validation & startup behavior\n\nProceeding."
+          ]
+        },
+        "create_time": 1769630625.572642,
+        "end_turn": true,
+        "id": "103d14d5-ae67-44a7-9942-61f2a5ce0708",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "82fcf34b-1661-4956-aa4f-a56c902d3aa1",
+          "request_id": "91c791f0-964c-4042-91bb-177aee785f2f",
+          "turn_exchange_id": "99969479-1bd0-41b1-94fa-d13b8547d25c"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21ee0-5d18-4a40-9770-a2d4c8d863fa"
+    },
+    "15989658-8cfd-4776-ae04-e8589241b591": {
+      "children": [
+        "bbb21ebb-71e0-4c7a-ba54-9ca37914dd9e"
+      ],
+      "id": "15989658-8cfd-4776-ae04-e8589241b591",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Step 17 — 🔒 Shared Manifest Declaration (Dependencies + Exports) (LOCKED)\n\nThis step ensures **no silent assumptions**: every dependency and exported interface is declared, versioned, and machine-checked.\n\n---\n\n# 🔒 MANIFEST REQUIREMENT (LOCKED)\n\nUnified Races / Classes MUST ship a manifest entry that declares:\n\n- HARD dependencies (must exist or refuse to load)\n- OPTIONAL dependencies (may be absent; behavior defined)\n- exported interfaces (name + contract versions)\n- supported schema versions\n- supported ID namespaces\n- standalone mode semantics\n\nNo “implicit compatibility.”\n\n---\n\n## 17.1 — Dependencies (LOCKED)\n\n### HARD Dependencies\n- `CSA` (Character State Authority)\n  - required interface set: `GetFacts` (or your CSA equivalent)\n  - required minimum contract version (exact or range—pick one; default exact)\n\nIf CSA missing or incompatible → **REFUSE_TO_LOAD**.\n\n### OPTIONAL Dependencies\n- `PEF` (Policy Enforcement Framework)\n  - not required to run\n  - does not change decisions\n  - if present, may consume decisions for enforcement\n\nIf PEF missing/incompatible → operate in Standalone policy mode (still no enforcement).\n\n---\n\n## 17.2 — Exported Interfaces (LOCKED)\n\nManifest MUST declare exports with exact names and versions:\n\n- `QueryDecision` — `DecisionContract:1`\n- `BatchQueryDecision` — `DecisionContract:1` (only if implemented)\n- `GetPolicyRevision` — `PolicyIntrospection:1`\n- `GetSchemaInfo` — `PolicyIntrospection:1`\n\nNo other exports.\n\n---\n\n## 17.3 — Supported Schema Versions (LOCKED)\n\nManifest MUST declare:\n\n- `UnifiedRaceClassPolicySchema:1`\n- `UnifiedRaceClassFactSet:1`\n- `DecisionContract:1`\n\nIf any consumer requests unsupported versions → hard fail (as already locked).\n\n---\n\n## 17.4 — Supported ID Namespaces (LOCKED)\n\nManifest MUST declare:\n\n- `IDNS_WOTLK_CANONICAL:1`\n\nIf CSA reports a namespace not in this list:\n- evaluation hard fails (Step 12.6)\n\nThis prevents silent misinterpretation.\n\n---\n\n## 17.5 — Standalone Mode Declaration (LOCKED)\n\nManifest MUST explicitly declare:\n\n- standalone_supported: true\n- standalone_behavior: “emit decisions only; no enforcement”\n- enforcement_required: false\n- conservative_default: DENY\n\n---\n\n## 17.6 — Integrity & Hash Hooks (LOCKED)\n\nManifest SHOULD declare (and code MUST implement):\n\n- ruleset hash method (e.g., canonical JSON → blake3/sha256)\n- policy revision binding field name: `policy_revision_id`\n- fact fingerprint method (canonical normalized FactSet → same hash)\n\nThis allows other mods/tools to verify identical behavior.\n\n---\n\n## 17.7 — No Reach-In Enforcement (LOCKED)\n\nManifest MUST NOT declare:\n- direct access to content DBs/DBCs\n- write permissions to character tables\n- hooks that imply enforcement authority\n\nIf such permissions are required by the environment, they must be explicitly unused and documented, or the design is violated.\n\n---\n\n## Step 17 Output: Paste-Ready Manifest Block (Generic)\n\n(Replace the syntax to match your shared manifest schema, but the semantics are locked.)\n\n```\nmodule: UnifiedRacesClasses\nrole: policy\nhard_dependencies:\n  - module: CSA\n    required_contract: CSAFacts:1\noptional_dependencies:\n  - module: PEF\n    required_contract: Enforcement:1\nexports:\n  - name: QueryDecision\n    contract: DecisionContract:1\n  - name: GetPolicyRevision\n    contract: PolicyIntrospection:1\n  - name: GetSchemaInfo\n    contract: PolicyIntrospection:1\nschemas_supported:\n  - UnifiedRaceClassPolicySchema:1\n  - UnifiedRaceClassFactSet:1\n  - DecisionContract:1\nid_namespaces_supported:\n  - IDNS_WOTLK_CANONICAL:1\nstandalone:\n  supported: true\n  enforcement: false\n  conservative_default: DENY\ndeterminism:\n  ruleset_hash: canonical_json + <hash_alg>\n  fact_fingerprint: canonical_json(normalized_factset) + <hash_alg>\n```\n\n---\n\n## ✅ Status\n\nAt this point, Unified Races / Classes is “conceptually complete” in the sense that:\n\n- ruleset format is locked\n- fact input format is locked\n- decision contract is locked\n- failure modes are locked\n- PEF consumption rules are locked\n- manifest declarations are locked\n\n---\n\n## Step 18 — Final Sweep: Identify Any Remaining Ambiguities\n\nLast step: I’ll do a systematic sweep for any remaining undefined edges:\n- rule conflict semantics (done)\n- DEFER routing constraints (done)\n- constants resolution (done)\n- eval point disabling (done)\n- error vs deny response handling (done)\n- policy revision hashing exclusions (minor check)\n- whether `ruleset_id` is excluded from hash (we mentioned earlier)\n\nProceeding with that sweep now."
+          ]
+        },
+        "create_time": 1769630753.237982,
+        "end_turn": true,
+        "id": "15989658-8cfd-4776-ae04-e8589241b591",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "f5a90630-f1f9-40d4-98c9-56887c8c5877",
+          "request_id": "465e28fd-e4cd-482e-84fb-b1f9d55a6d5c",
+          "turn_exchange_id": "e470c8b7-ab03-46ef-a179-154aca4c03ce"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb2109d-88c4-4f18-8f46-6e80a836a41b"
+    },
+    "443a71c3-6112-42db-a947-5177c5163b07": {
+      "children": [
+        "bbb2109d-88c4-4f18-8f46-6e80a836a41b"
+      ],
+      "id": "443a71c3-6112-42db-a947-5177c5163b07",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Step 16 — 🔒 Exported Interface Contract (API Surface) (LOCKED)\n\nThis step locks the **public interfaces** Unified Races / Classes exports so consumers can’t “kind of use it” in unsafe ways.\n\n---\n\n# 16.1 — 🔒 Exported Interfaces (CLOSED SET — LOCKED)\n\nUnified Races / Classes MUST export exactly these public interfaces:\n\n1) `QueryDecision` — single evaluation  \n2) `BatchQueryDecision` — optional, but if present must be deterministic and equivalent  \n3) `GetPolicyRevision` — returns current `policy_revision_id` + versions  \n4) `GetSchemaInfo` — returns supported schema versions for ruleset + factset + decision contract\n\nNo other interfaces (especially no “enforce”, “fix”, “auto-correct”, or “suggest”).\n\n---\n\n# 16.2 — 🔒 QueryDecision Contract (LOCKED)\n\n### Signature (conceptual)\n\nInputs:\n- `eval_point` (required)\n- `factset` (required; `UnifiedRaceClassFactSet:1`)\n\nOutput:\n- either a **Decision Response** or **Error Response** (as locked in Step 10)\n\n### Requirements (LOCKED)\n- Must normalize FactSet (insert `\"FACT_MISSING:1\"` for absent declared facts)\n- Must compute `fact_set_fingerprint`\n- Must evaluate using only declared facts and deterministic predicate semantics\n- Must never mutate facts or state\n- Must never consult content tables, DBC, or external data\n\n---\n\n# 16.3 — 🔒 BatchQueryDecision (Optional but Strict) (LOCKED)\n\nIf implemented, it MUST:\n\n- accept an array of `{eval_point, factset}`\n- return an array of results in the **same order**\n- guarantee that batch evaluation is identical to calling QueryDecision per item\n\nNo cross-item caching that changes outcomes.\n\nIf you do not implement it, nothing breaks—QueryDecision remains sufficient.\n\n---\n\n# 16.4 — 🔒 GetPolicyRevision (LOCKED)\n\nReturns:\n\n- `policy_revision_id`\n- `ruleset_schema_version`\n- `decision_contract_version`\n- `factset_schema_version`\n- `id_namespace_supported[]`\n\nThis allows PEF and tooling to validate compatibility without guessing.\n\n---\n\n# 16.5 — 🔒 GetSchemaInfo (LOCKED)\n\nReturns supported versions:\n\n- `UnifiedRaceClassPolicySchema:*`\n- `UnifiedRaceClassFactSet:*`\n- `DecisionContract:*`\n\nThis is used for startup checks and manifest declarations.\n\n---\n\n# 16.6 — 🔒 Caller Eligibility (LOCKED)\n\nThis module MUST be callable only by:\n\n- PEF (enforcement layer)\n- admin tooling (read-only inspection; no mutation)\n- test harnesses\n\nIt MUST NOT expose gameplay scripting hooks that allow arbitrary addons/mods to query “what if I spoof facts.” If the engine environment can’t enforce caller identity, then rate limiting + auditing is required (see next).\n\n---\n\n# 16.7 — 🔒 Rate / Abuse Posture (LOCKED)\n\nEven though this is not “security” in the cryptographic sense, you must prevent spam attacks from turning policy into a CPU sink.\n\nMinimum required behavior:\n\n- O(1) memory per request (no unbounded growth)\n- bounded explanation lists (already locked)\n- optional: simple per-tick query cap (configurable) — if exceeded:\n  - return `type:\"error\"`, `error_class:\"HARD_FAIL_EVALUATION\"`, `error_code:\"RATE_LIMIT\"`\n\nRate limiting MUST NOT silently degrade to permissive outcomes.\n\n---\n\n# 16.8 — 🔒 Determinism Under Concurrency (LOCKED)\n\nIf the engine is multithreaded:\n\n- rule evaluation must be read-only\n- no shared mutable state during evaluation\n- cached computed structures (like compiled predicates) must be immutable after load\n- results must be identical regardless of request interleaving\n\n---\n\n## Step 16 Status\n\nYou now have a locked API surface:\n- minimal interfaces\n- deterministic semantics\n- bounded explainability\n- non-enforcement guarantee preserved\n\n---\n\n## Step 17 — 🔒 Shared Manifest Declaration (Exports + Dependencies)\n\nNext we lock what this mod must declare in the shared dependency/exports manifest:\n- hard deps (CSA)\n- optional dep (PEF)\n- exported interfaces + versions\n- supported id_namespace values\n- decision contract version\n\nProceeding."
+          ]
+        },
+        "create_time": 1769630710.555924,
+        "end_turn": true,
+        "id": "443a71c3-6112-42db-a947-5177c5163b07",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "24cc66e3-1f9b-44d0-9805-af3b2debaa38",
+          "request_id": "c659a737-ba1f-46b7-8a81-5c3cb6b9dfb2",
+          "turn_exchange_id": "2980601c-c56a-42a4-a210-6d1e8cd79b28"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb211c9-d22d-491d-9334-60cf5230a32c"
+    },
+    "609428c0-ef74-468e-94a4-f0e65ed970a9": {
+      "children": [
+        "bbb21f2e-f2a3-4990-86da-53affd73d5cf"
+      ],
+      "id": "609428c0-ef74-468e-94a4-f0e65ed970a9",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Step 2 — 🔒 Ruleset File Format: JSON Only (LOCKED)\n\nYou’ve chosen **JSON-only**. Good—this eliminates ambiguity and makes hashing/canonicalization straightforward.\n\n### 🔒 FILE FORMAT RULES (LOCKED)\n\n- Rulesets MUST be stored and loaded as **UTF-8 JSON**.\n- No YAML, TOML, INI, or mixed formats.\n- No comments.\n- No duplicate keys (reject at parse).\n- All numbers must be standard JSON numbers (no NaN/Infinity).\n\n### 🔒 Canonicalization (LOCKED)\n\nBefore hashing or evaluation, the ruleset MUST be canonicalized:\n\n- Object keys sorted lexicographically\n- No insignificant whitespace\n- Arrays preserve order (and order is semantically meaningful only where defined)\n- Strings must remain byte-identical post UTF-8 encoding\n\n`policy_revision_id` MUST be computed from **canonical JSON bytes** of the ruleset (with the previously locked exclusions, if any remain).\n\n---\n\n## Step 3 — 🔒 Concrete JSON Schema: “No Extra Keys” Validation (LOCKED)\n\nTo prevent “slip in extra knobs later,” lock strict schema validation:\n\n### 🔒 VALIDATION RULE (LOCKED)\n\n- Every JSON object in the ruleset MUST be validated with **additionalProperties = false** semantics.\n- Unknown keys anywhere → hard fail at load.\n\nThis includes:\n- top-level\n- eval point entries\n- rules\n- predicates\n- defaults\n- derived facts (if used)\n\nNo soft parsing.\n\n---\n\n## Step 4 — 🔒 Predicate AST Shape (LOCKED)\n\nTo make rule evaluation deterministic and implementable without interpretation, predicates MUST use a closed AST form.\n\n### Predicate Node Types (CLOSED SET)\n\nEach `when` node MUST be exactly one of:\n\n- `{ \"all\": [ <pred>, ... ] }`\n- `{ \"any\": [ <pred>, ... ] }`\n- `{ \"eq\":  { \"fact\": \"<name>\", \"value\": <literal> } }`\n- `{ \"neq\": { \"fact\": \"<name>\", \"value\": <literal> } }`\n- `{ \"in\":  { \"fact\": \"<name>\", \"values\": [<literal>, ...] } }`\n- `{ \"not_in\": { \"fact\": \"<name>\", \"values\": [<literal>, ...] } }`\n- `{ \"exists\": { \"fact\": \"<name>\" } }`\n- `{ \"is_unknown\": { \"fact\": \"<name>\" } }`\n- `{ \"lt\":  { \"fact\": \"<name>\", \"value\": <number> } }`\n- `{ \"lte\": { \"fact\": \"<name>\", \"value\": <number> } }`\n- `{ \"gt\":  { \"fact\": \"<name>\", \"value\": <number> } }`\n- `{ \"gte\": { \"fact\": \"<name>\", \"value\": <number> } }`\n\n### Literal Types (LOCKED)\n\n`<literal>` is limited to:\n- string\n- number (integer preferred; decimals allowed only if the fact domain declares it)\n- boolean\n- null (only if the fact domain explicitly allows null; otherwise reject)\n\nNo nested objects as values.\n\n### Structural Constraints (LOCKED)\n\n- `all` and `any` arrays MUST be non-empty\n- Predicate nodes MUST contain exactly one operator key\n- Unknown operator key → hard fail\n- Fact referenced must be in `facts.declared_facts[]` → hard fail\n\n---\n\n## Step 5 — 🔒 Rule Object Shape (LOCKED)\n\nEach rule MUST be:\n\n```\n{\n  \"rule_id\": \"string\",\n  \"priority\": 0,\n  \"applies_to_eval_points\": [\"EVAL_CHARACTER_CREATE\", ...],\n  \"when\": <predicate>,\n  \"then\": \"PERMIT\" | \"DENY\" | \"DEFER\",\n  \"defer_to_module\": \"string\" (required iff then=DEFER)\n}\n```\n\nConstraints:\n- `rule_id` unique\n- `priority` integer only\n- `applies_to_eval_points` non-empty subset of allowed eval points\n- `then=DEFER` requires `defer_to_module` and it MUST be in `authoritative_scope.defer_to_modules[]`\n- `then != DEFER` forbids `defer_to_module` (hard fail if present)\n\n---\n\n## Step 6 — 🔒 Defaults Object Shape (LOCKED)\n\n`defaults` MUST be exactly:\n\n```\n{\n  \"default_decision\": \"DENY\",\n  \"on_conflict\": \"DENY\",\n  \"on_missing_required_fact\": \"DENY\",\n  \"on_unknown_required_fact\": \"DENY\"\n}\n```\n\nAny other value → hard fail.  \nAny extra key → hard fail.\n\nThis prevents permissive drift.\n\n---\n\n## Step 7 — 🔒 Minimal Example Ruleset (LOCKED REFERENCE)\n\nHere is a fully valid “Schema:1” example (for implementers/tests):\n\n```json\n{\n  \"schema_version\": \"UnifiedRaceClassPolicySchema:1\",\n  \"ruleset_id\": \"baseline\",\n  \"authoritative_scope\": {\n    \"module_name\": \"UnifiedRacesClasses\",\n    \"decision_contract_version\": \"DecisionContract:1\",\n    \"defer_to_modules\": []\n  },\n  \"eval_points\": {\n    \"EVAL_CHARACTER_CREATE\": {\n      \"enabled\": true,\n      \"required_facts\": [\"race_id\", \"class_id\"],\n      \"optional_facts\": [\"faction_id\"]\n    },\n    \"EVAL_CHARACTER_LOGIN\": {\n      \"enabled\": true,\n      \"required_facts\": [\"race_id\", \"class_id\"],\n      \"optional_facts\": [\"faction_id\"]\n    },\n    \"EVAL_RACE_CHANGE\": {\n      \"enabled\": false,\n      \"required_facts\": [\"race_id\", \"class_id\"],\n      \"optional_facts\": [\"faction_id\"]\n    },\n    \"EVAL_CLASS_CHANGE\": {\n      \"enabled\": false,\n      \"required_facts\": [\"race_id\", \"class_id\"],\n      \"optional_facts\": [\"faction_id\"]\n    }\n  },\n  \"facts\": {\n    \"declared_facts\": [\"race_id\", \"class_id\", \"faction_id\"]\n  },\n  \"rules\": [\n    {\n      \"rule_id\": \"deny_missing_faction_if_present\",\n      \"priority\": 10,\n      \"applies_to_eval_points\": [\"EVAL_CHARACTER_CREATE\", \"EVAL_CHARACTER_LOGIN\"],\n      \"when\": { \"is_unknown\": { \"fact\": \"race_id\" } },\n      \"then\": \"DENY\"\n    },\n    {\n      \"rule_id\": \"default_deny\",\n      \"priority\": -1000,\n      \"applies_to_eval_points\": [\"EVAL_CHARACTER_CREATE\", \"EVAL_CHARACTER_LOGIN\"],\n      \"when\": { \"all\": [ { \"exists\": { \"fact\": \"race_id\" } }, { \"exists\": { \"fact\": \"class_id\" } } ] },\n      \"then\": \"DENY\"\n    }\n  ],\n  \"defaults\": {\n    \"default_decision\": \"DENY\",\n    \"on_conflict\": \"DENY\",\n    \"on_missing_required_fact\": \"DENY\",\n    \"on_unknown_required_fact\": \"DENY\"\n  }\n}\n```\n\n(Yes, the example still denies everything—because it’s a “safe baseline” scaffolding.)\n\n---\n\n## Step 8 — Next Lock: CSA Fact Input Contract (No Drift)\n\nNext we harden exactly what the policy engine is allowed to accept as “facts,” including:\n- Unknown representation\n- type/domain rules\n- fact fingerprint computation input set\n\nProceeding now."
+          ]
+        },
+        "create_time": 1769629345.721662,
+        "end_turn": true,
+        "id": "609428c0-ef74-468e-94a4-f0e65ed970a9",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "9743548c-4a5e-4825-86fb-c7f691b0e8ab",
+          "request_id": "d8bfaff3-d94c-43a6-adc0-be2f8c7e979b",
+          "turn_exchange_id": "e42b716e-3fa8-460d-8294-1ee6cfb15427"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21397-15df-4e73-a7f1-2011007e69dc"
+    },
+    "73db879d-41e6-4021-a650-3723bbb412e4": {
+      "children": [
+        "bbb21397-15df-4e73-a7f1-2011007e69dc"
+      ],
+      "id": "73db879d-41e6-4021-a650-3723bbb412e4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Step 1 — 🔒 Ruleset Schema Definition (LOCKED)\n\nThis step hardens the **actual ruleset format** Unified Races / Classes will load and evaluate. It eliminates “whatever format we feel like later” drift.\n\n### 🔒 RULESET SCHEMA: `UnifiedRaceClassPolicySchema:1` (LOCKED)\n\nA ruleset MUST be a single document with this top-level structure:\n\n- `schema_version` **(required, exact string)**  \n- `ruleset_id` **(required, human label, non-authoritative)**\n- `authoritative_scope` **(required)**\n- `eval_points` **(required)**\n- `facts` **(required)**\n- `rules` **(required, non-empty)**\n- `defaults` **(required)**\n\nNo additional top-level keys are permitted unless the schema version increments.\n\n---\n\n### 1) Top-Level Fields (LOCKED)\n\n**`schema_version`**  \n- Required  \n- Must equal: `UnifiedRaceClassPolicySchema:1`  \n- Unknown value → hard fail\n\n**`ruleset_id`**  \n- Required string  \n- Descriptive only (non-authoritative label)\n\n**`authoritative_scope`**  \nRequired object:\n- `module_name`: must equal `UnifiedRacesClasses`\n- `decision_contract_version`: must equal the contract version used by consumers\n- `defer_to_modules`: array of module names allowed to receive DEFER (usually empty)\n\n**`eval_points`**  \nRequired object keyed by eval point name. Only these keys permitted:\n- `EVAL_CHARACTER_CREATE`\n- `EVAL_CHARACTER_LOGIN`\n- `EVAL_RACE_CHANGE`\n- `EVAL_CLASS_CHANGE`\n\nEach eval point entry MUST declare:\n- `enabled` (bool)\n- `required_facts[]`\n- `optional_facts[]`\n\n**`facts`**  \nRequired object:\n- `declared_facts[]`: closed list of fact names this ruleset may consume\n- `derived_facts[]` (optional): deterministic derivations declared explicitly\n\n**`rules`**  \nRequired array, must be non-empty.\nEach rule must include:\n- `rule_id` (string, unique)\n- `priority` (int, higher wins)\n- `applies_to_eval_points[]` (subset of allowed eval points)\n- `when` (predicate expression)\n- `then` (PERMIT | DENY | DEFER)\n\n**`defaults`**  \nRequired object:\n- `default_decision`: must be `DENY`\n- `on_conflict`: must be `DENY`\n- `on_missing_required_fact`: must be `DENY`\n- `on_unknown_required_fact`: must be `DENY`\n\nNo permissive defaults are allowed.\n\n---\n\n### 2) Fact Name Vocabulary (LOCKED)\n\nFacts MUST be referenced by stable names. Initial required set (you can expand later **only via schema bump**):\n\n- `race_id` (required)\n- `class_id` (required)\n- `faction_id` (required unless explicitly derived)\n- `account_flags` (optional)\n- `entitlements` (optional)\n- `realm_ruleset_id` (optional)\n- `character_level` (optional)\n\nIf a rule references a fact not in `declared_facts[]` → hard fail.\n\nIf an eval point lists a required fact not in `declared_facts[]` → hard fail.\n\n---\n\n### 3) Predicate Language: Minimum Viable Deterministic Set (LOCKED)\n\nTo avoid inventing a Turing-complete rules DSL, predicates MUST be expressible using only:\n\n- `all` / `any` (logical composition)\n- `eq` / `neq`\n- `in` / `not_in`\n- `exists` (fact present & not Unknown)\n- `is_unknown`\n- integer comparisons only for integer facts: `lt` `lte` `gt` `gte`\n\nNo regex, no substring, no fuzzy matching, no “contains unless…”.\n\nIf you need more expressivity later: schema bump.\n\n---\n\n### 4) DEFER Restrictions (LOCKED)\n\nA rule may only output **DEFER** if:\n\n- `authoritative_scope.defer_to_modules[]` contains at least one module name\n- The rule explicitly includes `defer_to_module: \"<name>\"`\n\nOtherwise DEFER is invalid → hard fail at load.\n\n(And as already locked: default is DENY.)\n\n---\n\n### 5) Rule Uniqueness + Ordering (LOCKED)\n\n- `rule_id` must be unique\n- `priority` must be an integer in a bounded range (recommend: -10000 to 10000)\n- Evaluation ordering is:\n  1. Filter rules by eval point\n  2. Evaluate predicates\n  3. Collect all applicable results\n  4. If conflict → DENY + disclose conflict_rule_ids\n  5. Else choose highest-priority rule outcome\n\nTies at highest priority with different outcomes → conflict → DENY.\n\n---\n\n### 6) Canonical Hash Input for `policy_revision_id` (LOCKED)\n\n`policy_revision_id` MUST be computed from:\n\n- canonical serialization of the ruleset document **excluding**:\n  - `ruleset_id` (descriptive)\n  - any comment fields (if present, should be forbidden anyway)\n\nEverything else affects the hash.\n\nAny change → new `policy_revision_id`.\n\n---\n\n## ✅ Output of This Step\n\nIf you accept this schema, you now have:\n- a load-time validation target\n- a deterministic evaluation model\n- a precise contract for how policy revisions are hashed\n\n---\n\n## One Question (Required to Prevent Drift)\n\nDo you want the ruleset file format to be **JSON only** (strict, canonical) or **YAML allowed** (human-friendly, but must canonicalize to JSON for hashing)?\n\nIf you don’t answer, I will lock it to **JSON only** for strictness."
+          ]
+        },
+        "create_time": 1769629221.281587,
+        "end_turn": true,
+        "id": "73db879d-41e6-4021-a650-3723bbb412e4",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "fad30d4b-eb7b-44da-91ae-41154536bb62",
+          "request_id": "743b7cda-82fc-49c4-833e-a0a5406051f4",
+          "turn_exchange_id": "24c4513d-95d4-47bd-84b9-f7b1b589a63d"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21e55-a546-416e-8b8c-7ab76f894c19"
+    },
+    "7e454b6f-953e-457b-9898-dde5c3d62101": {
+      "children": [
+        "bbb21698-42e2-4d40-9b4c-29dbc1355aa3"
+      ],
+      "id": "7e454b6f-953e-457b-9898-dde5c3d62101",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Step 12 — 🔒 Identifier Authority, Stability, and Mapping (LOCKED)\nThis step prevents the classic disaster: policy rules authored against one ID space while runtime uses another.\n\nUnified Races / Classes is **rules**, not content. So it must not “know” implementation details—yet it still must reference stable identifiers. The only safe solution is: **CSA owns the canonical ID namespace** and exports it as facts.\n\n---\n\n# 🔒 CANONICAL IDENTIFIERS (LOCKED)\n\n## 12.1 — Authority of `race_id` / `class_id` (LOCKED)\n\n- `race_id` and `class_id` consumed by this subsystem MUST be **canonical identifiers provided by CSA**.\n- This subsystem MUST NOT:\n  - map display names to IDs\n  - translate between expansion ID systems\n  - consult DBC/DB tables directly\n  - infer IDs from models, spells, quests, or content data\n\nIf mapping is required, that mapping belongs in CSA (facts layer) or in a dedicated mapping mod below Rules (but still Facts-layer output).\n\n---\n\n## 12.2 — Identifier Namespace Declaration (LOCKED)\n\nCSA MUST declare the namespace used for these IDs. Unified Races / Classes MUST treat that declaration as authoritative.\n\nAdd a required CSA fact:\n\n- `id_namespace` (string)\n\nRequired values (closed set for now):\n\n- `IDNS_WOTLK_CANONICAL:1`\n\nIf CSA returns unknown/unsupported namespace:\n- required fact missing/unknown → policy **DENY** (or hard fail if you prefer; see 12.6)\n\nThis avoids silently interpreting IDs incorrectly.\n\n---\n\n## 12.3 — Cata Races in WOTLK (LOCKED)\n\nUnified Races / Classes MUST not special-case “Cata races.”  \nInstead, CSA MUST expose `race_id` values that already include those races *in the same canonical namespace*.\n\nMeaning:\n- Policy rules may reference those `race_id` values normally.\n- The fact that Cata Races mod implements them is irrelevant to policy.\n\nPolicy remains decoupled from content.\n\n---\n\n## 12.4 — Stable Identity Over Time (LOCKED)\n\nThe canonical namespace IDs MUST be stable across:\n- server restarts\n- content mod updates\n- database migration\n- policy revision changes\n\nIf a content upgrade reorders internal IDs, CSA must still output the same canonical IDs as before, or bump `id_namespace` version and force a compatibility break.\n\nNo silent remapping.\n\n---\n\n## 12.5 — Optional “Named Constants” for Human Authors (LOCKED)\n\nTo keep JSON rulesets authorable without embedding magic numbers everywhere:\n\nUnified Races / Classes MAY support an optional `constants` block **inside the ruleset**, but it is **non-authoritative** and must resolve to literal IDs at load time.\n\nIf you include it, it must be:\n\n- pure substitution (no computation)\n- deterministic\n- included in `policy_revision_id` hashing (so changing names changes revision)\n\nExample shape (allowed only if we choose to enable it):\n```\n\"constants\": {\n  \"RACE_HUMAN\": 1,\n  \"CLASS_WARRIOR\": 1\n}\n```\n\nBut strictness note:\n- This is optional; you can also forbid it completely and require literal ints.\n- If allowed, rule predicates may use either literal ints or constants, but evaluation must use resolved ints.\n\n**Recommendation (strict but usable): allow constants.**\n\nIf you do not want constants, say so now; otherwise I will lock them as permitted.\n\n---\n\n## 12.6 — Namespace Mismatch Handling (LOCKED DEFAULT)\n\nIf `id_namespace` is missing or Unknown:\n- treat as missing required fact → **DENY**\n\nIf `id_namespace` is present but unsupported:\n- **HARD_FAIL_EVALUATION** (structural incompatibility)\n\nThis split distinguishes “CSA didn’t provide” from “CSA provided incompatible.”\n\n---\n\n## Step 12 Decision (One Required Choice)\n\nDo you want to allow the optional ruleset `constants` block for human-readable identifiers, or require literal numeric IDs only?\n\n- **A)** Allow `constants` (recommended)\n- **B)** No constants; literals only\n\nIf you don’t answer, I will lock **A** because it improves authoring without weakening determinism."
+          ]
+        },
+        "create_time": 1769630576.99077,
+        "end_turn": true,
+        "id": "7e454b6f-953e-457b-9898-dde5c3d62101",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "161618ca-a7ec-44e6-97c7-92b81f08d360",
+          "request_id": "01dc99da-346f-44ac-86cf-2580a3aa382b",
+          "turn_exchange_id": "c4f9bd21-fd19-4216-a1b9-c299e29fa636"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21fd4-e731-4c00-b48b-1e2e3b96127d"
+    },
+    "845d6e6d-105f-4ad0-983a-65e2f69bd113": {
+      "children": [
+        "bbb21dac-d8c7-4b44-8454-16151164b896"
+      ],
+      "id": "845d6e6d-105f-4ad0-983a-65e2f69bd113",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This is **correct, internally consistent, and lock-ready**.  \nOnly one **mechanical alignment fix** is required to keep the stack canonical across all chats.\n\n---\n\n## ✅ Required Correction (Purely Structural)\n\nIn the **Authoritative Architecture Stack**, replace the generic placeholder:\n\n> `CSA → PEF → Unified Races / Classes → Content → IBS → ABG`\n\nwith the **explicit implementation layer name** you are already using everywhere else:\n\n> **`CSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG`**\n\nWhy this matters (non-negotiable consistency rule):\n- “Content” is a **layer**, not a module.\n- Unified Races / Classes must point to a **concrete content implementation**, not an abstract tier.\n- You already standardized on **Cata Races (WOTLK)** as the first downstream consumer.\n\nThis is a naming precision fix only—no semantic changes.\n\n---\n\n## ✅ Everything Else: LOCKED AND CLEAN\n\nYour governance block is solid and needs **no further additions** before code:\n\n- Authority gradient is correctly enforced  \n- Enforcement prohibition is explicit and airtight  \n- Standalone + additive behavior is clearly defined  \n- Conservative-by-default posture is unambiguous  \n- Dependency failure policy is strict and deterministic  \n- Manifest discipline is correctly mandated  \n- Chat scope is properly constrained  \n\nThere are **no remaining ambiguities**, loopholes, or soft edges in this subsystem.\n\n---\n\n## 📎 Final Carry-Forward Footer (Canonical)\n\n```\n🧭 Final Carry-Forward Summary (LOCKED)\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG\n```\n\n---\n\n### ✅ Status\n**Unified Races / Classes — CONCEPTUALLY COMPLETE**  \nNothing further to question or harden short of implementation.\n\nWhen ready, proceed to the next subsystem."
+          ]
+        },
+        "create_time": 1769617404.624698,
+        "end_turn": true,
+        "id": "845d6e6d-105f-4ad0-983a-65e2f69bd113",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "04099644-1e2d-40e3-97c4-8b7758ef7aaf",
+          "request_id": "8f996696-2a2b-4d2e-b27e-d954c9736ea9",
+          "turn_exchange_id": "a16f9072-dc12-4e8f-bcfb-7713283bbde9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21018-2c86-4ed1-b85c-9f7c98ff15a0"
+    },
+    "897f120f-754b-4cac-8c53-473043c2daeb": {
+      "children": [],
+      "id": "897f120f-754b-4cac-8c53-473043c2daeb",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Perfect. Below are **exact, paste-ready governance addenda**, **one block per chat**, scoped precisely and with no bleed-through.\n\n---\n\n# 📌 PASTE BLOCK 1 — **PEF (Policy Enforcement Framework)**\n\n**Drop this verbatim into the PEF chat** under Governance / Enforcement Rules.\n\n```\n## 🔒 GOVERNANCE ADDENDUM — POLICY DECISION CONSUMPTION (LOCKED)\n\nThis addendum governs how PEF consumes and enforces policy decisions\nemitted by policy-only subsystems, including Unified Races / Classes.\n\n### 1. Authoritative Policy Consumption (LOCKED)\n- PEF MUST treat policy decisions as authoritative declarations of\n  permission state, not as suggestions.\n- PEF MUST NOT reinterpret, infer, or modify policy decisions.\n\n### 2. Mandatory Decision Fields (LOCKED)\nPEF MUST NOT enforce a decision unless ALL of the following are present\nand compatible:\n- decision_contract_version\n- policy_revision_id\n- ruleset_schema_version\n- eval_point\n- fact_set_fingerprint\n- decision ∈ {PERMIT, DENY, DEFER}\n\nMissing or incompatible fields → enforcement MUST fail conservatively.\n\n### 3. Replay Protection & Freshness (LOCKED)\nBefore enforcing a PERMIT decision, PEF MUST:\n- Reconstruct a fresh FactSet from CSA\n- Recompute the current fact_set_fingerprint\n- Compare it to the decision’s fact_set_fingerprint\n\nIf fingerprints do not match:\n- The decision is STALE\n- PEF MUST NOT enforce PERMIT\n- PEF MUST re-request a fresh policy decision or deny conservatively\n\nCached PERMIT decisions MUST NOT be reused across differing fact sets.\n\n### 4. Policy Revision Binding (LOCKED)\nPEF MUST verify that the decision’s policy_revision_id matches the\ncurrently active policy revision.\n\nIf the policy revision has changed:\n- All prior decisions are invalid\n- PEF MUST re-evaluate before enforcement\n\n### 5. DEFER Handling (LOCKED)\n- DEFER is NOT a permissive outcome.\n- PEF MUST NOT enforce PERMIT on DEFER.\n- DEFER may only be routed to the explicitly named authoritative module.\n- If routing is impossible, PEF MUST enforce conservatively (deny/block).\n\n### 6. Error vs DENY Distinction (LOCKED)\nIf a policy subsystem returns:\n- HARD_FAIL_EVALUATION → PEF MUST treat this as a structural failure,\n  record it, and enforce conservatively.\n- DENY → PEF may enforce denial normally.\n\nPEF MUST NOT silently convert structural errors into DENY decisions.\n\n### 7. Enforcement Audit Requirements (LOCKED)\nFor every enforcement action, PEF MUST record:\n- policy_module\n- decision\n- eval_point\n- policy_revision_id\n- fact_set_fingerprint\n- enforcement_event_id\n- timestamp\n- subject identity (CSA-stable identifier)\n\n### 8. No Interpretation Rule (LOCKED)\nPEF MUST NOT:\n- infer missing facts\n- reinterpret Unknown or Missing states\n- apply fallback race/class logic\n- override conservative policy outcomes\n\nPEF enforces decisions exactly as emitted, subject only to freshness,\ncompatibility, and audit rules defined here.\n```\n\n---\n\n# 📌 PASTE BLOCK 2 — **CSA (Character State Authority)**\n\n**Drop this verbatim into the CSA chat** under Authority / Output Guarantees.\n\n```\n## 🔒 GOVERNANCE ADDENDUM — FACT OUTPUT GUARANTEES (LOCKED)\n\nThis addendum defines CSA’s authoritative output guarantees for all\ndownstream policy consumers, including Unified Races / Classes.\n\n### 1. Canonical Fact Authority (LOCKED)\nCSA is the sole authoritative source for character and world facts.\nAll downstream subsystems MUST consume facts exclusively via CSA.\n\nCSA outputs facts only.\nCSA makes no decisions.\nCSA enforces nothing.\n\n### 2. Declared Fact Set (LOCKED)\nCSA guarantees support for the following fact keys when requested\nby compatible consumers:\n- race_id\n- class_id\n- faction_id (if applicable)\n- id_namespace\n\nIf CSA cannot provide a declared fact at all, it MUST refuse compatibility\nrather than silently omitting it.\n\n### 3. Unknown Semantics (LOCKED)\nCSA MAY emit Unknown values, represented exclusively as:\n\n\"CSA_UNKNOWN:1\"\n\nRules:\n- CSA MUST NOT emit null to represent Unknown\n- CSA MUST NOT emit empty, zero, or false as Unknown\n- CSA MUST NOT emit \"FACT_MISSING:1\" (that sentinel is policy-side only)\n\nUnknown is a first-class, explicit state.\n\n### 4. Missing vs Unknown Guarantee (LOCKED)\n- CSA guarantees that facts it does not support will be absent entirely.\n- CSA guarantees that facts it supports but cannot determine will be\n  explicitly marked as \"CSA_UNKNOWN:1\".\n\nCSA does not collapse Unknown into missing or vice versa.\n\n### 5. Identifier Namespace Declaration (LOCKED)\nCSA MUST emit an explicit identifier namespace fact:\n\n- id_namespace\n\nSupported value (currently):\n- IDNS_WOTLK_CANONICAL:1\n\nIf CSA cannot guarantee this namespace, it MUST refuse compatibility\nwith downstream policy modules rather than emitting ambiguous IDs.\n\n### 6. Identifier Stability Guarantee (LOCKED)\nCSA guarantees that canonical identifiers within a declared namespace\nremain stable across:\n- server restarts\n- content updates\n- database migrations\n\nIf identifier meaning changes, CSA MUST bump the namespace version and\nrefuse compatibility with consumers expecting the prior version.\n\n### 7. Authority Precedence (LOCKED)\nAny conflict between downstream assumptions and CSA output MUST\ndefer to CSA.\n\nDownstream systems MUST NOT reinterpret, infer, or “correct” CSA facts.\n```\n\n---\n\n## ✅ FINAL STATUS\n\n- **PEF** now has everything it needs to enforce policy *safely and non-bypassably*  \n- **CSA** now has explicit guarantees that make policy deterministic and auditable  \n- **Unified Races / Classes** remains cleanly scoped and complete  \n\nThere is **nothing else** that needs to be transferred anywhere.\n\nWhen you’re ready, the next step is **code**—no further conceptual locks are required."
+          ]
+        },
+        "create_time": 1769630908.271549,
+        "end_turn": true,
+        "id": "897f120f-754b-4cac-8c53-473043c2daeb",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "5146e95c-1b41-4601-ae4a-406f70c8b8ad",
+          "request_id": "002aa136-b5b8-471f-bcca-6185bff4488a",
+          "turn_exchange_id": "adcab626-ac12-4517-ae80-8557d940c2e0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb2188c-80c2-4f41-a3a9-962feb0629f7"
+    },
+    "8cbae84d-92f4-4168-a513-8f2919b58d6c": {
+      "children": [
+        "bbb211c9-d22d-491d-9334-60cf5230a32c"
+      ],
+      "id": "8cbae84d-92f4-4168-a513-8f2919b58d6c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Step 15 — 🔒 Configuration, Hot-Reload, and Revision Transition Policy (LOCKED)\n\nThis step prevents “policy drift at runtime,” inconsistent enforcement, and hard-to-audit behavior.\n\n---\n\n# 15.1 — 🔒 Ruleset Loading Mode (LOCKED)\n\nUnified Races / Classes MUST operate in one of two modes:\n\n- **STATIC_LOAD (recommended/strict)**: ruleset loaded once at startup; changes require restart.\n- **CONTROLLED_RELOAD**: ruleset may be reloaded only via explicit admin action and must be atomic.\n\n### ✅ Locked Default\n**STATIC_LOAD** (no hot reload).\n\nRationale: simplest determinism, auditability, and operational predictability.\n\n---\n\n# 15.2 — 🔒 Startup Load Gate (LOCKED)\n\nOn startup, the module MUST:\n\n1) load ruleset JSON  \n2) validate schema strictly (no extra keys)  \n3) validate predicates + rule constraints  \n4) validate declared facts and domains  \n5) compute `policy_revision_id`  \n6) register exported interfaces\n\nIf any step fails → **REFUSE_TO_LOAD** (as already locked).\n\nNo “start partially.”\n\n---\n\n# 15.3 — 🔒 Policy Revision Change Semantics (LOCKED)\n\nSince we’re STATIC_LOAD:\n\n- `policy_revision_id` MUST remain constant for the lifetime of the process.\n- Any external change to the ruleset file while running MUST be ignored.\n- No file watchers.\n- No periodic refresh.\n\nThis prevents “policy changed mid-session” disputes.\n\n---\n\n# 15.4 — 🔒 Config Surface Area (LOCKED)\n\nThe module config must be minimal and deterministic.\n\nAllowed config keys (closed set):\n\n- `ruleset_path` (string, required)\n- `enable_explanations` (bool, default false)\n- `log_denies` (bool, default false)\n- `max_explanation_rule_ids` (int, default 16, hard cap 64)\n\nNo other config keys permitted without bumping a `UnifiedRaceClassConfigSchema` version.\n\nAny unknown config key → hard fail at load.\n\n---\n\n# 15.5 — 🔒 Explanation Safety Limits (LOCKED)\n\nIf explanations are enabled:\n\n- explanations MUST list rule IDs only (no freeform text)\n- explanations MUST be bounded:\n  - `matched_rule_ids[]` truncated to `max_explanation_rule_ids`\n  - same for conflict lists\n- fact values MUST NOT be echoed unless explicitly allowlisted (default: do not echo values)\n\nRationale: avoid leaking sensitive context into logs/UI.\n\n---\n\n# 15.6 — 🔒 Testing Mode Is Forbidden (LOCKED)\n\nNo “dev mode” or “lenient parsing” flags are permitted in production builds.\n\nIf a debug build exists, it must be:\n- compiled/build-tagged distinctly\n- refuse to load in production environments if that distinction is detectable\n\n(If you don’t want build distinctions, then omit debug builds entirely.)\n\n---\n\n# 15.7 — 🔒 Optional: Controlled Reload Mode (NOT ENABLED)\n\nWe are not enabling it now, but if you ever do later, it must obey:\n\n- reload is explicit admin-triggered\n- validation must fully pass before swap\n- swap must be atomic\n- new `policy_revision_id` must be announced\n- PEF must invalidate cached decisions automatically\n\nBut again: **not now**.\n\n---\n\n## ✅ Status\n\nConfiguration + runtime behavior is now sealed:\n- deterministic runtime revision\n- strict startup gate\n- minimal config\n- no hot reload surprises\n- explanation bounded and safe\n\n---\n\n## Step 16 — 🔒 Exported Interface Contract (API Surface)\n\nNext we lock the *published decision contract interface*:\n- function signatures (query vs batch)\n- synchronous vs asynchronous (recommend sync)\n- allowed callers (PEF, admin tools)\n- rate/abuse considerations without softening strictness\n\nProceeding."
+          ]
+        },
+        "create_time": 1769630676.141907,
+        "end_turn": true,
+        "id": "8cbae84d-92f4-4168-a513-8f2919b58d6c",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "77f49fa9-aa5f-4d03-b74b-49ee29f0cbad",
+          "request_id": "852dee7d-56c1-44fb-8b8d-24c4e078aa57",
+          "turn_exchange_id": "ac7289f0-3541-4105-8a31-c937aefdeee9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb214a7-9842-4e0c-b58a-ac83278f3cd9"
+    },
+    "9a00d05a-5176-4049-be3c-187acf71c6a1": {
+      "children": [
+        "bbb2196f-c66d-4ece-9300-93343f0004fd"
+      ],
+      "id": "9a00d05a-5176-4049-be3c-187acf71c6a1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Locked, consistent, and correctly positioned as the upstream authority contract for Unified Races / Classes.\n\nOnly two small hardening tweaks I recommend (they don’t change meaning; they eliminate edge-case wiggle room you’ll otherwise fight in code reviews):\n\n## 1) Clarify the “Unknown” contract as a first-class input state\nAdd one line that makes “Unknown” an explicit **value domain**, not an error condition:\n\n- **Unknown is a valid CSA fact value and MUST NOT be treated as a missing field.**\n\nThis prevents accidental permissive behavior like “field absent → assume default.”\n\n## 2) Forbid fallback-to-descriptive sources explicitly\nSince your ecosystem already enforces “authoritative vs descriptive,” pin it here too so policy authors can’t “helpfully” read filenames, DB names, etc. when CSA is missing:\n\n- **If CSA cannot provide a fact, this subsystem MUST NOT substitute descriptive data or heuristics.**\n\nThat’s it.\n\nEverything else is already tight:\n- No duplication / inference\n- Read-only authority\n- Conservative handling\n- No CSA internals or mutation\n- Explicit deferral on conflict\n\nIf you want a final paste-ready version with the two additions integrated, here it is:\n\n```\n## 🔒 UPSTREAM AUTHORITY — CSA (LOCKED)\n\nCharacter State Authority (CSA) is the single, canonical source of truth\nfor all character and world facts.\n\nThis subsystem:\n- MUST consume character facts exclusively via CSA public interfaces\n- MUST NOT duplicate, infer, or reinterpret character state\n- MUST treat CSA outputs as authoritative, read-only facts\n- MUST handle explicit Unknown values conservatively\n- Unknown is a valid CSA fact value and MUST NOT be treated as a missing field\n- MUST NOT substitute descriptive data, heuristics, or defaults for missing/Unknown CSA facts\n- MUST NOT mutate CSA state or depend on CSA internals\n\nCSA reports facts only.\nCSA makes no decisions.\nCSA enforces nothing.\n\nAny conflict between local assumptions and CSA output MUST defer to CSA.\n```"
+          ]
+        },
+        "create_time": 1769617972.157737,
+        "end_turn": true,
+        "id": "9a00d05a-5176-4049-be3c-187acf71c6a1",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "f6a47f3a-d90e-4702-8379-445d9891cdd8",
+          "request_id": "3e14f6f2-2855-4e2e-88c6-7ced49954fa5",
+          "turn_exchange_id": "5b3894db-dbd8-4deb-b9e4-9a86ac639b24"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21dac-d8c7-4b44-8454-16151164b896"
+    },
+    "a2e38760-2e1d-4516-873b-97b84a7d2017": {
+      "children": [
+        "bbb21e55-a546-416e-8b8c-7ab76f894c19"
+      ],
+      "id": "a2e38760-2e1d-4516-873b-97b84a7d2017",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Excellent. We are now past “principles” and into **mechanically binding contracts**.  \nBelow is the **next hardening layer**, written to be **paste-ready**, **non-ambiguous**, and **code-driving**.\n\nNothing here overlaps prior locks; this closes the remaining escape hatches.\n\n---\n\n# 🔒 LOCKED GOVERNANCE ADDENDUM  \n## POLICY DECISION CONTRACT & RULESET SCHEMA  \n**Unified Races / Classes**\n\nThis addendum is **authoritative**, **non-optional**, and **binding** for all implementations of this subsystem.\n\n---\n\n## 1️⃣ Policy Decision Contract (FINAL — LOCKED)\n\nUnified Races / Classes MUST expose a **single decision interface**.\n\n### Decision Enum (CLOSED SET)\n\n```\nPERMIT\nDENY\nDEFER\n```\n\nNo other outcomes are allowed.  \nString aliases, booleans, or inferred meanings are prohibited.\n\n### Semantics\n\n- **PERMIT**\n  - Policy explicitly allows the race ↔ class combination\n  - All required facts are present and non-Unknown\n  - No conflicts exist\n\n- **DENY**\n  - Policy explicitly disallows the combination  \n  - OR required facts are missing / Unknown  \n  - OR rule conflicts exist  \n  - OR conservative default is applied  \n\n- **DEFER**\n  - Policy is explicitly declared non-authoritative for this evaluation point\n  - Another *named* policy module is authoritative\n  - MUST be explicitly declared in ruleset metadata\n\n**Default outcome is always DENY.**  \nDEFER is never implicit.\n\n---\n\n## 2️⃣ Mandatory Decision Payload (LOCKED)\n\nEvery decision MUST emit the following payload:\n\n```\ndecision\npolicy_revision_id\nruleset_schema_version\ndecision_contract_version\neval_point\nfact_set_fingerprint\n```\n\n### Required Properties\n\n- `policy_revision_id`\n  - Hash of canonical serialized ruleset\n- `fact_set_fingerprint`\n  - Hash of canonical serialized CSA fact inputs actually consumed\n- `eval_point`\n  - One of the declared lifecycle points\n- `decision_contract_version`\n  - Must match consumer expectations or hard-fail\n\nIf any field is missing → decision is invalid.\n\n---\n\n## 3️⃣ Lifecycle Evaluation Points (CLOSED SET — LOCKED)\n\nOnly the following evaluation points are permitted:\n\n```\nEVAL_CHARACTER_CREATE\nEVAL_CHARACTER_LOGIN\nEVAL_RACE_CHANGE\nEVAL_CLASS_CHANGE\n```\n\nRules MUST explicitly declare which eval points they apply to.\n\nIf:\n- a rule references an unknown eval point → hard fail at load\n- a decision is requested for an unsupported eval point → DENY\n\nNo dynamic or string-based lifecycle points are allowed.\n\n---\n\n## 4️⃣ Required Facts Declaration (LOCKED)\n\nFor **each eval point**, the ruleset MUST declare:\n\n```\nrequired_facts[]\noptional_facts[]\n```\n\n### Required Fact Rules\n\n- Required facts MUST be explicitly listed\n- If CSA returns Unknown or missing for a required fact → DENY\n- Optional facts MUST NOT be silently upgraded to required\n\nNo implicit requirements.  \nNo fallback derivations unless explicitly defined in rules.\n\n---\n\n## 5️⃣ Fact Consumption Rules (LOCKED)\n\n- Only facts declared in the Required / Optional matrix may be consumed\n- Accessing undeclared facts is prohibited\n- Derived facts MUST be explicitly defined and deterministic\n\nIf an undeclared fact is accessed → hard fail.\n\n---\n\n## 6️⃣ Canonical Rule Evaluation Order (LOCKED)\n\nRules MUST be evaluated using a deterministic algorithm:\n\n- Canonical ordering\n- Explicit priority values\n- No iteration-order dependence\n- No “first match wins” unless explicitly declared\n\n### Conflict Handling\n\nIf multiple applicable rules produce incompatible outcomes:\n\n- Outcome = **DENY**\n- Conflict MUST be surfaced explicitly\n\nSilent resolution is forbidden.\n\n---\n\n## 7️⃣ Conflict Disclosure Contract (LOCKED)\n\nIf a conflict occurs, the decision MUST include:\n\n```\nconflict = true\nconflicting_rule_ids[]\n```\n\nConflicts MUST NEVER downgrade to PERMIT.\n\n---\n\n## 8️⃣ Explainability Payload (NON-AUTHORITATIVE — LOCKED)\n\nExplainability is optional but standardized.\n\nIf emitted, it MUST include only:\n\n```\nmatched_rule_ids[]\nmissing_required_facts[]\nunknown_facts[]\nconflicting_rule_ids[]\n```\n\nRules:\n- Explanation is descriptive only\n- MUST NOT suggest fixes, alternatives, or next steps\n- MUST NOT override or reinterpret the decision\n\nConsumers MUST treat explanations as non-authoritative.\n\n---\n\n## 9️⃣ Determinism Guarantee (LOCKED)\n\nA decision is deterministic **iff** all of the following are identical:\n\n- canonical ruleset\n- policy_revision_id\n- eval_point\n- CSA fact values\n- fact_set_fingerprint\n- ruleset schema version\n- decision contract version\n\nAny change → new evaluation → new decision.\n\n---\n\n## 🔟 Standalone Mode Contract (LOCKED)\n\nIn Standalone Mode, Unified Races / Classes MUST:\n\n- Load ruleset\n- Validate schema\n- Consume CSA facts\n- Emit decisions + explanations\n- Perform no enforcement\n- Produce conservative outcomes\n\nIf CSA is unavailable or incompatible → hard fail.\n\n---\n\n# ✅ STATUS CHECK\n\nAt this point, Unified Races / Classes is:\n\n✔ Architecturally sealed  \n✔ Deterministic  \n✔ Conservative  \n✔ Non-bypassable  \n✔ Enforcement-isolated  \n✔ Schema-governed  \n✔ Code-ready  \n\nThere are **no remaining undefined semantics**.\n\n---\n\n## 🔜 Next Hardening Step (Choose Automatically)\n\nThe only remaining meaningful locks are:\n\n1️⃣ **Ruleset Schema Definition (fields + validation rules)**  \n2️⃣ **Canonical Serialization Format (JSON/YAML + ordering rules)**  \n3️⃣ **PEF Consumption Contract (what PEF is allowed to do with decisions)**  \n\nIf you say nothing, I will proceed with **① Ruleset Schema Definition**, as that is the next required artifact before code.\n\nYou are in full control—but the system is now tight enough to build safely."
+          ]
+        },
+        "create_time": 1769618902.566093,
+        "end_turn": true,
+        "id": "a2e38760-2e1d-4516-873b-97b84a7d2017",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "0683aabc-acc2-4517-887a-285e5d7ab06d",
+          "request_id": "59967026-42aa-4cef-b360-a30604cbc0a4",
+          "turn_exchange_id": "dadfe2fe-43fd-4bce-99f8-a549f789d866"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21ce8-ffb4-401d-adf2-d1c08ba42acb"
+    },
+    "a403a3bc-d84f-4e29-ac55-61ac0dfced5d": {
+      "children": [
+        "bbb21daf-6c80-48d4-ae5e-a7a0539b90d4"
+      ],
+      "id": "a403a3bc-d84f-4e29-ac55-61ac0dfced5d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Locked.\n\n---\n\n## Step 9 — 🔒 Missing vs Unknown Semantics (FINALIZED)\n\nYou chose **C**, which is the strictest and most defensible option. This closes a subtle but critical class of bugs.\n\n### 🔒 SENTINELS (LOCKED)\n\nTwo distinct sentinel values now exist and are **not interchangeable**:\n\n- **Unknown (CSA-provided)**  \n  ```\n  \"CSA_UNKNOWN:1\"\n  ```\n\n- **Missing (caller omission)**  \n  ```\n  \"FACT_MISSING:1\"\n  ```\n\nThey mean different things and MUST be handled differently.\n\n---\n\n## Step 9.1 — 🔒 FactSet Normalization Rules (LOCKED)\n\nBefore evaluation or hashing, the engine MUST normalize the FactSet:\n\nFor every fact declared in `facts.declared_facts[]`:\n\n- If the fact key is present:\n  - Use its provided value (or `\"CSA_UNKNOWN:1\"`)\n- If the fact key is absent:\n  - Insert `\"FACT_MISSING:1\"`\n\nAfter normalization:\n- **No declared fact is absent**\n- Every declared fact has exactly one value:\n  - domain value\n  - `\"CSA_UNKNOWN:1\"`\n  - `\"FACT_MISSING:1\"`\n\nNo other values are permitted.\n\n---\n\n## Step 9.2 — 🔒 Required Fact Semantics (LOCKED)\n\nFor **required facts** at a given eval point:\n\n| State            | Outcome |\n|------------------|---------|\n| Valid value      | Continue evaluation |\n| `\"CSA_UNKNOWN\"`  | **DENY** |\n| `\"FACT_MISSING\"` | **DENY** |\n\nNo distinction in outcome, but the distinction MUST be preserved in:\n- explanation payload\n- fact fingerprint\n\n---\n\n## Step 9.3 — 🔒 Optional Fact Semantics (LOCKED)\n\nFor **optional facts**:\n\n| State            | Rule Evaluation |\n|------------------|-----------------|\n| Valid value      | May be used |\n| `\"CSA_UNKNOWN\"`  | `exists` = false |\n| `\"FACT_MISSING\"` | `exists` = false |\n\nRules MUST NOT treat optional Unknown or Missing as permissive.\n\n---\n\n## Step 9.4 — 🔒 Predicate Semantics with Missing/Unknown (LOCKED)\n\nPredicate behavior is now fully defined:\n\n- `exists(fact)`\n  - true only if fact has a valid domain value\n  - false if `\"CSA_UNKNOWN\"` or `\"FACT_MISSING\"`\n\n- `is_unknown(fact)`\n  - true only if value is `\"CSA_UNKNOWN:1\"`\n  - false for valid value or `\"FACT_MISSING\"`\n\n- Equality / comparisons (`eq`, `lt`, etc.)\n  - If fact is `\"CSA_UNKNOWN\"` or `\"FACT_MISSING\"` → predicate evaluates **false**\n  - No exception, no coercion\n\nThis guarantees:\n- no accidental PERMIT due to missing data\n- rules must explicitly guard for availability\n\n---\n\n## Step 9.5 — 🔒 Fact Fingerprint Construction (LOCKED)\n\nThe `fact_set_fingerprint` MUST be computed from the **normalized FactSet**, including:\n\n- all declared facts\n- explicit `\"FACT_MISSING:1\"` entries\n- explicit `\"CSA_UNKNOWN:1\"` entries\n- canonical key order\n\nThis guarantees:\n- replay safety\n- auditability\n- no “same decision from different inputs” ambiguity\n\n---\n\n## Step 9.6 — 🔒 Explanation Payload Additions (LOCKED)\n\nExplanation payload (if emitted) MUST include two separate lists:\n\n```\nmissing_required_facts[]\nunknown_required_facts[]\n```\n\nOptional facts MAY be included similarly for diagnostics but MUST NOT affect decisions.\n\n---\n\n## Step 9.7 — 🔒 Hard-Fail Conditions (LOCKED)\n\nThe engine MUST hard-fail (not DENY) if:\n\n- A fact value equals neither:\n  - declared domain value\n  - `\"CSA_UNKNOWN:1\"`\n  - `\"FACT_MISSING:1\"`\n- A rule attempts to compare against `\"FACT_MISSING:1\"` or `\"CSA_UNKNOWN:1\"` explicitly\n- A predicate references a fact not declared in the ruleset\n\nThese are structural bugs, not policy outcomes.\n\n---\n\n## ✅ STATUS CHECK\n\nAt this point, **Fact handling is fully sealed**:\n\n✔ Missing ≠ Unknown  \n✔ Conservative defaults enforced  \n✔ Deterministic fingerprints  \n✔ Predicate behavior fully defined  \n✔ No silent coercions  \n\nThere are **no remaining ambiguities** around input facts.\n\n---\n\n## Step 10 — 🔒 Policy Engine Failure Modes & Stop Conditions\n\nNext we lock:\n- when the engine must **DENY**\n- when it must **hard fail**\n- when it must **refuse to load**\n- what constitutes a **structural violation vs policy outcome**\n\nProceeding unless you object."
+          ]
+        },
+        "create_time": 1769630434.755822,
+        "end_turn": true,
+        "id": "a403a3bc-d84f-4e29-ac55-61ac0dfced5d",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "9833b743-70bf-4b97-9d42-b5ad5a07fbde",
+          "request_id": "4af627ac-0021-4e74-bc01-b223696fb9ab",
+          "turn_exchange_id": "1aee936e-f54b-4387-a121-898b0dd048e1"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21a5c-6b46-4430-a3a6-48bb8fb185ed"
+    },
+    "a5a4a36b-6452-4b6c-8266-b465ee611ab6": {
+      "children": [
+        "bbb21a5c-6b46-4430-a3a6-48bb8fb185ed"
+      ],
+      "id": "a5a4a36b-6452-4b6c-8266-b465ee611ab6",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Step 8 — 🔒 CSA Fact Input Contract (LOCKED)\n\nThis step prevents the most common policy drift bug: “we thought `race_id` meant X” / “Unknown came through as null sometimes” / “caller forgot a fact but we permitted anyway.”\n\nUnified Races / Classes MUST treat CSA as authoritative and MUST accept facts only via a **strict, typed FactSet**.\n\n---\n\n# 🔒 FACTSET CONTRACT: `UnifiedRaceClassFactSet:1` (LOCKED)\n\nA FactSet is the only allowable input to policy evaluation.\n\n### 1) FactSet Envelope (LOCKED)\n\nThe evaluation function MUST accept exactly:\n\n- `eval_point` (required; closed set already locked)\n- `facts` (required; FactSet object)\n- `caller_context` (optional; descriptive only; MUST NOT affect decision)\n\nNo other inputs are permitted.\n\n---\n\n## 2) FactSet Object Shape (LOCKED)\n\nFactSet MUST be JSON with:\n\n```\n{\n  \"schema_version\": \"UnifiedRaceClassFactSet:1\",\n  \"facts\": { ... },\n  \"unknown_sentinel\": \"CSA_UNKNOWN:1\"\n}\n```\n\n### Hard rules\n- `schema_version` must match exactly or hard fail\n- `unknown_sentinel` must match exactly or hard fail\n- `facts` must be an object with only declared fact keys (per ruleset)\n\nNo extra keys anywhere.\n\n---\n\n## 3) Unknown Semantics (LOCKED)\n\nUnknown is **not** null. Unknown is **not** missing. Unknown is a first-class state.\n\n### Representation (LOCKED)\n\n- If a fact is Unknown, its value MUST be the exact string:\n  - `\"CSA_UNKNOWN:1\"`\n\n### Prohibitions\n- `null` MUST NOT be used to represent Unknown\n- missing fields MUST NOT be treated as Unknown\n- empty string / 0 / false MUST NOT be treated as Unknown\n\n### Conservative handling (LOCKED)\n- Any required fact that is missing OR equals `\"CSA_UNKNOWN:1\"` → **DENY**\n- Any optional fact that is missing OR Unknown → treat as “not available”; must not cause PERMIT\n\n---\n\n## 4) Fact Domains (LOCKED)\n\nEach fact name has a declared domain enforced at runtime.\n\n### Required baseline domains\n- `race_id`: **int** (>= 1) OR `\"CSA_UNKNOWN:1\"`\n- `class_id`: **int** (>= 1) OR `\"CSA_UNKNOWN:1\"`\n- `faction_id`: **int** (>= 1) OR `\"CSA_UNKNOWN:1\"` (optional unless ruleset requires)\n- `account_flags`: **array of strings** OR `\"CSA_UNKNOWN:1\"`\n- `entitlements`: **array of strings** OR `\"CSA_UNKNOWN:1\"`\n- `realm_ruleset_id`: **string** OR `\"CSA_UNKNOWN:1\"`\n- `character_level`: **int** (>= 1) OR `\"CSA_UNKNOWN:1\"`\n\n### Type enforcement (LOCKED)\n- Wrong type → hard fail (not DENY)\n  - Rationale: wrong type is a structural/caller bug; don’t silently “secure default” and hide it.\n\n---\n\n## 5) FactSet Completeness Checks (LOCKED)\n\nBefore any rule evaluation:\n\n1. Validate FactSet schema_version\n2. Validate unknown_sentinel\n3. Validate all provided fact keys are declared by ruleset\n4. Validate all required facts are present (key exists)\n   - If missing required fact → **DENY** (not hard fail)\n5. Validate provided values match domain\n   - If domain/type mismatch → **hard fail**\n\nThis yields:\n- Missing required facts → safe deny\n- Malformed facts → hard fail (caller error)\n\n---\n\n## 6) Fact Consumption Boundary (LOCKED)\n\nThe policy engine MUST NOT access:\n- any CSA data not included in the FactSet\n- any descriptive metadata (names, templates, DBC text, etc.)\n- any caller-provided extra “context” values\n\nIf implementers want additional facts, they must:\n1) add them to `facts.declared_facts[]` in the ruleset, and  \n2) add them to the FactSet domain list, and  \n3) bump schema versions appropriately.\n\nNo informal additions.\n\n---\n\n## 7) Fact Fingerprint: `fact_set_fingerprint` (LOCKED)\n\nThe `fact_set_fingerprint` MUST be computed from canonical JSON bytes of:\n\n```\n{\n  \"schema_version\": \"UnifiedRaceClassFactSet:1\",\n  \"eval_point\": \"<eval_point>\",\n  \"facts\": { ...only facts declared in ruleset, in canonical order... },\n  \"unknown_sentinel\": \"CSA_UNKNOWN:1\"\n}\n```\n\nRules:\n- include only fact keys declared in the ruleset (even if absent, if required they must be present; optional may be absent and thus not included unless you choose “include absent as missing marker”—see next step)\n- canonical JSON sorting and no whitespace\n- hash algorithm chosen elsewhere (but must be stable and declared)\n\n---\n\n## 8) One Decision-Driving Choice (LOCK REQUIRED)\n\nFor `fact_set_fingerprint`, do you want **optional missing facts** to be:\n- **A)** omitted from the fingerprint entirely (absence not fingerprinted), or\n- **B)** included explicitly as `\"CSA_UNKNOWN:1\"` (absence becomes a defined Unknown state), or\n- **C)** included explicitly as `\"MISSING:1\"` sentinel distinct from Unknown?\n\nIf you do not choose, I will lock **C** because it is the strictest and most debuggable:\n- Unknown (CSA knows it’s unknown) ≠ Missing (caller failed to supply).\n\nPick A/B/C."
+          ]
+        },
+        "create_time": 1769630359.32063,
+        "end_turn": true,
+        "id": "a5a4a36b-6452-4b6c-8266-b465ee611ab6",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "0a86210b-73be-41f0-a78a-a2db2d8cf7a8",
+          "request_id": "042b6f55-30d9-4bb2-bd56-31bc4f03c042",
+          "turn_exchange_id": "7e221ab6-6da3-490d-a64f-95d59bedfc36"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21f2e-f2a3-4990-86da-53affd73d5cf"
+    },
+    "b09f274e-fbd1-4239-ad32-0d25c4637826": {
+      "children": [
+        "bbb21fd4-e731-4c00-b48b-1e2e3b96127d"
+      ],
+      "id": "b09f274e-fbd1-4239-ad32-0d25c4637826",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Step 11 — 🔒 PEF Consumption Contract (LOCKED)\n**Policy → Enforcement Interface for Unified Races / Classes**\n\nThis step prevents bypass, replay, and “PEF interpreted policy differently.” Policy emits; PEF enforces—*but only under strict conditions.*\n\n---\n\n# 🔒 CONTRACT PRINCIPLE (LOCKED)\n\nPEF MUST treat Unified Races / Classes outputs as **authoritative policy decisions**, but MUST also treat them as **context-bound** and **non-replayable** unless the context matches exactly.\n\nUnified Races / Classes MUST include the fields required for PEF to enforce safely; PEF MUST reject decisions missing them.\n\n---\n\n## 11.1 — Required Fields for Enforcement Use (LOCKED)\n\nPEF MUST NOT enforce a decision unless all are present:\n\n- `type == \"decision\"`\n- `decision_contract_version` matches what PEF supports\n- `policy_revision_id` present\n- `ruleset_schema_version` present and supported\n- `eval_point` present and supported\n- `fact_set_fingerprint` present\n- `decision` in {PERMIT, DENY, DEFER}\n\nIf any missing or mismatch → PEF must treat as **invalid** and deny/stop (per PEF rules), never “best effort.”\n\n---\n\n## 11.2 — Replay Protection (LOCKED)\n\nPEF MUST compute (or request) a **fresh FactSet** from CSA at enforcement time, normalize it, and compute the current `fact_set_fingerprint_current`.\n\nPEF MUST compare:\n\n- `fact_set_fingerprint_current` vs decision’s `fact_set_fingerprint`\n\n### If mismatch\n- The decision is **stale/invalid**\n- PEF MUST NOT enforce PERMIT\n- PEF MUST re-request a decision from Unified Races / Classes (preferred), or deny conservatively if policy is unavailable\n\nNo cached PERMIT decisions may be reused across differing fingerprints.\n\n---\n\n## 11.3 — Policy Revision Binding (LOCKED)\n\nPEF MUST also verify that the `policy_revision_id` matches the currently loaded/active policy revision for Unified Races / Classes.\n\nIf policy revision differs:\n- prior decisions are invalid\n- PEF MUST re-evaluate\n\nThis prevents “allowed under old policy” leakage.\n\n---\n\n## 11.4 — DEFER Handling (LOCKED)\n\nPEF MUST treat **DEFER** as:\n\n- Not permitted to enforce PERMIT\n- Not permitted to “assume allow”\n- Requires explicit handoff to the named module (from `defer_to_module`) if present\n\nIf DEFER is returned and PEF cannot route to the specified authoritative module:\n- outcome MUST be conservative **DENY** or **BLOCK** per PEF’s own enforcement governance\n- never allow by default\n\nDEFER is a non-permit state.\n\n---\n\n## 11.5 — Error Response Handling (LOCKED)\n\nIf Unified Races / Classes returns:\n\n- `type: \"error\"` with `HARD_FAIL_EVALUATION`  \n  → PEF MUST treat it as structural failure, record it, and enforce conservatively (deny/block).  \n  It MUST NOT convert it into a normal “DENY decision” artifact.\n\nIf the mod is unavailable / refused to load:\n- PEF MUST treat policy as unavailable and enforce conservatively (deny/block), according to PEF’s strict posture.\n\n---\n\n## 11.6 — Auditability Requirements (LOCKED)\n\nWhenever PEF enforces an action based on a policy decision, it MUST record (at minimum):\n\n- `policy_module = UnifiedRacesClasses`\n- `decision`\n- `eval_point`\n- `policy_revision_id`\n- `fact_set_fingerprint`\n- `enforcement_event_id` (PEF-side)\n- `timestamp`\n- `subject_character_id` (or CSA stable identity token)\n\nThis is required for later dispute resolution.\n\n---\n\n## 11.7 — No Interpretation Rule (LOCKED)\n\nPEF MUST NOT:\n- reinterpret rules\n- infer missing facts\n- “fix” Unknown/Missing\n- apply its own race/class logic\n\nPEF consumes the decision as-is and enforces only based on:\n- the decision enum\n- freshness checks (fingerprint + policy revision)\n- contract/version compatibility\n\nThat’s it.\n\n---\n\n## 11.8 — Standalone Implications (LOCKED)\n\nIf Unified Races / Classes is used without PEF:\n- It still emits decisions\n- It still provides fingerprints and policy_revision_id\n- It still cannot enforce\n\nStandalone mode does not relax any contract fields.\n\n---\n\n## ✅ Status\n\nAt this point:\n- policy decisions are non-replayable without matching CSA facts\n- enforcement cannot “interpret around” policy\n- policy changes invalidate old permits\n- DEFER cannot become a loophole\n\n---\n\n## Step 12 — 🔒 Race/Class Identifier Authority & Mapping Rules\n\nNext we lock **what `race_id` and `class_id` actually are** (DBC IDs? internal enums? expansion-mixed IDs?), and how Cata Races (WOTLK) compatibility is handled without leaking “content knowledge” into policy.\n\nThis is the remaining major ambiguity that can derail implementation.\n\nProceeding."
+          ]
+        },
+        "create_time": 1769630526.660278,
+        "end_turn": true,
+        "id": "b09f274e-fbd1-4239-ad32-0d25c4637826",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "7eace4fa-6c60-4b2f-9330-96ab651209d1",
+          "request_id": "32512e92-df5c-4e7a-9e8b-91b3d8022ae2",
+          "turn_exchange_id": "48717084-8484-4e23-955a-b7625be7c25c"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21a0a-f7aa-4ecf-ab4d-c9d8cb6b6923"
+    },
+    "bbb21018-2c86-4ed1-b85c-9f7c98ff15a0": {
+      "children": [
+        "845d6e6d-105f-4ad0-983a-65e2f69bd113"
+      ],
+      "id": "bbb21018-2c86-4ed1-b85c-9f7c98ff15a0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem\nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Unified Races / Classes → Content → IBS → ABG\n\nGLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT):\n\n1. Authority Gradient (LOCKED)\n- This component consumes facts from CSA.\n- This component produces policy decisions.\n- This component MUST NOT enforce decisions.\n- This component MUST NOT depend on content, behavior, or tuning mods.\n\n2. Standalone + Additive Integration (LOCKED)\n- Unified Races / Classes MUST be fully useful as a standalone policy mod.\n- In absence of PEF, it may produce policy outcomes but MUST NOT\n  attempt enforcement.\n- Integration with PEF is explicit and additive.\n\n3. No Reach-In Rule (LOCKED)\n- This component MUST NOT read or mutate internal state of other mods.\n- It exposes policy outcomes only via published decision contracts.\n\n4. Enforcement Prohibition (LOCKED)\n- This component defines what is allowed or disallowed.\n- It MUST NOT:\n  - apply effects\n  - block actions\n  - grant abilities\n  - modify gameplay directly\n\n5. Conservative-By-Default Posture (LOCKED)\n- If required facts are missing or ambiguous, policy outcomes MUST\n  default to conservative, non-permissive decisions.\n- Policy inference or assumption is prohibited.\n\n6. Dependency Failure Policy (STRICT — LOCKED)\n- HARD dependency missing/incompatible → this mod MUST refuse to load.\n- OPTIONAL dependency missing/incompatible → operate in STANDALONE mode.\n- Runtime dependency failure is prohibited.\n\n7. Shared Dependency Manifest (LOCKED)\n- All dependencies and exported policy interfaces are declared explicitly\n  via the shared manifest schema.\n- Silent assumptions of enforcement or content presence are prohibited.\n\n8. Index Governance (LOCKED)\n- This chat is scoped strictly to policy definition.\n- Global assumptions are not re-litigated here.\n- Boundary violations are corrected immediately."
+          ]
+        },
+        "create_time": 1769617404.119821,
+        "end_turn": null,
+        "id": "bbb21018-2c86-4ed1-b85c-9f7c98ff15a0",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "8f996696-2a2b-4d2e-b27e-d954c9736ea9",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "a16f9072-dc12-4e8f-bcfb-7713283bbde9",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "ddd7fe13-a500-48ab-a86f-277be4fe2ff8"
+    },
+    "bbb2109d-88c4-4f18-8f46-6e80a836a41b": {
+      "children": [
+        "15989658-8cfd-4776-ae04-e8589241b591"
+      ],
+      "id": "bbb2109d-88c4-4f18-8f46-6e80a836a41b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Go"
+          ]
+        },
+        "create_time": 1769630751.751778,
+        "end_turn": null,
+        "id": "bbb2109d-88c4-4f18-8f46-6e80a836a41b",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "465e28fd-e4cd-482e-84fb-b1f9d55a6d5c",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "e470c8b7-ab03-46ef-a179-154aca4c03ce",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "443a71c3-6112-42db-a947-5177c5163b07"
+    },
+    "bbb211c9-d22d-491d-9334-60cf5230a32c": {
+      "children": [
+        "443a71c3-6112-42db-a947-5177c5163b07"
+      ],
+      "id": "bbb211c9-d22d-491d-9334-60cf5230a32c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Go"
+          ]
+        },
+        "create_time": 1769630708.200014,
+        "end_turn": null,
+        "id": "bbb211c9-d22d-491d-9334-60cf5230a32c",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "c659a737-ba1f-46b7-8a81-5c3cb6b9dfb2",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "2980601c-c56a-42a4-a210-6d1e8cd79b28",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "8cbae84d-92f4-4168-a513-8f2919b58d6c"
+    },
+    "bbb21397-15df-4e73-a7f1-2011007e69dc": {
+      "children": [
+        "609428c0-ef74-468e-94a4-f0e65ed970a9"
+      ],
+      "id": "bbb21397-15df-4e73-a7f1-2011007e69dc",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Json"
+          ]
+        },
+        "create_time": 1769629344.301944,
+        "end_turn": null,
+        "id": "bbb21397-15df-4e73-a7f1-2011007e69dc",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "d8bfaff3-d94c-43a6-adc0-be2f8c7e979b",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "e42b716e-3fa8-460d-8294-1ee6cfb15427",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "73db879d-41e6-4021-a650-3723bbb412e4"
+    },
+    "bbb214a7-9842-4e0c-b58a-ac83278f3cd9": {
+      "children": [
+        "8cbae84d-92f4-4168-a513-8f2919b58d6c"
+      ],
+      "id": "bbb214a7-9842-4e0c-b58a-ac83278f3cd9",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Go"
+          ]
+        },
+        "create_time": 1769630674.208277,
+        "end_turn": null,
+        "id": "bbb214a7-9842-4e0c-b58a-ac83278f3cd9",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "852dee7d-56c1-44fb-8b8d-24c4e078aa57",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "ac7289f0-3541-4105-8a31-c937aefdeee9",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "103d14d5-ae67-44a7-9942-61f2a5ce0708"
+    },
+    "bbb21698-42e2-4d40-9b4c-29dbc1355aa3": {
+      "children": [
+        "bbb21ee0-5d18-4a40-9770-a2d4c8d863fa"
+      ],
+      "id": "bbb21698-42e2-4d40-9b4c-29dbc1355aa3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "S"
+          ]
+        },
+        "create_time": 1769630612.128179,
+        "end_turn": null,
+        "id": "bbb21698-42e2-4d40-9b4c-29dbc1355aa3",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "91c791f0-964c-4042-91bb-177aee785f2f",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "99969479-1bd0-41b1-94fa-d13b8547d25c",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "7e454b6f-953e-457b-9898-dde5c3d62101"
+    },
+    "bbb2188c-80c2-4f41-a3a9-962feb0629f7": {
+      "children": [
+        "897f120f-754b-4cac-8c53-473043c2daeb"
+      ],
+      "id": "bbb2188c-80c2-4f41-a3a9-962feb0629f7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Yes please"
+          ]
+        },
+        "create_time": 1769630907.949052,
+        "end_turn": null,
+        "id": "bbb2188c-80c2-4f41-a3a9-962feb0629f7",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "002aa136-b5b8-471f-bcca-6185bff4488a",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "adcab626-ac12-4517-ae80-8557d940c2e0",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "05206140-63d8-4571-93d2-08cff82b895a"
+    },
+    "bbb2196f-c66d-4ece-9300-93343f0004fd": {
+      "children": [
+        "e691a519-7363-422f-a5bf-8423f5c97eb8"
+      ],
+      "id": "bbb2196f-c66d-4ece-9300-93343f0004fd",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Lets proceed to harden, drill down, and lock down this chat \"Unified Races / Classes\""
+          ]
+        },
+        "create_time": 1769618767.822169,
+        "end_turn": null,
+        "id": "bbb2196f-c66d-4ece-9300-93343f0004fd",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "a80ec229-f047-4697-9bff-65420ee8cea1",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "c110471d-cef2-4ed4-9208-5217cfe88b24",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "9a00d05a-5176-4049-be3c-187acf71c6a1"
+    },
+    "bbb21a04-e3eb-4ec7-a4f3-6a6df077324f": {
+      "children": [
+        "05206140-63d8-4571-93d2-08cff82b895a"
+      ],
+      "id": "bbb21a04-e3eb-4ec7-a4f3-6a6df077324f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Anything need to transfer to other chats?"
+          ]
+        },
+        "create_time": 1769630878.684922,
+        "end_turn": null,
+        "id": "bbb21a04-e3eb-4ec7-a4f3-6a6df077324f",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "efd12bd3-ac08-4a4f-9aaf-f8166673fd7c",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "ebe2999b-6d4d-4ac3-96ad-44a11265bd77",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "c11883a3-2961-4680-b344-626ee8271bff"
+    },
+    "bbb21a0a-f7aa-4ecf-ab4d-c9d8cb6b6923": {
+      "children": [
+        "b09f274e-fbd1-4239-ad32-0d25c4637826"
+      ],
+      "id": "bbb21a0a-f7aa-4ecf-ab4d-c9d8cb6b6923",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Go"
+          ]
+        },
+        "create_time": 1769630524.810429,
+        "end_turn": null,
+        "id": "bbb21a0a-f7aa-4ecf-ab4d-c9d8cb6b6923",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "32512e92-df5c-4e7a-9e8b-91b3d8022ae2",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "48717084-8484-4e23-955a-b7625be7c25c",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "c3038c97-d0c5-440f-b96c-0d24c58f7867"
+    },
+    "bbb21a5c-6b46-4430-a3a6-48bb8fb185ed": {
+      "children": [
+        "a403a3bc-d84f-4e29-ac55-61ac0dfced5d"
+      ],
+      "id": "bbb21a5c-6b46-4430-a3a6-48bb8fb185ed",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "C"
+          ]
+        },
+        "create_time": 1769630434.571745,
+        "end_turn": null,
+        "id": "bbb21a5c-6b46-4430-a3a6-48bb8fb185ed",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "4af627ac-0021-4e74-bc01-b223696fb9ab",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "1aee936e-f54b-4387-a121-898b0dd048e1",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "a5a4a36b-6452-4b6c-8266-b465ee611ab6"
+    },
+    "bbb21ce8-ffb4-401d-adf2-d1c08ba42acb": {
+      "children": [
+        "a2e38760-2e1d-4516-873b-97b84a7d2017"
+      ],
+      "id": "bbb21ce8-ffb4-401d-adf2-d1c08ba42acb",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Yes, keep going"
+          ]
+        },
+        "create_time": 1769618902.393585,
+        "end_turn": null,
+        "id": "bbb21ce8-ffb4-401d-adf2-d1c08ba42acb",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "59967026-42aa-4cef-b360-a30604cbc0a4",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "dadfe2fe-43fd-4bce-99f8-a549f789d866",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "e691a519-7363-422f-a5bf-8423f5c97eb8"
+    },
+    "bbb21dac-d8c7-4b44-8454-16151164b896": {
+      "children": [
+        "9a00d05a-5176-4049-be3c-187acf71c6a1"
+      ],
+      "id": "bbb21dac-d8c7-4b44-8454-16151164b896",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 UPSTREAM AUTHORITY — CSA (LOCKED)\n\nCharacter State Authority (CSA) is the single, canonical source of truth\nfor all character and world facts.\n\nThis subsystem:\n- MUST consume character facts exclusively via CSA public interfaces\n- MUST NOT duplicate, infer, or reinterpret character state\n- MUST treat CSA outputs as authoritative, read-only facts\n- MUST handle explicit Unknown values conservatively\n- MUST NOT mutate CSA state or depend on CSA internals\n\nCSA reports facts only.\nCSA makes no decisions.\nCSA enforces nothing.\n\nAny conflict between local assumptions and CSA output MUST defer to CSA."
+          ]
+        },
+        "create_time": 1769617970.437625,
+        "end_turn": null,
+        "id": "bbb21dac-d8c7-4b44-8454-16151164b896",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "3e14f6f2-2855-4e2e-88c6-7ced49954fa5",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "5b3894db-dbd8-4deb-b9e4-9a86ac639b24",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "845d6e6d-105f-4ad0-983a-65e2f69bd113"
+    },
+    "bbb21daf-6c80-48d4-ae5e-a7a0539b90d4": {
+      "children": [
+        "c3038c97-d0c5-440f-b96c-0d24c58f7867"
+      ],
+      "id": "bbb21daf-6c80-48d4-ae5e-a7a0539b90d4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Go"
+          ]
+        },
+        "create_time": 1769630475.688283,
+        "end_turn": null,
+        "id": "bbb21daf-6c80-48d4-ae5e-a7a0539b90d4",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "7276fba2-496b-4b24-b3ea-4b6daf616d47",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "4c41273f-6b62-4dc3-acbc-19545ee27575",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "a403a3bc-d84f-4e29-ac55-61ac0dfced5d"
+    },
+    "bbb21e55-a546-416e-8b8c-7ab76f894c19": {
+      "children": [
+        "73db879d-41e6-4021-a650-3723bbb412e4"
+      ],
+      "id": "bbb21e55-a546-416e-8b8c-7ab76f894c19",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Keep going, one step at a time, till you dont have suggestions or questions"
+          ]
+        },
+        "create_time": 1769629219.77644,
+        "end_turn": null,
+        "id": "bbb21e55-a546-416e-8b8c-7ab76f894c19",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "743b7cda-82fc-49c4-833e-a0a5406051f4",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "24c4513d-95d4-47bd-84b9-f7b1b589a63d",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "a2e38760-2e1d-4516-873b-97b84a7d2017"
+    },
+    "bbb21ebb-71e0-4c7a-ba54-9ca37914dd9e": {
+      "children": [
+        "c11883a3-2961-4680-b344-626ee8271bff"
+      ],
+      "id": "bbb21ebb-71e0-4c7a-ba54-9ca37914dd9e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Go"
+          ]
+        },
+        "create_time": 1769630799.32242,
+        "end_turn": null,
+        "id": "bbb21ebb-71e0-4c7a-ba54-9ca37914dd9e",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "aa980390-5c95-416f-9bbb-4d620221e7c6",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "9329dc33-b689-4a48-89ed-a524712555c3",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "15989658-8cfd-4776-ae04-e8589241b591"
+    },
+    "bbb21ee0-5d18-4a40-9770-a2d4c8d863fa": {
+      "children": [
+        "103d14d5-ae67-44a7-9942-61f2a5ce0708"
+      ],
+      "id": "bbb21ee0-5d18-4a40-9770-a2d4c8d863fa",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "A"
+          ]
+        },
+        "create_time": 1769630623.897699,
+        "end_turn": null,
+        "id": "bbb21ee0-5d18-4a40-9770-a2d4c8d863fa",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "91c791f0-964c-4042-91bb-177aee785f2f",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "99969479-1bd0-41b1-94fa-d13b8547d25c",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21698-42e2-4d40-9b4c-29dbc1355aa3"
+    },
+    "bbb21f2e-f2a3-4990-86da-53affd73d5cf": {
+      "children": [
+        "a5a4a36b-6452-4b6c-8266-b465ee611ab6"
+      ],
+      "id": "bbb21f2e-f2a3-4990-86da-53affd73d5cf",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Do it"
+          ]
+        },
+        "create_time": 1769630358.110958,
+        "end_turn": null,
+        "id": "bbb21f2e-f2a3-4990-86da-53affd73d5cf",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "042b6f55-30d9-4bb2-bd56-31bc4f03c042",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "7e221ab6-6da3-490d-a64f-95d59bedfc36",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "609428c0-ef74-468e-94a4-f0e65ed970a9"
+    },
+    "bbb21fd4-e731-4c00-b48b-1e2e3b96127d": {
+      "children": [
+        "7e454b6f-953e-457b-9898-dde5c3d62101"
+      ],
+      "id": "bbb21fd4-e731-4c00-b48b-1e2e3b96127d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Go"
+          ]
+        },
+        "create_time": 1769630575.504356,
+        "end_turn": null,
+        "id": "bbb21fd4-e731-4c00-b48b-1e2e3b96127d",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "01dc99da-346f-44ac-86cf-2580a3aa382b",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "c4f9bd21-fd19-4216-a1b9-c299e29fa636",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "b09f274e-fbd1-4239-ad32-0d25c4637826"
+    },
+    "c11883a3-2961-4680-b344-626ee8271bff": {
+      "children": [
+        "bbb21a04-e3eb-4ec7-a4f3-6a6df077324f"
+      ],
+      "id": "c11883a3-2961-4680-b344-626ee8271bff",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Step 18 — Final Ambiguity Sweep (Last Hardening Pass)\n\nI’m going to enumerate the *only* remaining edge decisions I see. For each, I’ll either lock a default (strict) or point out what is already locked.\n\n---\n\n# 18.1 — `ruleset_id` Hash Inclusion (LOCK REQUIRED)\n\nWe earlier mentioned excluding `ruleset_id` as “descriptive.” That creates an audit footgun: two different rulesets could share the same `policy_revision_id` if only the label changes, which is confusing in tooling.\n\n### ✅ Locked (strict + sane)\n- **`ruleset_id` IS INCLUDED in `policy_revision_id` hashing.**\n- Treat it as descriptive for behavior, but it remains part of the signed/hashed artifact.\n\nRationale: improves traceability; does not affect determinism negatively.\n\n(If you later want “display label doesn’t change revision,” that’s a future schema bump with explicit `display_name` vs `ruleset_identity` separation.)\n\n---\n\n# 18.2 — Constant Resolution in Predicates: Type Discipline (LOCKED)\n\nAmbiguity: constants can appear where strings are expected.\n\n### ✅ Locked\n- Constants may only be substituted into **integer** literal positions.\n- If a predicate expects a string literal (e.g., `id_namespace`), constants are forbidden.\n\nThis prevents accidental constant misuse.\n\n---\n\n# 18.3 — `id_namespace` Fact Domain (LOCKED)\n\nWe introduced `id_namespace` but didn’t lock its domain earlier.\n\n### ✅ Locked\n- `id_namespace` domain is **string** or `\"CSA_UNKNOWN:1\"` or `\"FACT_MISSING:1\"`.\n- Required at eval points where race/class is evaluated (recommend required everywhere create/login).\n\n---\n\n# 18.4 — Facts Declared but Not Provided by CSA (LOCKED)\n\nIf the ruleset declares a fact, but CSA never supplies it (caller always missing), evaluation will always DENY. That’s acceptable, but it should be catchable.\n\n### ✅ Locked\n- On startup, the module MUST perform a **CSA capability probe** for all declared facts:\n  - If CSA cannot provide a declared fact at all → **REFUSE_TO_LOAD**\n  - If CSA can provide it but may return Unknown in some cases → allowed\n\nThis prevents dead rulesets.\n\n---\n\n# 18.5 — “DENY Everything” Deployment Guard (Already Locked)\n\nWe locked “must contain at least one PERMIT rule,” but a PERMIT rule could be impossible to satisfy.\n\n### ✅ Locked enhancement\n- Startup validation MUST include a conservative satisfiability check:\n  - At least one PERMIT rule must be syntactically satisfiable (no internal contradictions like `eq race_id=1` AND `eq race_id=2`)\n- If not satisfiable → **REFUSE_TO_LOAD**\n\nThis is static and does not require world knowledge.\n\n---\n\n# 18.6 — Policy Engine Caching (LOCKED)\n\nCaching can introduce non-determinism if keyed incorrectly.\n\n### ✅ Locked\n- The engine MAY cache compiled predicates and parsed ruleset structures (immutable).\n- The engine MUST NOT cache decision results across requests unless keyed by:\n  - `policy_revision_id`\n  - `eval_point`\n  - `fact_set_fingerprint`\n- Any other cache key is forbidden.\n\n---\n\n# 18.7 — Evaluation Timeouts (LOCKED)\n\nIn some environments, a malicious caller could send huge factsets or rulesets. Rulesets are validated at load; factsets are bounded by schema.\n\n### ✅ Locked\n- FactSet size is bounded by `declared_facts[]` (strict, finite).\n- Rule count SHOULD be capped by config (default cap recommended: 10,000).\n- If rule count exceeds cap → **REFUSE_TO_LOAD**\n\nThis is operational hardening, not behavioral.\n\n---\n\n# 18.8 — Deterministic Hash Algorithm Declaration (LOCK REQUIRED)\n\nWe referenced “<hash_alg>” but never locked it here.\n\nGiven your broader project tendency (and your Aletheia work), the strict choice is BLAKE3, but I won’t assume.\n\n### ✅ Locked default\n- **Hash algorithm = BLAKE3**\n- All IDs prefixed like: `blake3:<hex>`\n- Hash input = `b\"UnifiedRacesClasses:<type>:v1\\n\" + <canonical_bytes> + b\"\\n\"` (domain-separated)\n\nTypes:\n- `PolicyRevision`\n- `FactSetFingerprint`\n\nThis prevents cross-type hash collisions.\n\nIf you later want SHA-256, that’s a version bump.\n\n---\n\n# 18.9 — “No Suggestions or Questions Remaining” Check\n\nAt this point, the subsystem is sealed across:\n- authority boundaries (CSA facts only)\n- decision contract (PERMIT/DENY/DEFER)\n- lifecycle eval points\n- strict JSON schema + no extra keys\n- deterministic predicate AST\n- Missing vs Unknown sentinels\n- failure-mode taxonomy\n- PEF consumption + replay protection\n- manifest declarations\n- runtime behavior (static load)\n- ID namespace authority\n- hashing and canonicalization\n\n✅ I have **no further questions** needed to prevent drift.  \n✅ I have **no further hardening suggestions** that are necessary before implementation.\n\n---\n\n## Final Paste Footer (LOCKED)\n\n```\n🧭 Final Carry-Forward Summary (LOCKED)\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG\n```\n\nIf you want the next step, it’s now purely implementation: we translate these locks into:\n- JSON schema validators\n- canonical JSON + blake3 hashing\n- predicate evaluator\n- decision/error response structs\n- manifest entry\n\nNo more conceptual work is required."
+          ]
+        },
+        "create_time": 1769630800.826136,
+        "end_turn": true,
+        "id": "c11883a3-2961-4680-b344-626ee8271bff",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "7d727512-11a9-4422-845f-1f8c125729ad",
+          "request_id": "aa980390-5c95-416f-9bbb-4d620221e7c6",
+          "turn_exchange_id": "9329dc33-b689-4a48-89ed-a524712555c3"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21ebb-71e0-4c7a-ba54-9ca37914dd9e"
+    },
+    "c3038c97-d0c5-440f-b96c-0d24c58f7867": {
+      "children": [
+        "bbb21a0a-f7aa-4ecf-ab4d-c9d8cb6b6923"
+      ],
+      "id": "c3038c97-d0c5-440f-b96c-0d24c58f7867",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Step 10 — 🔒 Failure Modes, Load Gates, and Structural Stop Conditions (LOCKED)\n\nThis step makes the subsystem *operationally safe*: it prevents silent degradation, partial loads, permissive “best effort,” and runtime ambiguity.\n\n---\n\n# 🔒 FAILURE MODE CLASSES (LOCKED)\n\nUnified Races / Classes MUST classify every non-happy-path condition into exactly one of:\n\n1) **REFUSE_TO_LOAD** (hard dependency / schema / integrity failure)  \n2) **HARD_FAIL_EVALUATION** (structural caller/contract violation)  \n3) **DENY_DECISION** (valid evaluation with conservative denial)\n\nNo other error categories are permitted.\n\n---\n\n## 10.1 — REFUSE_TO_LOAD Conditions (LOCKED)\n\nThis mod MUST refuse to load if any of the following are true:\n\n### A) Upstream Hard Dependency Failures\n- CSA is missing, incompatible, or does not provide required public interfaces\n- CSA contract version mismatch (if versioned)\n\n### B) Ruleset Load/Integrity Failures\n- Ruleset file missing\n- Ruleset JSON parse error\n- Duplicate JSON keys detected\n- `schema_version` mismatch or unsupported\n- Any unknown key anywhere (strict schema)\n- Any invalid rule object shape\n- Any invalid predicate AST node\n- Any invalid domain declaration or undeclared fact reference\n- `defaults.*` not exactly DENY as locked\n- Any DEFER rule without valid `defer_to_modules` + `defer_to_module`\n\n### C) Determinism / Hashing Preconditions Failures\n- Canonicalization function unavailable\n- Hash function unavailable or not the declared algorithm\n- `policy_revision_id` cannot be computed deterministically\n\n**REFUSE_TO_LOAD means:**\n- module does not register itself\n- exports no API\n- logs a single clear fatal reason\n- does not attempt fallback modes beyond those explicitly allowed (Standalone still requires CSA)\n\n---\n\n## 10.2 — HARD_FAIL_EVALUATION Conditions (LOCKED)\n\nThe engine MUST hard-fail the *specific evaluation request* (not the whole mod) if:\n\n### A) Caller Contract Violations\n- FactSet `schema_version` mismatch\n- `unknown_sentinel` mismatch\n- eval_point not in the closed set\n- eval_point disabled but request is made (see 10.4 for decision alternative; pick one below)\n\n### B) Fact Structural Failures\n- Fact includes value of wrong type (domain mismatch)\n- Fact includes unrecognized sentinel\n- Fact contains NaN/Infinity or otherwise non-JSON numeric edge cases\n- Fact includes fact keys not declared in ruleset (before normalization)\n\n### C) Rule Engine Structural Failures\n- Predicate references undeclared fact (should be caught at load; but if reached, hard fail)\n- Predicate node malformed at runtime\n- Multiple operator keys in one predicate node\n- Non-deterministic evaluation detected (e.g., iteration order leak)\n\n**HARD_FAIL_EVALUATION means:**\n- no PERMIT/DENY/DEFER is emitted as a normal decision\n- returns an explicit structural error response to caller\n- MUST NOT be treated as “DENY” silently by consumers (they may DENY, but must record structural fail)\n\n---\n\n## 10.3 — DENY_DECISION Conditions (LOCKED)\n\nThe engine MUST return **DENY** (valid decision, not an error) when:\n\n- Any required fact is `\"CSA_UNKNOWN:1\"` or `\"FACT_MISSING:1\"`\n- Rules evaluate to a disallow outcome\n- No PERMIT rule matches\n- A conflict exists between applicable rules\n- The ruleset explicitly states denial for the combination\n- Conservative defaults apply for any reason not classified as structural failure\n\nDENY decisions MUST still emit:\n- `policy_revision_id`\n- `eval_point`\n- `fact_set_fingerprint`\n- explanation fields if enabled\n\n---\n\n## 10.4 — Disabled Eval Points: Lock the Behavior (REQUIRED CHOICE)\n\nWhen an eval point is **disabled** in the ruleset and a caller requests evaluation anyway, choose **exactly one** behavior:\n\n- **Option 1 (Strict): HARD_FAIL_EVALUATION**  \n  Rationale: caller is violating contract; safest for dev.\n\n- **Option 2 (Operational): DENY_DECISION**  \n  Rationale: safe in prod; avoids outages from callers.\n\nGiven your stated preference (“strictness over convenience”), I recommend **Option 1**.\n\n### ✅ Locked Default (unless you override now)\n**Disabled eval point request → HARD_FAIL_EVALUATION**\n\n---\n\n## 10.5 — Decision vs Error Response Shapes (LOCKED)\n\nTo prevent consumers from confusing a hard-fail with a denial:\n\n### Decision Response MUST be:\n```\n{\n  \"type\": \"decision\",\n  \"decision\": \"PERMIT|DENY|DEFER\",\n  \"policy_revision_id\": \"...\",\n  \"ruleset_schema_version\": \"...\",\n  \"decision_contract_version\": \"...\",\n  \"eval_point\": \"...\",\n  \"fact_set_fingerprint\": \"...\",\n  \"explain\": { ... } (optional)\n}\n```\n\n### Error Response MUST be:\n```\n{\n  \"type\": \"error\",\n  \"error_class\": \"REFUSE_TO_LOAD|HARD_FAIL_EVALUATION\",\n  \"error_code\": \"...\",\n  \"error_message\": \"...\",\n  \"eval_point\": \"...\" (if applicable),\n  \"fact_set_fingerprint\": \"...\" (if available)\n}\n```\n\nNo other shapes permitted.\n\n---\n\n## 10.6 — Logging Discipline (LOCKED)\n\n- REFUSE_TO_LOAD: one fatal log line + optional structured payload (no spam)\n- HARD_FAIL_EVALUATION: one error log line with `error_code`, `eval_point`, and fingerprint if available\n- DENY_DECISION: optionally log at debug/info; MUST NOT log as error\n\nNo secrets in logs. No dumping entire FactSet unless explicitly enabled.\n\n---\n\n## Step 10 Status\n\nAt this point, the subsystem has a complete **operational safety contract**:\n- load gates\n- runtime structural error separation\n- conservative denials\n- deterministic response shapes\n\n---\n\n## Step 11 — 🔒 PEF Consumption Contract (Policy→Enforcement Interface)\n\nNext we lock exactly what PEF can and cannot do with these decisions:\n- replay protection using `fact_set_fingerprint`\n- rejection of stale decisions\n- enforcement-time audit requirements\n\nProceeding."
+          ]
+        },
+        "create_time": 1769630477.028974,
+        "end_turn": true,
+        "id": "c3038c97-d0c5-440f-b96c-0d24c58f7867",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "cc7729d0-fd53-4135-af3d-15549dd99cb0",
+          "request_id": "7276fba2-496b-4b24-b3ea-4b6daf616d47",
+          "turn_exchange_id": "4c41273f-6b62-4dc3-acbc-19545ee27575"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21daf-6c80-48d4-ae5e-a7a0539b90d4"
+    },
+    "client-created-root": {
+      "children": [
+        "08c4148d-79d1-44ed-9663-40d1ca23e8ea"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    },
+    "ddd7fe13-a500-48ab-a86f-277be4fe2ff8": {
+      "children": [
+        "bbb21018-2c86-4ed1-b85c-9f7c98ff15a0"
+      ],
+      "id": "ddd7fe13-a500-48ab-a86f-277be4fe2ff8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "🧭 Final Carry‑Forward Summary (Optional Footer)\r\nFacts → Enforcement → Rules → Content → Behavior → Tuning\r\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG"
+          ]
+        },
+        "create_time": 1769495074.292,
+        "end_turn": null,
+        "id": "ddd7fe13-a500-48ab-a86f-277be4fe2ff8",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "e7a670de-fa76-488c-bfdf-7acb37074bfb",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "b1e5c27c-ce71-459c-b900-a91d96faff93"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "04fe928e-8b7b-4386-b782-1b8e27556726"
+    },
+    "e691a519-7363-422f-a5bf-8423f5c97eb8": {
+      "children": [
+        "bbb21ce8-ffb4-401d-adf2-d1c08ba42acb"
+      ],
+      "id": "e691a519-7363-422f-a5bf-8423f5c97eb8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 GOVERNANCE CONTEXT — EXOSWOW UNIFIED RACES / CLASSES (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem  \nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:  \nFacts → Enforcement → Rules → Content → Behavior → Tuning  \nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG\n\nGLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT):\n\n1. Authority Gradient (LOCKED)\n- Consumes facts from CSA only (public interfaces).\n- Produces policy decisions only.\n- MUST NOT enforce decisions.\n- MUST NOT depend on content, behavior, or tuning mods.\n\n2. Standalone + Additive Integration (LOCKED)\n- Fully useful as a standalone policy mod.\n- Without PEF, may emit outcomes but MUST NOT attempt enforcement.\n- PEF integration is explicit and additive only.\n\n3. No Reach-In Rule (LOCKED)\n- MUST NOT read or mutate internal state of other mods.\n- Exposes policy outcomes only via published decision contracts.\n\n4. Enforcement Prohibition (LOCKED)\n- Defines what is allowed or disallowed.\n- MUST NOT: apply effects, block actions, grant abilities, modify gameplay.\n\n5. Conservative-By-Default Posture (LOCKED)\n- Missing/Unknown/ambiguous required facts → default non-permissive.\n- No inference or assumptions.\n\n6. Dependency Failure Policy (STRICT — LOCKED)\n- HARD dependency missing/incompatible → refuse to load.\n- OPTIONAL dependency missing/incompatible → STANDALONE mode.\n- Runtime dependency failure is prohibited.\n\n7. Shared Dependency Manifest (LOCKED)\n- All dependencies + exported interfaces declared via shared manifest schema.\n- No silent assumptions of enforcement or content presence.\n\n8. Index Governance (LOCKED)\n- Scoped strictly to policy definition.\n- Boundary violations corrected immediately.\n\n---\n\n## 🔒 UPSTREAM AUTHORITY — CSA (LOCKED)\n\nCharacter State Authority (CSA) is the single, canonical source of truth\nfor all character and world facts.\n\nThis subsystem:\n- MUST consume character facts exclusively via CSA public interfaces\n- MUST NOT duplicate, infer, or reinterpret character state\n- MUST treat CSA outputs as authoritative, read-only facts\n- MUST handle explicit Unknown values conservatively\n- Unknown is a valid CSA fact value and MUST NOT be treated as a missing field\n- MUST NOT substitute descriptive data, heuristics, or defaults for missing/Unknown CSA facts\n- MUST NOT mutate CSA state or depend on CSA internals\n\nCSA reports facts only.  \nCSA makes no decisions.  \nCSA enforces nothing.\n\nAny conflict between local assumptions and CSA output MUST defer to CSA.\n\n---\n\n# Hardening Pack: Unified Races / Classes (LOCK-IN SET)\n\nBelow are the additional locks I recommend adding to make this subsystem “conceptually done” and implementable without ambiguity.\n\n---\n\n## 1) 🔒 Policy Output Contract (LOCKED)\n\nThis subsystem MUST expose a single, stable decision contract:\n\n**Decision = { PERMIT | DENY | DEFER }**\n\n- **PERMIT**: explicitly allowed by policy with no missing required facts.\n- **DENY**: explicitly disallowed by policy OR conservative default due to missing/Unknown required facts.\n- **DEFER**: reserved only for “policy not applicable” cases where a *different* policy mod is authoritative (rare; must be declared).\n\n**Default MUST be DENY**, not DEFER.\n\nThis prevents “DEFER” from becoming a loophole.\n\n---\n\n## 2) 🔒 Lifecycle Evaluation Points (LOCKED)\n\nAll decisions MUST declare the **evaluation point**:\n\n- `EVAL_CHARACTER_CREATE`\n- `EVAL_CHARACTER_LOGIN`\n- `EVAL_RACE_CHANGE` (if supported)\n- `EVAL_CLASS_CHANGE` (if supported)\n\nIf an evaluation point is not supported, the subsystem MUST hard-fail at config load if referenced.\n\nEach evaluation point must define:\n- required facts\n- optional facts\n- what constitutes Unknown for each fact\n- the conservative default\n\n---\n\n## 3) 🔒 Required Facts Matrix (LOCKED)\n\nFor each evaluation point, the policy MUST specify a **Required Facts Matrix**.\n\nExample fields (you can trim/extend, but must be explicit):\n- `race_id`\n- `class_id`\n- `faction_id` (or derivable from race, but if derived, derivation must be defined)\n- `account_flags` / `entitlements`\n- `server_ruleset_id`\n- `realm_type` (PVP/RP/etc.) if relevant\n- `character_level` (only if policy depends on it)\n\nIf the matrix marks a fact as **required** and CSA returns Unknown/missing → **DENY**.\n\nNo implicit required facts.\n\n---\n\n## 4) 🔒 Determinism Envelope for Policy Decisions (LOCKED)\n\nEvery produced decision MUST be reproducible given identical inputs.\n\nDecision artifacts (or emitted results) MUST reference:\n- `policy_revision_id` (hash of canonical ruleset)\n- `eval_point`\n- `fact_set_fingerprint` (hash of canonical fact inputs used)\n- `ruleset_schema_version`\n- `decision_contract_version`\n\nIf any element changes, it is a new decision evaluation.\n\n---\n\n## 5) 🔒 Canonical Rule Language (LOCKED)\n\nRules MUST be expressed in a canonical, deterministic representation:\n- canonical serialization\n- stable ordering\n- no “first match wins” unless explicitly defined\n- no dependency on iteration order of tables/maps\n\nIf you use precedence, define it explicitly:\n- higher priority number wins\n- ties are conflicts → DENY (conservative) unless a tie-break rule exists\n\n---\n\n## 6) 🔒 Conflict Semantics (LOCKED)\n\nIf multiple rules apply and yield incompatible outcomes:\n- Outcome MUST be **DENY**\n- Decision MUST include `conflict=true` and list the rule IDs involved\n\nNo silent resolution.\n\n---\n\n## 7) 🔒 Explainability Contract (LOCKED)\n\nEvery decision MUST optionally emit an explanation payload that is:\n- non-authoritative\n- derived solely from the rules and fact inputs used\n- safe to display in UI/logs\n\nMinimum:\n- `matched_rules[]`\n- `required_facts_missing[]`\n- `unknown_facts[]`\n- `conflict_rules[]` (if any)\n\nExplanation MUST NOT include guesses or suggestions.\n\n---\n\n## 8) 🔒 Versioning + Compatibility (LOCKED)\n\n- Ruleset schema version MUST be validated at load.\n- Unknown schema version → hard fail.\n- Decision contract version mismatch with consumer → hard fail OR explicit compatibility mode (must be declared).\n\nNo “best effort” parsing.\n\n---\n\n## 9) 🔒 Security / Anti-Bypass Posture (LOCKED)\n\nThis subsystem MUST assume:\n- callers may be buggy or malicious\n- decisions may be replayed out of context\n\nTherefore:\n- decisions MUST include the fact fingerprint and eval_point\n- consumers MUST NOT treat a decision as valid if fact fingerprint doesn’t match current facts\n\n(Policy module defines this requirement; PEF enforces it.)\n\n---\n\n## 10) 🔒 Standalone Mode Definition (LOCKED)\n\nStandalone mode means:\n- evaluate rules\n- emit decisions\n- emit explanations\n- expose query API\n- **no enforcement, no side effects**\n- conservative defaults always apply\n\nIf CSA is unavailable or incompatible → this mod MUST refuse to load (hard dependency).\n\n---\n\n# ✅ Status Gate\n\nIf you accept the above locks, then Unified Races / Classes becomes:\n\n- fully deterministic\n- non-bypassable (when enforced by PEF)\n- conservative by default\n- schema/version disciplined\n- explanation-safe\n- implementable without ambiguity\n\nIf you want, next step is I will condense the above into a single **“LOCKED GOVERNANCE ADDENDUM — POLICY DECISION CONTRACT + RULESET SCHEMA”** paste block suitable to drop under your Governance Context section."
+          ]
+        },
+        "create_time": 1769618768.924974,
+        "end_turn": true,
+        "id": "e691a519-7363-422f-a5bf-8423f5c97eb8",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2-thinking",
+          "model_switcher_deny": [],
+          "parent_id": "00d5d32b-ee1f-450c-8bf1-d6bfa04a74b7",
+          "request_id": "a80ec229-f047-4697-9bff-65420ee8cea1",
+          "turn_exchange_id": "c110471d-cef2-4ed4-9208-5217cfe88b24"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb2196f-c66d-4ece-9300-93343f0004fd"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "3. Unified Races / Classes",
+  "update_time": 1769630949.043057,
+  "voice": null
+}

@@ -1,0 +1,131 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "697a9639-0b54-8330-a5ab-b838dc2d1ee2",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-697a954fd89c819195e39cab4c9cb479",
+  "create_time": 1769641530.358438,
+  "current_node": "ad3efd40-0e39-472d-8a8a-3e5e623038f3",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-697a954fd89c819195e39cab4c9cb479",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "669d5f91-59d9-4325-bff2-01c1f9dcef0b": {
+      "children": [
+        "ad3efd40-0e39-472d-8a8a-3e5e623038f3"
+      ],
+      "id": "669d5f91-59d9-4325-bff2-01c1f9dcef0b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🧭 EXOSINSIGHT — INTERACTIVE INSIGHT ADDON (CONCEPT)\n\nExosInsight is an OPTIONAL, player-facing addon in the ExosAddons\nproject.\n\nExosInsight provides an INTERACTIVE, OPT-IN way for players to ask\n“Why is this happening?” and receive clear, human-readable explanations\nbased on authoritative server-published context.\n\nExosInsight NEVER enforces, decides, or alters gameplay.\n\n---\n\n## 🔒 GOVERNANCE CONTEXT — EXOSADDONS (LOCKED)\n\nThis addon operates under the ExosAddons Project Charter (IMMUTABLE).\n\nExosInsight is strictly READ-ONLY and NON-AUTHORITATIVE.\n\n---\n\n## INTENDED ROLE (PLAYER-INITIATED EXPLANATION ONLY)\n\nExosInsight allows players to:\n- see subtle prompts such as:\n  - “Why is this harder?”\n  - “Why did that change?”\n  - “Why can’t I do this?”\n- interact (click / hover / expand) to request explanation\n\nExosInsight displays explanations ONLY when the player chooses\nto interact.\n\n---\n\n## DATA SOURCES (READ-ONLY)\n\nExosInsight MAY consume:\n- published explanation text (EWOS)\n- policy/enforcement explanations (PCI)\n- advisory context (ABG recommendations)\n- historical summaries (ATR)\n\nAll sources are OPTIONAL.\nMissing data MUST degrade gracefully.\n\n---\n\n## EXPLICIT PROHIBITIONS\n\nExosInsight MUST NOT:\n- send commands to the server\n- trigger enforcement\n- suggest player actions\n- interpret policy beyond published explanations\n- reveal hidden mechanics or exploitable details\n\n---\n\n## UX CONSTRAINTS (LOCKED)\n\n- No forced popups\n- No spam\n- No combat-blocking UI\n- All explanations are OPTIONAL and PLAYER-INITIATED\n- Explanations must be short, clear, and human-readable\n\n---\n\n## FAILURE & FALLBACK BEHAVIOR\n\n- If no explanation is available, ExosInsight MUST display:\n  “No additional information available.”\n- If server support is absent, ExosInsight MUST remain functional\n  as a dormant UI addon.\n\n---\n\n## STANDALONE & REMOVABILITY\n\n- ExosInsight is useful on its own as a transparency addon.\n- Removing ExosInsight MUST NOT affect gameplay outcomes,\n  difficulty, or enforcement.\n\n---\n\n## STATUS\n\n- Addon Type: UI / Explainability\n- Authority: NONE\n- Standalone: YES\n- Optional: YES\n- Safe to remove: YES"
+          ]
+        },
+        "create_time": 1769641529.391,
+        "end_turn": null,
+        "id": "669d5f91-59d9-4325-bff2-01c1f9dcef0b",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "4e29f371-ba51-42e3-baf1-8e31023ed0ed",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "8e4a098e-56f9-4939-a337-ce073bfbbfa5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    },
+    "ad3efd40-0e39-472d-8a8a-3e5e623038f3": {
+      "children": [],
+      "id": "ad3efd40-0e39-472d-8a8a-3e5e623038f3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This is **clean, consistent, and already governance-safe**. It fits the ExosAddons charter precisely and does **not** violate any non-authority boundaries you’ve established elsewhere.\n\nBelow is a **focused review + hardening pass**. I’m not rewriting it—only calling out **what’s correct**, **what’s implicitly strong**, and **what (optionally) could be locked further** if you want maximum rigor.\n\n---\n\n## ✅ Structural & Governance Validation\n\n**ExosInsight is correctly positioned as:**\n- ✅ Player-initiated\n- ✅ Read-only\n- ✅ Non-authoritative\n- ✅ Explainability-only\n- ✅ UI-level, not system-level\n\nThere is **no authority bleed**:\n- No decision hooks  \n- No enforcement hooks  \n- No “suggested actions”  \n- No implied optimization  \n\nThis keeps it safely **outside**:\n- CSA / WSA  \n- Policy / PEF  \n- IBS / ABG control paths  \n\nGood separation.\n\n---\n\n## ✅ Role Differentiation (Important)\n\nExosInsight is **not redundant** with other concepts:\n\n| Component | Role |\n|---------|------|\n| **EWOS** | Publishes explanation text |\n| **PCI** | Explains policy & enforcement |\n| **ATR** | Records historical context |\n| **GCH** | Shows *what* is active |\n| **ExosInsight** | Lets the *player ask why* |\n\nThis distinction is subtle but critical:\n> ExosInsight is an **interaction affordance**, not a content authority.\n\nThat’s correct.\n\n---\n\n## ✅ Data Source Rules Are Sound\n\nThis section is especially strong:\n\n> *All sources are OPTIONAL. Missing data MUST degrade gracefully.*\n\nThat single line prevents:\n- brittle UI dependencies  \n- hidden coupling to server features  \n- “ghost authority” assumptions  \n\nWell done.\n\n---\n\n## 🔒 Optional Hardening (Recommended but Not Required)\n\nIf you want to **fully lock this down**, here are **three OPTIONAL additions** that match your existing rigor style.\n\n### 1. Explicit “No Derived Interpretation” Rule\nAdd under **EXPLICIT PROHIBITIONS**:\n\n> ExosInsight MUST NOT synthesize, infer, or extrapolate explanations beyond server-published text.\n\nThis prevents:\n- accidental AI-style reasoning\n- “helpful but incorrect” explanations\n- UI logic drifting into interpretation\n\n---\n\n### 2. Explanation Scope Guard\nAdd under **UX CONSTRAINTS**:\n\n> Explanations must describe *context and cause*, not *strategy or optimization*.\n\nThis cleanly separates:\n- “why this is happening”  \nfrom  \n- “what you should do”\n\n---\n\n### 3. Debug / Operator Boundary (Optional)\nIf you expect operator tooling later:\n\n> ExosInsight MUST NOT expose debug-only, operator-only, or internal diagnostic explanations.\n\nThis future-proofs against leaking admin-level insight to players.\n\n---\n\n## 🧱 Architectural Verdict\n\n**Status:** ✅ **APPROVABLE / LOCK-READY**\n\n- Fits ExosAddons principles\n- Cleanly non-authoritative\n- Safely removable\n- No gameplay impact\n- No policy leakage\n- No tuning influence\n\nThis is a **textbook example** of how explainability should exist in your ecosystem.\n\nIf you want, next logical steps could be:\n- a **LOCKED GOVERNANCE ADDENDUM** for ExosInsight  \n- a **minimal UI interaction model** (hover vs click vs panel)  \n- or moving on to the **next addon, one at a time**, as you requested earlier\n\nJust say which."
+          ]
+        },
+        "create_time": 1769641530.251203,
+        "end_turn": true,
+        "id": "ad3efd40-0e39-472d-8a8a-3e5e623038f3",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-697a954fd89c819195e39cab4c9cb479",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "38a84c7a-e886-4ec0-8227-619584e693c9",
+          "request_id": "4e29f371-ba51-42e3-baf1-8e31023ed0ed",
+          "turn_exchange_id": "8e4a098e-56f9-4939-a337-ce073bfbbfa5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "669d5f91-59d9-4325-bff2-01c1f9dcef0b"
+    },
+    "client-created-root": {
+      "children": [
+        "669d5f91-59d9-4325-bff2-01c1f9dcef0b"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "1. ExosInsight",
+  "update_time": 1769641570.456844,
+  "voice": null
+}

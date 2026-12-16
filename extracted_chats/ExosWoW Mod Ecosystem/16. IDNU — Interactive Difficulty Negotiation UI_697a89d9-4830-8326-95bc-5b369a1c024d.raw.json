@@ -1,0 +1,131 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "697a89d9-4830-8326-95bc-5b369a1c024d",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "create_time": 1769638362.94399,
+  "current_node": "2b02f2b7-6e4a-49c2-a1a4-3b3c62ecb4e0",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "20715734-0ff5-40fd-85a0-d0dc6bacd333": {
+      "children": [
+        "2b02f2b7-6e4a-49c2-a1a4-3b3c62ecb4e0"
+      ],
+      "id": "20715734-0ff5-40fd-85a0-d0dc6bacd333",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🧭 IDNU — Interactive Difficulty Negotiation UI (CONCEPT / OPTIONAL)\n\nIDNU (Interactive Difficulty Negotiation UI) is a proposed, OPTIONAL\nplayer-facing advisory interface in the ExosWoW Ultimate Mod Ecosystem.\n\nIDNU allows players or groups to PREVIEW, SIGNAL, or DISCUSS desired\ndifficulty context before gameplay begins, without granting authority\nor enforcing outcomes.\n\nThis chat exists to park, refine, or discard the concept.\nNo implementation commitment is implied.\n\n---\n\n## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem\nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA / WSA → PEF → Policy → Content → IBS → ABG\n\nIDNU sits AT THE UI BOUNDARY as an ADVISORY / PREVIEW layer only.\n\n---\n\n## INTENDED ROLE (ADVISORY ONLY)\n\nIDNU allows:\n- preview of expected difficulty context (e.g. Hard Mode effects)\n- signaling of player or group preferences\n- informed consent before entering content\n\nIDNU MAY:\n- display projected difficulty changes\n- show non-binding previews or summaries\n- integrate with UI or addons for coordination\n\nIDNU MUST NOT:\n- enforce difficulty\n- grant access\n- override policy\n- bypass PEF\n- guarantee outcomes\n- imply entitlement to a mode or reward\n\n---\n\n## GLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT)\n\n1. Advisory-Only Interaction (LOCKED)\n- IDNU provides PREVIEW and SIGNALING only.\n- IDNU MUST NOT influence enforcement or policy decisions.\n\n2. Standalone + Additive Integration (LOCKED)\n- IDNU MUST be useful as a standalone coordination/preview UI.\n- Integrations with PIDS, ABG, or UI addons are explicit and optional.\n- No mod may require IDNU to function.\n\n3. No Reach-In Rule (LOCKED)\n- IDNU consumes published facts, previews, or declared intent ONLY.\n- IDNU MUST NOT read or mutate internal state of any mod.\n\n4. Enforcement & Policy Prohibition (LOCKED)\n- IDNU MUST NOT allow, deny, or modify actions.\n- Final authority always remains with PEF.\n\n5. Conservative-By-Default Posture (LOCKED)\n- If preview data is unavailable or ambiguous, IDNU MUST\n  display uncertainty rather than infer.\n\n6. Dependency Failure Policy (STRICT — LOCKED)\n- IDNU MUST have no HARD dependencies on other ExosWoW mods.\n- OPTIONAL integrations MUST degrade cleanly.\n- Runtime dependency failure is prohibited.\n\n7. Shared Dependency Manifest (LOCKED)\n- IDNU declares consumed preview interfaces and exported addon APIs\n  via the shared manifest schema.\n- Silent assumptions of system presence are prohibited.\n\n8. Index Governance (LOCKED)\n- This chat is scoped strictly to IDNU concept and governance.\n- Global assumptions are not re-litigated here.\n- Boundary violations are corrected immediately.\n\n---\n\n## STATUS\n\n- Component: OPTIONAL / UI / ADVISORY / CONCEPT\n- Authority: NONE\n- Standalone: YES\n- Removable: YES (loss of preview/coordination UI only)\n\nRemoving IDNU MUST NOT affect gameplay correctness,\nlegality, or enforcement."
+          ]
+        },
+        "create_time": 1769638361.708,
+        "end_turn": null,
+        "id": "20715734-0ff5-40fd-85a0-d0dc6bacd333",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "17d79bd2-78c3-4d10-8015-f5a34f5a70c3",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "169038e5-0375-47bd-be6e-763440b3bda8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    },
+    "2b02f2b7-6e4a-49c2-a1a4-3b3c62ecb4e0": {
+      "children": [],
+      "id": "2b02f2b7-6e4a-49c2-a1a4-3b3c62ecb4e0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This is already very tight conceptually. I’ll stay strictly within **IDNU scope** and treat this as a hardening / adversarial review, not a redesign.\n\nBelow are **targeted questions + concrete suggestions**. If you accept or explicitly reject each, this chat can be considered conceptually complete.\n\n---\n\n## 1. Advisory vs. “Soft Commitment” Ambiguity\n\n### Risk\nEven without enforcement, **UI signaling can create perceived obligation**:\n- “We agreed to Hard”\n- “The UI showed we were doing X”\n- Social pressure becomes *de facto* enforcement.\n\nThis is not a code problem — it’s a **semantic risk**.\n\n### Suggested Lock\nAdd an explicit **Non-Commitment Doctrine**:\n\n> **IDNU signals are non-binding expressions of preference, not commitments.  \n> No player, group, or system may treat IDNU state as an agreement, promise, or contract.**\n\nThis matters especially for:\n- Group finder / premade tooling\n- Streamers / raid leaders\n- Post-failure disputes (“but IDNU said…”)\n\n---\n\n## 2. Preview Provenance & Trust Signaling\n\n### Risk\nIf IDNU displays previews (e.g. “expected difficulty”), users may assume:\n- correctness\n- freshness\n- completeness\n\nThat violates Conservative-By-Default unless **explicitly framed**.\n\n### Suggested Addition: Preview Provenance Labels (UI-Level Only)\n\nEvery preview panel must declare one of:\n\n- **Authoritative Preview Available** (derived from published preview interface)\n- **Heuristic / Estimated Preview**\n- **Unavailable / Unknown**\n\nThis is **not enforcement**, just epistemic hygiene.\n\nNo provenance → must default to **Unknown**.\n\n---\n\n## 3. Snapshot vs. Live Drift\n\n### Risk\nIDNU previews something *before entry*, but:\n- party comp changes\n- ABG scaling changes\n- server state shifts\n\nUsers may misinterpret previews as *live guarantees*.\n\n### Suggested Lock\nAdd a **Temporal Validity Clause**:\n\n> All IDNU previews are point-in-time snapshots.  \n> IDNU MUST NOT represent previews as stable, live, or guaranteed beyond the moment shown.\n\nOptional UI affordance:\n- “Preview generated at: T”\n- Not required, but conceptually allowed\n\n---\n\n## 4. Zero-State Behavior (First-Use / Empty Room)\n\n### Risk\nWhat does IDNU show when:\n- solo player\n- no integrations\n- no preview interfaces\n- no signals yet\n\nBad UIs invent meaning.\n\n### Suggested Explicit Zero-State Rule\n\nWhen no data is available, IDNU MUST:\n- show **explicit uncertainty**\n- avoid placeholders that imply defaults\n- avoid “recommended” anything\n\nExample allowed:\n> “No difficulty preview available. Gameplay will proceed under normal rules.”\n\n---\n\n## 5. Cross-Addon Signaling Contamination\n\n### Risk\nOther addons may scrape IDNU UI or exported APIs and *reinterpret* signals as authority.\n\n### Suggested Hard Boundary\n\nAdd an **Export Classification Rule**:\n\n> Any API or addon interface exposed by IDNU MUST be explicitly labeled as  \n> `ADVISORY_ONLY` and MUST NOT include fields that resemble decisions, approvals, or modes.\n\nNo fields like:\n- `selected_mode`\n- `approved_difficulty`\n- `locked_setting`\n\nPrefer:\n- `declared_preference`\n- `expressed_interest`\n- `preview_summary`\n\nThis prevents semantic leakage.\n\n---\n\n## 6. Failure Semantics (Not Just Dependency Failure)\n\nYou covered dependency failure well. One more edge:\n\n### Risk\nPartial data failure:\n- some previews load\n- others fail\n- mixed confidence UI\n\n### Suggested Rule: Partial Failure Escalation\n\n> If any displayed preview element is missing or degraded,  \n> IDNU MUST elevate uncertainty for the *entire* preview set rather than mixing confidence levels.\n\nThis avoids false precision.\n\n---\n\n## 7. Explicit Non-Influence on Rewards & Progression\n\n### Risk\nPlayers often equate “difficulty discussion” with:\n- loot\n- achievements\n- progression legitimacy\n\nEven previewing difficulty can imply reward deltas.\n\n### Suggested Lock (One Line)\n\n> IDNU MUST NOT preview, imply, or summarize rewards, loot, achievements, or progression outcomes.\n\nEven if other mods do — IDNU does not.\n\n---\n\n## 8. Naming & UX Language Constraints\n\nThis is subtle but important.\n\n### Risk\nWords like:\n- “Negotiate”\n- “Agree”\n- “Select”\ncarry authority connotations.\n\n### Suggested Constraint\nAt the **UX language level**:\n\nAllowed verbs:\n- Preview\n- Signal\n- Express\n- Indicate\n- Discuss\n\nProhibited verbs:\n- Choose\n- Set\n- Lock\n- Approve\n- Commit\n\nThis is governance, not copywriting.\n\n---\n\n## 9. Removal Test (You Mostly Passed — One More Angle)\n\nYou state:\n> Removing IDNU MUST NOT affect gameplay correctness\n\nAdd one more explicit test:\n\n> Removing IDNU MUST NOT alter **player-visible system messages**, errors, or outcomes — only the absence of preview/coordination UI.\n\nThis prevents “silent coupling” later.\n\n---\n\n## Final Assessment\n\n**Conceptual Integrity:** High  \n**Boundary Discipline:** Excellent  \n**Primary Remaining Risks:**  \n- Social enforcement via UI semantics  \n- Preview misinterpretation  \n- API semantic leakage\n\nIf you:\n- accept or explicitly reject the 9 items above, and\n- optionally fold the accepted ones into this chat’s locked text,\n\nthen **IDNU is conceptually hardened** and safe to:\n- park indefinitely\n- prototype later\n- or discard with zero ecosystem risk\n\nIf you want, next step can be:\n- 🔒 a final **LOCKED ADDENDUM** block for IDNU\n- or a **“discard checklist”** if you decide not to pursue it at all"
+          ]
+        },
+        "create_time": 1769638362.819814,
+        "end_turn": true,
+        "id": "2b02f2b7-6e4a-49c2-a1a4-3b3c62ecb4e0",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "7499f297-c514-4c73-8ff8-b66b00cfc451",
+          "request_id": "17d79bd2-78c3-4d10-8015-f5a34f5a70c3",
+          "turn_exchange_id": "169038e5-0375-47bd-be6e-763440b3bda8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "20715734-0ff5-40fd-85a0-d0dc6bacd333"
+    },
+    "client-created-root": {
+      "children": [
+        "20715734-0ff5-40fd-85a0-d0dc6bacd333"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "16. IDNU — Interactive Difficulty Negotiation UI",
+  "update_time": 1769638408.262225,
+  "voice": null
+}

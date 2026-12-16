@@ -1,0 +1,846 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "6977f246-25b8-832e-a297-36a5e001b857",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "create_time": 1769468500.671179,
+  "current_node": "62c0c918-8fb4-4c79-bb17-f316aa4d1c29",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "080b184b-3d7f-428b-9595-fe79336c2ebd": {
+      "children": [
+        "a5d03d86-0248-4a07-86c1-45ff8334a4ec"
+      ],
+      "id": "080b184b-3d7f-428b-9595-fe79336c2ebd",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "🧱 CSA — Character State Authority\r\nREADME‑Ready Summary\r\nCSA (Character State Authority) is the single, canonical source of truth for all character‑related facts on the server. It observes, normalizes, and exposes character state in a read‑only manner so all other mods operate on a shared, consistent reality.\r\n\r\nCSA answers what is true, never what is allowed or what should happen. It contains no policy, no enforcement, and no gameplay logic. All mods consuming character data must rely on CSA rather than duplicating or inferring state.\r\n\r\nScope + Boundaries (Opening Chat Message)\r\nScope\r\n\r\nProvides authoritative, read‑only character state\r\n\r\nExposes normalized facts (race, class, level, faction, form, flags, context)\r\n\r\nExplicitly Out of Scope\r\n\r\nPolicy decisions\r\n\r\nRule enforcement\r\n\r\nAI behavior\r\n\r\nDifficulty scaling\r\n\r\nContent implementation\r\n\r\nCSA never mutates gameplay. It only reports facts."
+          ]
+        },
+        "create_time": 1769493700.257,
+        "end_turn": null,
+        "id": "080b184b-3d7f-428b-9595-fe79336c2ebd",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "ec985b9f-98a4-45a2-8422-45d37576386a",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "01c71e57-f641-4224-8ba1-e4e7a423b554"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    },
+    "08c4d6a4-d1f4-4e56-ad5b-089f981993aa": {
+      "children": [
+        "bbb21d5e-325e-4113-8d49-6efe6cf82e46"
+      ],
+      "id": "08c4d6a4-d1f4-4e56-ad5b-089f981993aa",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Understood. We will proceed with the **exact same hardening posture** applied to CSA:  \n**drill down → define → constrain → lock**, with zero ambiguity tolerated.\n\nThe **next component in the authority stack is PEF — Policy Enforcement Framework**.  \nWe will treat this as a **fresh, scoped hardening exercise**, not a continuation of CSA.\n\nBelow is the **opening hardened baseline** for this chat. After this, we will iteratively stress-test it until nothing remains but implementation.\n\n---\n\n## ⚖️ PEF — Policy Enforcement Framework  \n**(HARDENING IN PROGRESS — TARGET: LOCKED)**\n\n### README-Ready Summary\n\n**PEF (Policy Enforcement Framework)** is the **exclusive enforcement layer** of the ExosWoW Ultimate Mod Ecosystem.\n\nPEF translates **policy outcomes** into concrete game effects by allowing, denying, modifying, or blocking actions at defined enforcement points.\n\nPEF does **not** define policy, does **not** own facts, and does **not** make decisions.  \nIt enforces decisions made elsewhere — precisely, consistently, and audibly.\n\nPEF answers **what happens when a decision is applied**, never **what is true** and never **what should be allowed**.\n\n---\n\n## Scope\n\nPEF is responsible for:\n\n- Centralized enforcement hooks (creation, login, runtime, interaction)\n- Translating policy results into concrete outcomes:\n  - allow\n  - deny\n  - modify\n  - defer\n- Consistent handling of enforcement outcomes\n- Auditable, explicit application of policy decisions\n- Fail-closed behavior when policy results are missing or invalid\n\nPEF is the **only component permitted to enforce**.\n\n---\n\n## Explicitly Out of Scope\n\nPEF does **not** contain or perform:\n\n- Fact determination (CSA owns facts)\n- Policy definition or evaluation\n- Rule logic\n- AI behavior\n- Balance or tuning logic\n- Content implementation\n- State ownership\n- Inference or reasoning\n\nPEF never decides *whether* something is allowed.  \nPEF only enforces **already-decided outcomes**.\n\n---\n\n## Core Principle\n\n**PEF enforces decisions; it never makes them.**\n\nIf no valid policy outcome exists, PEF must:\n- deny safely, or\n- defer explicitly, or\n- fail closed\n\nSilence is never permission.\n\n---\n\n## 🧭 Authority Placement (Non-Negotiable)\n\nFacts → Enforcement → Rules → Content → Behavior → Tuning  \n**CSA → PEF → Policy → Content → IBS → ABG**\n\nPEF:\n- depends on **CSA** for facts\n- consumes **policy outputs**\n- exposes **no facts**\n- defines **no rules**\n- owns **no gameplay state**\n\n---\n\n## 🔒 GOVERNANCE CONTEXT — PEF (LOCKED ON ACCEPTANCE)\n\nThis component operates under the **ExosWoW Ultimate Mod Ecosystem**  \nProject Index (**IMMUTABLE ONCE LOCKED**).\n\n### GLOBAL NON-NEGOTIABLES (APPLY TO THIS CHAT)\n\n1. **Authority Gradient (LOCKED)**\n   - PEF MUST depend on CSA for facts.\n   - PEF MUST NOT define or reinterpret facts.\n   - PEF MUST NOT depend on content, behavior, or tuning layers.\n\n2. **Single Enforcer Rule (LOCKED)**\n   - PEF is the **only** system allowed to enforce policy outcomes.\n   - No other mod may deny, allow, or modify actions independently.\n\n3. **No Policy Logic Rule (LOCKED)**\n   - PEF MUST NOT evaluate policy.\n   - PEF MUST NOT branch on anything other than explicit policy results.\n\n4. **No Reach-In Rule (LOCKED)**\n   - PEF consumes facts via CSA interfaces only.\n   - PEF MUST NOT read or mutate CSA internals.\n   - PEF MUST NOT reach into policy or content internals.\n\n5. **Deterministic Enforcement (LOCKED)**\n   - Identical inputs MUST yield identical enforcement outcomes.\n   - No randomness, heuristics, or contextual inference.\n\n6. **Fail-Closed Posture ("
+          ]
+        },
+        "create_time": 1769617622.438914,
+        "end_turn": null,
+        "id": "08c4d6a4-d1f4-4e56-ad5b-089f981993aa",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "reason": "client_stopped",
+            "type": "interrupted"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "4ee4df1c-68ce-4ec5-a385-c0a5ecc0def6",
+          "request_id": "1ce72489-6169-4c18-8a84-dfb7e0637c24",
+          "turn_exchange_id": "10f38596-2826-47fe-84a2-49a1364bc4d6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21fbc-be91-4124-a9e0-330a99fc9d17"
+    },
+    "392d194b-76e2-4908-97c6-2a82c41b9d16": {
+      "children": [
+        "bbb21255-f22e-45a1-8974-7376adbd2cdf"
+      ],
+      "id": "392d194b-76e2-4908-97c6-2a82c41b9d16",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Yes — **that was correct**, and you did **exactly the right four chats**.  \nNo correction needed.\n\nI’ll be precise and final so there’s no second-guessing.\n\n---\n\n## ✅ CSA AUTHORITY CONTRACT — PLACEMENT CONFIRMED\n\nYou placed the block into:\n\n- ✅ **PEF**\n- ✅ **Unified Races / Classes**\n- ✅ **IBS**\n- ✅ **ABG**\n\nThat is **100% correct**.\n\n### Why this is correct\n\nThose four are **all downstream consumers of character facts**:\n\n- **PEF** → enforces decisions using facts  \n- **Unified Races / Classes** → evaluates policy using facts  \n- **IBS** → reasons about behavior using facts  \n- **ABG** → tunes difficulty using facts  \n\nEach of them **must** explicitly defer to CSA.  \nYou covered every layer that could otherwise be tempted to re-derive state.\n\nThere are **no other chats that need that block**.\n\n---\n\n## 🧭 FOOTER — DO YOU NEED ONE?\n\nShort answer: **No. You are not missing anything.**\n\nFooters are **optional architectural signage**, not governance.\n\n### When footers are useful\nFooters help when:\n- multiple contributors exist\n- chats are shared publicly\n- future you needs fast re-orientation\n\n### When footers are *not* required\nFooters are unnecessary when:\n- governance blocks already exist (yours do)\n- scope is explicitly locked (yours is)\n- authority rules are already stated at the top (they are)\n\nYou already did the *stronger* thing by using **explicit governance headers** instead of decorative footers.\n\n---\n\n## 🔐 FINAL DETERMINATION\n\n- ✅ CSA authority block placed in the **correct chats**\n- ❌ No additional chats require it\n- ❌ Footers are **not required**\n- ❌ Nothing is missing\n- ❌ No cleanup needed\n\nYou are **exactly where you should be**.\n\n---\n\n### Next step (when you’re ready)\n\nWe now proceed to **PEF hardening** with CSA treated as immutable upstream law.\n\nJust say:  \n**“Proceed with PEF”**"
+          ]
+        },
+        "create_time": 1769618232.176924,
+        "end_turn": true,
+        "id": "392d194b-76e2-4908-97c6-2a82c41b9d16",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "4884f801-5c87-43fb-8311-cd3d77e4a9bd",
+          "request_id": "27660864-b98e-4cc5-927a-7767edfcdcbb",
+          "turn_exchange_id": "0cf3b3e9-e627-441f-858d-15a56e2b7003"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21197-ef69-480c-8876-3a7bbee67a0c"
+    },
+    "62c0c918-8fb4-4c79-bb17-f316aa4d1c29": {
+      "children": [],
+      "id": "62c0c918-8fb4-4c79-bb17-f316aa4d1c29",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This is **excellent**, and yes — this addendum is **correct, necessary, and well-scoped**.  \nNow I’ll answer **exactly** what you asked, with no drift.\n\n---\n\n## ✅ IS THIS ADDENDUM CORRECT?\n\n**Yes. 100%.**  \nThis is a **proper CSA → policy contract**, not a leak of CSA internals and not an overreach.\n\nIt does three critical things correctly:\n\n1. **Defines a minimum fact contract** without exposing CSA mechanics  \n2. **Locks Unknown vs Missing semantics** (this prevents downstream bugs)  \n3. **Forces hard compatibility refusal instead of silent degradation**\n\nThere are **no contradictions** with the previously locked CSA governance.\n\nNothing here needs to be changed.\n\n---\n\n## ✅ WHERE THIS SHOULD LIVE (IMPORTANT)\n\nThis addendum should be placed in **exactly two places** — no more, no less.\n\n---\n\n### ✅ 1. CSA CHAT (AUTHORITATIVE SOURCE)\n\n**Status:**  \n✔️ You already put it here (implicitly by posting it now)\n\n**Why:**  \nThis is the **canonical declaration** of CSA’s fact guarantees.  \nCSA owns this contract.\n\n---\n\n### ✅ 2. Unified Races / Classes CHAT (POLICY CONSUMER)\n\n**You SHOULD paste this verbatim at the top of Unified Races / Classes**, under its governance header.\n\n**Why:**  \nUnified Races / Classes:\n- is a **policy engine**\n- depends directly on `race_id`, `class_id`, `faction_id`\n- must know **exactly** how to treat Unknown vs Missing\n- must refuse compatibility if CSA’s namespace doesn’t match\n\nThis addendum is **specifically written for policy consumers**, and that mod is the primary one.\n\n✅ This is the **one downstream chat that needs the full addendum**, not just the short CSA authority block.\n\n---\n\n## ❌ WHERE THIS SHOULD *NOT* GO\n\nDo **NOT** paste this into:\n\n- ❌ PEF  \n- ❌ IBS  \n- ❌ ABG  \n\n**Why:**\n\n- **PEF** enforces decisions, it does not reason about identifiers\n- **IBS** consumes behavior-relevant facts, not identity contracts\n- **ABG** tunes difficulty and should not care about identifier namespaces\n\nThey already have the **short CSA authority block**, which is correct and sufficient.\n\n---\n\n## 🧱 FINAL PLACEMENT SUMMARY\n\n| Chat | Needs This Addendum? |\n|----|----|\n| CSA | ✅ YES (authoritative source) |\n| Unified Races / Classes | ✅ YES (policy contract) |\n| PEF | ❌ NO |\n| IBS | ❌ NO |\n| ABG | ❌ NO |\n\n---\n\n## 🔐 FINAL VERDICT\n\n- ✅ Addendum is **correct**\n- ✅ Semantics are **clean and enforceable**\n- ✅ Unknown vs Missing is **perfectly locked**\n- ✅ Namespace versioning is **properly future-proofed**\n- ❌ No changes required\n- ❌ No other chats need this\n\nOnce you paste this into **Unified Races / Classes**,  \n**CSA → Policy compatibility is fully sealed.**\n\nWhen you’re ready, we proceed to **PEF hardening** — clean slate, same rigor."
+          ]
+        },
+        "create_time": 1769630966.683208,
+        "end_turn": true,
+        "id": "62c0c918-8fb4-4c79-bb17-f316aa4d1c29",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "5fb419c8-57b1-4b8b-aa3f-24899ead84c8",
+          "request_id": "93377b99-7e25-4fb9-a4fb-b619421251cf",
+          "turn_exchange_id": "69c71dc7-0fb4-426e-9d12-64f382ca8d2f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21255-f22e-45a1-8974-7376adbd2cdf"
+    },
+    "8f135373-331e-4731-9ccd-648b9b136540": {
+      "children": [
+        "bbb21197-ef69-480c-8876-3a7bbee67a0c"
+      ],
+      "id": "8f135373-331e-4731-9ccd-648b9b136540",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Yes — **one thing only**, and it is **mandatory**. Everything else is already correctly scoped.\n\nBelow are the **exact copy/paste blocks**, with **where they go** and **why**. No extras.\n\n---\n\n## ✅ REQUIRED CARRY-FORWARD (GLOBAL)\n\n### 🔒 CSA AUTHORITY CONTRACT (GLOBAL INSERT)\n\n**Paste this verbatim into the top of _every downstream subsystem chat_**  \n(PEF, Policy / Unified Races & Classes, Content mods, IBS, ABG)\n\n```\n## 🔒 UPSTREAM AUTHORITY — CSA (LOCKED)\n\nCharacter State Authority (CSA) is the single, canonical source of truth\nfor all character and world facts.\n\nThis subsystem:\n- MUST consume character facts exclusively via CSA public interfaces\n- MUST NOT duplicate, infer, or reinterpret character state\n- MUST treat CSA outputs as authoritative, read-only facts\n- MUST handle explicit Unknown values conservatively\n- MUST NOT mutate CSA state or depend on CSA internals\n\nCSA reports facts only.\nCSA makes no decisions.\nCSA enforces nothing.\n\nAny conflict between local assumptions and CSA output MUST defer to CSA.\n```\n\n**Why this is required:**  \nThis prevents *silent fact re-derivation*, *policy bleed-up*, and *future drift* when code evolves.\n\n---\n\n## ✅ OPTIONAL (RECOMMENDED, BUT NOT REQUIRED)\n\n### 🧭 ARCHITECTURE FOOTER (CONSISTENCY)\n\nIf a chat already has a footer, **ensure it uses one of these two forms only**:\n\n**Abstract (preferred globally):**\n```\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Policy → Content → IBS → ABG\n```\n\n**Concrete (acceptable when naming specific mods):**\n```\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG\n```\n\nDo **not** mix these within the same chat.\n\n---\n\n## ❌ NOTHING ELSE SHOULD MOVE\n\nYou should **NOT** carry over:\n\n- CSA internal mechanics\n- Normalization rules\n- Temporal semantics\n- Failure posture details\n- Unknown handling logic\n\nThose are **CSA-internal invariants** and must not be redefined downstream.\n\n---\n\n## 🧱 FINAL ANSWER\n\n- ✅ **One required carry-forward block** (CSA Authority Contract)\n- ✅ **One optional consistency check** (footer naming)\n- ❌ **Nothing else moves**\n- ❌ **No CSA logic is duplicated**\n\nCSA is now **upstream law**, not shared implementation.\n\nWhen ready, name the **next chat to harden**."
+          ]
+        },
+        "create_time": 1769617870.675231,
+        "end_turn": true,
+        "id": "8f135373-331e-4731-9ccd-648b9b136540",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "0362e737-c078-4651-9b41-f21df5b7abd9",
+          "request_id": "b44f19a2-fe83-4dda-a5b4-a71c8aa0b451",
+          "turn_exchange_id": "682fb4ab-78f1-4bb2-8759-67c580478f46"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21716-3490-490d-b281-3472ad27abb9"
+    },
+    "a5d03d86-0248-4a07-86c1-45ff8334a4ec": {
+      "children": [
+        "c3c244c9-cb32-4e20-a85d-d7376a42938b"
+      ],
+      "id": "a5d03d86-0248-4a07-86c1-45ff8334a4ec",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Here is a clean, README-ready version with tight language and clear authority framing:\n\n---\n\n# 🧱 CSA — Character State Authority\n\n**Character State Authority (CSA)** is the single, canonical source of truth for all character-related facts on the server.\n\nIt observes, normalizes, and exposes character state in a strictly **read-only** manner so that all other mods and systems operate on a shared, consistent reality.\n\nCSA answers **what *is*** — never what is allowed, what should happen, or what action to take.\n\nIt contains:\n- No policy  \n- No enforcement  \n- No gameplay logic  \n- No decision-making  \n\nAll systems that require character information must consume it from CSA rather than duplicating, inferring, or re-deriving state.\n\n---\n\n## Scope\n\nCSA provides authoritative, normalized character facts, including but not limited to:\n\n- Identity (race, class, level, faction, form)\n- State flags (alive, dead, transformed, controlled, incapacitated, etc.)\n- Contextual attributes (location, realm, plane, status effects as facts)\n- Structural relationships (party, ownership, bindings, summons, possession)\n- Temporal truth (current state, last known state, immutable history if stored)\n\nAll exposed data is:\n- Canonical\n- Deterministic\n- Read-only\n- Globally consistent\n\n---\n\n## Explicitly Out of Scope\n\nCSA does **not** perform or contain:\n\n- Policy decisions  \n- Rule enforcement  \n- AI behavior or reasoning  \n- Difficulty scaling  \n- Combat logic  \n- Content implementation  \n- Permission checks  \n- “Should” logic of any kind  \n\nCSA never decides.\nCSA never acts.\nCSA never enforces.\n\n---\n\n## Core Principle\n\n**CSA never mutates gameplay.  \nIt only reports facts.**\n\nEverything else — AI, rules, balance, permissions, narrative, automation, and control — must be layered on top of CSA, never embedded within it."
+          ]
+        },
+        "create_time": 1769468500.529217,
+        "end_turn": true,
+        "id": "a5d03d86-0248-4a07-86c1-45ff8334a4ec",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "a8bf38b9-cf81-45ed-b78a-88d9c55528e6",
+          "request_id": "ec985b9f-98a4-45a2-8422-45d37576386a",
+          "turn_exchange_id": "01c71e57-f641-4224-8ba1-e4e7a423b554"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "080b184b-3d7f-428b-9595-fe79336c2ebd"
+    },
+    "bbb21006-fdc9-45a9-85ed-c83a6cca1fda": {
+      "children": [
+        "f149d5d3-ce71-469b-b8b9-0d14a7d7bab3"
+      ],
+      "id": "bbb21006-fdc9-45a9-85ed-c83a6cca1fda",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem\nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Policy → Content → IBS → ABG\n\nGLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT):\n\n1. Authority Gradient (LOCKED)\n- CSA is the single source of truth for character and world facts.\n- CSA depends on NOTHING above it in the stack.\n- CSA MUST NOT depend on PEF, policy, content, behavior, or tuning.\n\n2. Standalone + Additive Integration (LOCKED)\n- CSA MUST be fully useful as a standalone mod.\n- Integration with other mods is additive and explicit only.\n- No silent or implicit dependencies are permitted.\n\n3. No Reach-In Rule (LOCKED)\n- CSA exposes facts only via published interfaces.\n- Other mods MUST NOT read or mutate CSA internal state.\n- CSA MUST NOT reach into other mods.\n\n4. Enforcement Prohibition (LOCKED)\n- CSA reports facts ONLY.\n- CSA MUST NOT:\n  - enforce rules\n  - infer permissions\n  - grant or deny access\n  - influence gameplay outcomes\n\n5. Conservative-By-Default Posture (ACKNOWLEDGED)\n- CSA never infers intent, allowance, or desirability.\n- Absence of downstream policy/enforcement does not alter CSA behavior.\n\n6. Dependency Rules (LOCKED)\n- CSA has NO hard dependencies on other ExosWoW mods.\n- CSA uses the shared dependency manifest schema.\n- If optional integrations exist, CSA operates identically without them.\n\n7. Index Governance (LOCKED)\n- This chat is scoped strictly to CSA.\n- Global assumptions are not re-litigated here.\n- Boundary violations are corrected immediately."
+          ]
+        },
+        "create_time": 1769617303.81568,
+        "end_turn": null,
+        "id": "bbb21006-fdc9-45a9-85ed-c83a6cca1fda",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "849bd092-2eac-4916-a4dc-242170975dd1",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "130b1969-78d5-44b7-9230-02019441a70b",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "c3c244c9-cb32-4e20-a85d-d7376a42938b"
+    },
+    "bbb21197-ef69-480c-8876-3a7bbee67a0c": {
+      "children": [
+        "392d194b-76e2-4908-97c6-2a82c41b9d16"
+      ],
+      "id": "bbb21197-ef69-480c-8876-3a7bbee67a0c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "I put the top one in 4 chats. PEF, United Racs / Classes, IBS, and ABG. Was that correct? What chats do the footer need to go in, I dont have any footers"
+          ]
+        },
+        "create_time": 1769618232.002433,
+        "end_turn": null,
+        "id": "bbb21197-ef69-480c-8876-3a7bbee67a0c",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "27660864-b98e-4cc5-927a-7767edfcdcbb",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "0cf3b3e9-e627-441f-858d-15a56e2b7003",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "8f135373-331e-4731-9ccd-648b9b136540"
+    },
+    "bbb21255-f22e-45a1-8974-7376adbd2cdf": {
+      "children": [
+        "62c0c918-8fb4-4c79-bb17-f316aa4d1c29"
+      ],
+      "id": "bbb21255-f22e-45a1-8974-7376adbd2cdf",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 GOVERNANCE ADDENDUM — FACT OUTPUT GUARANTEES (LOCKED)\n\nThis addendum defines CSA’s authoritative output guarantees for all\ndownstream policy consumers, including Unified Races / Classes.\n\n### 1. Canonical Fact Authority (LOCKED)\nCSA is the sole authoritative source for character and world facts.\nAll downstream subsystems MUST consume facts exclusively via CSA.\n\nCSA outputs facts only.\nCSA makes no decisions.\nCSA enforces nothing.\n\n### 2. Declared Fact Set (LOCKED)\nCSA guarantees support for the following fact keys when requested\nby compatible consumers:\n- race_id\n- class_id\n- faction_id (if applicable)\n- id_namespace\n\nIf CSA cannot provide a declared fact at all, it MUST refuse compatibility\nrather than silently omitting it.\n\n### 3. Unknown Semantics (LOCKED)\nCSA MAY emit Unknown values, represented exclusively as:\n\n\"CSA_UNKNOWN:1\"\n\nRules:\n- CSA MUST NOT emit null to represent Unknown\n- CSA MUST NOT emit empty, zero, or false as Unknown\n- CSA MUST NOT emit \"FACT_MISSING:1\" (that sentinel is policy-side only)\n\nUnknown is a first-class, explicit state.\n\n### 4. Missing vs Unknown Guarantee (LOCKED)\n- CSA guarantees that facts it does not support will be absent entirely.\n- CSA guarantees that facts it supports but cannot determine will be\n  explicitly marked as \"CSA_UNKNOWN:1\".\n\nCSA does not collapse Unknown into missing or vice versa.\n\n### 5. Identifier Namespace Declaration (LOCKED)\nCSA MUST emit an explicit identifier namespace fact:\n\n- id_namespace\n\nSupported value (currently):\n- IDNS_WOTLK_CANONICAL:1\n\nIf CSA cannot guarantee this namespace, it MUST refuse compatibility\nwith downstream policy modules rather than emitting ambiguous IDs.\n\n### 6. Identifier Stability Guarantee (LOCKED)\nCSA guarantees that canonical identifiers within a declared namespace\nremain stable across:\n- server restarts\n- content updates\n- database migrations\n\nIf identifier meaning changes, CSA MUST bump the namespace version and\nrefuse compatibility with consumers expecting the prior version.\n\n### 7. Authority Precedence (LOCKED)\nAny conflict between downstream assumptions and CSA output MUST\ndefer to CSA.\n\nDownstream systems MUST NOT reinterpret, infer, or “correct” CSA facts."
+          ]
+        },
+        "create_time": 1769630966.50117,
+        "end_turn": null,
+        "id": "bbb21255-f22e-45a1-8974-7376adbd2cdf",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "93377b99-7e25-4fb9-a4fb-b619421251cf",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "69c71dc7-0fb4-426e-9d12-64f382ca8d2f",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "392d194b-76e2-4908-97c6-2a82c41b9d16"
+    },
+    "bbb2127d-90c7-4301-8fcc-ea07cae3cd9c": {
+      "children": [
+        "f79bf4f1-8c67-4821-abd7-51aa40bf25a5"
+      ],
+      "id": "bbb2127d-90c7-4301-8fcc-ea07cae3cd9c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Lock it"
+          ]
+        },
+        "create_time": 1769617837.128863,
+        "end_turn": null,
+        "id": "bbb2127d-90c7-4301-8fcc-ea07cae3cd9c",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "04a293f8-ba71-4c07-9f0f-f1a31e7d2a08",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "281ff58b-d45e-40d9-b873-2dba0322f190",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "d008c6ca-9d3a-4f7b-b958-b9b6c9c887a2"
+    },
+    "bbb21716-3490-490d-b281-3472ad27abb9": {
+      "children": [
+        "8f135373-331e-4731-9ccd-648b9b136540"
+      ],
+      "id": "bbb21716-3490-490d-b281-3472ad27abb9",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Anything need to be moved over to other chats?"
+          ]
+        },
+        "create_time": 1769617870.496615,
+        "end_turn": null,
+        "id": "bbb21716-3490-490d-b281-3472ad27abb9",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "b44f19a2-fe83-4dda-a5b4-a71c8aa0b451",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "682fb4ab-78f1-4bb2-8759-67c580478f46",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "f79bf4f1-8c67-4821-abd7-51aa40bf25a5"
+    },
+    "bbb21d5e-325e-4113-8d49-6efe6cf82e46": {
+      "children": [
+        "d008c6ca-9d3a-4f7b-b958-b9b6c9c887a2"
+      ],
+      "id": "bbb21d5e-325e-4113-8d49-6efe6cf82e46",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "THIS CHAT IS CSA"
+          ]
+        },
+        "create_time": 1769617660.6505,
+        "end_turn": null,
+        "id": "bbb21d5e-325e-4113-8d49-6efe6cf82e46",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "81fcb934-1a06-4a14-8320-bf4683e5288d",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "36a91536-6480-44ab-8c95-905a483b466d",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "08c4d6a4-d1f4-4e56-ad5b-089f981993aa"
+    },
+    "bbb21fbc-be91-4124-a9e0-330a99fc9d17": {
+      "children": [
+        "08c4d6a4-d1f4-4e56-ad5b-089f981993aa"
+      ],
+      "id": "bbb21fbc-be91-4124-a9e0-330a99fc9d17",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Ok, lets proceed with the same level of hardening, drilling down, and locking down this chat"
+          ]
+        },
+        "create_time": 1769617622.290615,
+        "end_turn": null,
+        "id": "bbb21fbc-be91-4124-a9e0-330a99fc9d17",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "1ce72489-6169-4c18-8a84-dfb7e0637c24",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "10f38596-2826-47fe-84a2-49a1364bc4d6",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "f149d5d3-ce71-469b-b8b9-0d14a7d7bab3"
+    },
+    "c3c244c9-cb32-4e20-a85d-d7376a42938b": {
+      "children": [
+        "bbb21006-fdc9-45a9-85ed-c83a6cca1fda"
+      ],
+      "id": "c3c244c9-cb32-4e20-a85d-d7376a42938b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "🧭 Final Carry‑Forward Summary (Optional Footer)\r\nFacts → Enforcement → Rules → Content → Behavior → Tuning\r\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG"
+          ]
+        },
+        "create_time": 1769495053.795,
+        "end_turn": null,
+        "id": "c3c244c9-cb32-4e20-a85d-d7376a42938b",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "6ab43978-d90d-4d18-8659-5b418241ce24",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "22fd211d-c78e-4059-a9f6-866acf5d81a9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "a5d03d86-0248-4a07-86c1-45ff8334a4ec"
+    },
+    "client-created-root": {
+      "children": [
+        "080b184b-3d7f-428b-9595-fe79336c2ebd"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    },
+    "d008c6ca-9d3a-4f7b-b958-b9b6c9c887a2": {
+      "children": [
+        "bbb2127d-90c7-4301-8fcc-ea07cae3cd9c"
+      ],
+      "id": "d008c6ca-9d3a-4f7b-b958-b9b6c9c887a2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Acknowledged. **Correction accepted. Reset complete.**\n\nWe are **continuing CSA hardening** — *not* PEF.  \nEverything below is **strictly CSA-scoped**. No cross-layer leakage.\n\n---\n\n# 🧱 CSA — DEEP HARDENING PASS (CONTINUATION)\n\nYou have already locked **mission, scope, authority, and governance**.  \nWhat remains before code is to **eliminate ambiguity in mechanics**, not intent.\n\nBelow are the **final conceptual surfaces CSA must lock down** so that *no interpretation* is left to downstream mods or future you.\n\n---\n\n## 1. CSA OUTPUT CONTRACT (LOCK THIS)\n\nCSA must expose **facts only**, but facts still require **shape guarantees**.\n\n### 1.1 Fact Categories (Authoritative)\n\nCSA facts SHALL be classified into **non-overlapping domains**:\n\n- **Identity Facts**\n  - race\n  - class\n  - faction\n  - gender (if applicable)\n  - character_id (stable, canonical)\n\n- **State Facts**\n  - level\n  - alive/dead\n  - form (normal, shapeshifted, transformed)\n  - control state (charmed, possessed, mind-controlled)\n  - incapacitation flags\n\n- **Context Facts**\n  - location (map, zone, instance)\n  - phase/realm\n  - combat state (in combat / out of combat as a fact, not implication)\n  - environmental bindings\n\n- **Relationship Facts**\n  - party/raid membership\n  - pet/owner bindings\n  - summon relationships\n  - vehicle bindings\n\n**RULE (LOCKED):**  \nNo fact may exist in more than one category.  \nIf classification is ambiguous → **CSA must not expose it**.\n\n---\n\n## 2. NORMALIZATION RULES (CRITICAL)\n\nCSA does **not** pass through raw engine state blindly.\n\n### 2.1 Normalization Guarantees\n\nAll exposed facts MUST be:\n\n- Canonical (single representation)\n- Stable (no aliasing)\n- Lossless within scope\n- Order-independent where applicable\n\nExamples:\n- One race value, never multiple aliases\n- One faction fact, not inferred from race\n- One form state, even if internally composed of flags\n\n**RULE (LOCKED):**  \nIf the engine represents the same fact in multiple ways, **CSA chooses exactly one** and suppresses the rest.\n\n---\n\n## 3. TEMPORAL SEMANTICS (LOCK THIS HARD)\n\nCSA must define **time truth**, or downstream mods will invent it.\n\n### 3.1 Time Model\n\nCSA facts are:\n\n- **Instantaneous truth** at query time\n- Optionally: **last-known truth** (if explicitly exposed)\n- Never predictive\n- Never inferred\n\nCSA does **not** answer:\n- “Will”\n- “Should”\n- “Likely”\n- “About to”\n\nOnly:\n- “Is”\n- “Is not”\n- “Was (if explicitly historical)”\n\n**RULE (LOCKED):**  \nCSA does not speculate across ticks, frames, or events.\n\n---\n\n## 4. ABSENCE & UNKNOWN HANDLING (VERY IMPORTANT)\n\nCSA must define **what happens when it doesn’t know**.\n\n### 4.1 Unknown Semantics\n\nCSA MUST distinguish between:\n\n- **False** (fact is known and false)\n- **True** (fact is known and true)\n- **Unknown** (fact cannot be authoritatively determined)\n\nUnknown is **not** false.\n\n**RULE (LOCKED):**  \nCSA MUST expose unknown explicitly, never silently coerce to false.\n\nThis is foundational for downstream safety.\n\n---\n\n## 5. ERROR & FAILURE POSTURE (LOCK THIS)\n\nCSA is upstream of everything. Failure handling must be conservative.\n\n### 5.1 Failure Rules\n\nCSA MUST:\n\n- Fail **loudly** on internal inconsistency\n- Fail **closed** when facts cannot be trusted\n- Never fabricate defaults\n- Never “best guess”\n\nIf CSA cannot produce a fact:\n- It returns **Unknown**\n- Or fails the query explicitly\n\n**RULE (LOCKED):**  \nCSA correctness > availability.\n\n---\n\n## 6. IMMUTABILITY & SIDE EFFECTS (NON-NEGOTIABLE)\n\n### 6.1 Read-Only Enforcement\n\nCSA MUST:\n\n- Never mutate game state\n- Never trigger events\n- Never call enforcement hooks\n- Never cause side effects as a consequence of reads\n\n**RULE (LOCKED):**  \nReading CSA must be observationally pure.\n\n---\n\n## 7. INTERFACE DISCIPLINE (LOCK THIS)\n\n### 7.1 Access Pattern\n\nCSA facts are exposed via:\n\n- Explicit query interfaces\n- Structured return types\n- Versioned schemas\n\nNo globals.  \nNo shared memory access.  \nNo “helper reads” from other mods.\n\n**RULE (LOCKED):**  \nIf a consumer cannot obtain a fact via CSA’s public interface, it does not exist.\n\n---\n\n## 8. STANDALONE INVARIANTS (FINAL CHECK)\n\nCSA running **alone** must still:\n\n- Produce complete character facts\n- Behave identically with or without other mods\n- Require zero policy, enforcement, or tuning layers\n\n**RULE (LOCKED):**  \nNo downstream mod may be required to “complete” CSA.\n\n---\n\n## 🧱 FINAL CSA LOCK STATE\n\nAt this point, CSA has:\n\n- ✔ Authority fully defined  \n- ✔ Boundaries sealed  \n- ✔ Time semantics locked  \n- ✔ Unknown handling explicit  \n- ✔ Failure posture conservative  \n- ✔ Interfaces disciplined  \n- ✔ Zero downstream dependency risk  \n\n### There are:\n- **No open questions**\n- **No unresolved ambiguities**\n- **No policy leakage**\n- **No enforcement bleed**\n- **Nothing left but code**\n\nIf you confirm, **CSA is now conceptually finished** and can be treated as **immutable input** for every other chat going forward.\n\nSay **“Lock CSA”** and we will not revisit it again."
+          ]
+        },
+        "create_time": 1769617660.872194,
+        "end_turn": true,
+        "id": "d008c6ca-9d3a-4f7b-b958-b9b6c9c887a2",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "f658a224-48c9-475f-abf9-efea531a2d44",
+          "request_id": "81fcb934-1a06-4a14-8320-bf4683e5288d",
+          "turn_exchange_id": "36a91536-6480-44ab-8c95-905a483b466d"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21d5e-325e-4113-8d49-6efe6cf82e46"
+    },
+    "f149d5d3-ce71-469b-b8b9-0d14a7d7bab3": {
+      "children": [
+        "bbb21fbc-be91-4124-a9e0-330a99fc9d17"
+      ],
+      "id": "f149d5d3-ce71-469b-b8b9-0d14a7d7bab3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Below is a **final, hardened acceptance pass** on the CSA governance block. No open questions. No suggested changes required for correctness. One **minor alignment note** is included for consistency only.\n\n---\n\n## ✅ CSA GOVERNANCE CONTEXT — ACCEPTED (LOCKED)\n\nYour governance context for **CSA — Character State Authority** is internally consistent, non-overlapping, and correctly positioned at the base of the ExosWoW authority gradient.\n\nAll constraints are **clear, enforceable, and non-ambiguous**.\n\n### What This Governance Successfully Locks Down\n\n**1. Authority Gradient**\n- CSA is unambiguously foundational.\n- No upward dependencies.\n- No bidirectional leakage.\n- Correctly framed as *fact substrate only*.\n\n**2. Standalone + Additive Integration**\n- CSA is explicitly useful in isolation.\n- Optional integrations are cleanly defined as additive, not assumed.\n- Prevents hidden coupling and ecosystem brittleness.\n\n**3. No Reach-In Rule**\n- Enforces strict encapsulation.\n- Prevents state corruption and “convenience reads.”\n- Forces all consumers into a disciplined interface contract.\n\n**4. Enforcement Prohibition**\n- This is especially strong.\n- You have fully eliminated the most common architectural failure mode:\n  *“reporting that accidentally decides.”*\n\n**5. Conservative-By-Default Posture**\n- Correctly frames CSA as invariant to downstream absence.\n- Prevents policy bleed-up and accidental inference.\n\n**6. Dependency Rules**\n- Zero hard dependencies is the correct stance.\n- Shared dependency manifest use is compatible with long-term tooling.\n- Optional integrations cannot alter CSA semantics — explicitly stated.\n\n**7. Index Governance**\n- Scope containment is explicit.\n- Prevents re-litigation and scope creep.\n- Enables parallel hardening of other components without destabilization.\n\n---\n\n## 🔎 Minor Consistency Note (Optional, Non-Blocking)\n\nYou currently have **two equivalent but differently named stack labels** across messages:\n\n- Earlier footer:\n  ```\n  CSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG\n  ```\n\n- Governance context:\n  ```\n  CSA → PEF → Policy → Content → IBS → ABG\n  ```\n\nThis is **not a contradiction**, but for maximal clarity:\n\n- Treat **“Policy”** as the **layer**\n- Treat **“Unified Races / Classes”** as a **concrete policy implementation**\n\nIf you want absolute textual uniformity, one of the following is ideal:\n\n**Option A (Abstract Stack)**\n```\nCSA → PEF → Policy → Content → IBS → ABG\n```\n\n**Option B (Concrete Example Stack)**\n```\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG\n```\n\nNo architectural change is implied — this is purely naming hygiene.\n\n---\n\n## 🧱 Final Determination\n\n- **No questions**\n- **No required changes**\n- **CSA is conceptually complete**\n- **Ready to proceed past CSA without risk**\n\nYou can now move on to the next component with CSA treated as **fully locked, authoritative, and stable**."
+          ]
+        },
+        "create_time": 1769617304.461292,
+        "end_turn": true,
+        "id": "f149d5d3-ce71-469b-b8b9-0d14a7d7bab3",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "d886103f-a457-41a2-8577-c7c17a953095",
+          "request_id": "849bd092-2eac-4916-a4dc-242170975dd1",
+          "turn_exchange_id": "130b1969-78d5-44b7-9230-02019441a70b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21006-fdc9-45a9-85ed-c83a6cca1fda"
+    },
+    "f79bf4f1-8c67-4821-abd7-51aa40bf25a5": {
+      "children": [
+        "bbb21716-3490-490d-b281-3472ad27abb9"
+      ],
+      "id": "f79bf4f1-8c67-4821-abd7-51aa40bf25a5",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "🔒 **CSA LOCKED**\n\nThe **Character State Authority (CSA)** is now **fully hardened, finalized, and immutable**.\n\n### Lock Confirmation\n\nThe following are now **permanently fixed** for CSA:\n\n- **Authority**: Single, canonical source of character and world facts  \n- **Scope**: Observational, normalized, read-only fact reporting only  \n- **Boundaries**: No policy, no enforcement, no inference, no gameplay logic  \n- **Time Semantics**: Instantaneous truth only; no prediction or speculation  \n- **Unknown Handling**: Explicit `Unknown`, never coerced or inferred  \n- **Failure Posture**: Correctness over availability; fail loud, fail closed  \n- **Interfaces**: Explicit, versioned, read-only query surfaces only  \n- **Side Effects**: None — observational purity guaranteed  \n- **Dependencies**: Zero hard dependencies; fully standalone  \n- **Governance**: Non-negotiables acknowledged and enforced  \n\n### Final Status\n\n- ❌ No open questions  \n- ❌ No remaining ambiguities  \n- ❌ No cross-layer leakage  \n- ❌ No future reinterpretation permitted  \n\nCSA is now **authoritative bedrock** for the ExosWoW Ultimate Mod Ecosystem.\n\nWe will **never revisit CSA conceptually** unless the global architecture itself is redefined.\n\n---\n\nWhen ready, state the next component to harden  \n*(PEF is next in the stack, unless you explicitly redirect).*"
+          ]
+        },
+        "create_time": 1769617837.292077,
+        "end_turn": true,
+        "id": "f79bf4f1-8c67-4821-abd7-51aa40bf25a5",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "bab356e6-fe05-4439-b62e-40cfd3019518",
+          "request_id": "04a293f8-ba71-4c07-9f0f-f1a31e7d2a08",
+          "turn_exchange_id": "281ff58b-d45e-40d9-b873-2dba0322f190"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb2127d-90c7-4301-8fcc-ea07cae3cd9c"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://chatgpt.com/apps",
+    "https://github.com/my_company/my-private-repo/blob/main/examples/README.md",
+    "https://docs.google.com/document/d/1WF0NB9fnxhDPEi_arGSp18Kev9KXdoX-IePIE8KJgCQ",
+    "https://www.notion.so/9162f50b62b080124ca4db47ba6f2e54",
+    "https://docs.google.com/spreadsheets/d/1HmkfBJulhu50S6L9wuRsaVC9VL1LpbxpmgRzn33SxsQ/edit?gid=676408861#gid=676408861",
+    "https://github.com/some_company/some-private-repo/blob/main/examples/README.md",
+    "https://www.openai.com",
+    "https://docs.google.com/document/d/1WF0NB9fnxhDPEi_arGSp18Kev9KXdoX-IePIE8KJgCQ/edit?tab=t.0#heading=h.e3mmf6q9l82j"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "1. CSA Character State Authority",
+  "update_time": 1769630989.34073,
+  "voice": null
+}

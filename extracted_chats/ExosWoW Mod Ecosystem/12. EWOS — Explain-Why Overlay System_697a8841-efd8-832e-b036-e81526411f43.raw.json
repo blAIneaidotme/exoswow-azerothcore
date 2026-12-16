@@ -1,0 +1,131 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "697a8841-efd8-832e-b036-e81526411f43",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "create_time": 1769637956.223356,
+  "current_node": "ae79fabb-5ffb-43ed-9bbb-2a9419a23e60",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "ae79fabb-5ffb-43ed-9bbb-2a9419a23e60": {
+      "children": [],
+      "id": "ae79fabb-5ffb-43ed-9bbb-2a9419a23e60",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This is already very clean conceptually. I’ll treat this the same way we’ve treated the other ExosWoW components: **attempt to break it, find edge cases, tighten governance, or declare it complete**.\n\nBelow are **targeted questions + concrete hardening suggestions**. If you accept or explicitly reject each, EWOS can be considered concept-locked.\n\n---\n\n# ✅ What You’ve Done Right (Baseline Assessment)\n\nBefore drilling in, it’s worth stating plainly:\n\n- EWOS is **correctly placed outside the authority stack**\n- Non-authority, read-only, additive, removable, conservative-by-default are all **explicitly locked**\n- You’ve avoided the single biggest failure mode: *explainability leaking into decision-making*\n- The “No Reach-In Rule” is especially important and correctly framed\n\nThere are **no architectural contradictions** with CSA / PEF / IBS / ABG.\n\nSo this is not a rescue operation — this is final-stage hardening.\n\n---\n\n# 🔍 Hardening Questions (Answerable Yes/No)\n\nThese are not implementation questions — they are **governance clarity checks**.\n\n### Q1 — Are explanations strictly **pull-based**, never pushed?\n- Does EWOS *only* render explanations when explicitly queried (UI hover, panel open, addon request)?\n- Or can other mods “broadcast” explanations into EWOS?\n\n👉 **Recommendation:**  \nLock EWOS to *pull-only consumption* of published explanation payloads.  \nNo event-driven “explanation pushes” from authority mods.\n\nThis prevents subtle coupling and timing dependencies.\n\n---\n\n### Q2 — Is “explanation data” a formally distinct artifact type?\nRight now, “published explanations” are conceptually referenced but not named.\n\n👉 **Recommendation:**  \nDefine a **first-class concept** (even if never implemented):\n\n- `ExplanationSignal`\n- `ExplanationDescriptor`\n- `WhyContext`\n\nKey property:\n- It is **explicitly non-authoritative**\n- It is **separate from facts, policy, or tuning data**\n\nThis avoids future contributors smuggling logic in via “just metadata.”\n\n---\n\n### Q3 — Can EWOS explain *absence* as well as presence?\nExample:\n> “Why didn’t Hard Mode activate?”\n\nYour rules imply EWOS should say “unknown” if no signal exists — good — but this should be explicit.\n\n👉 **Recommendation:**  \nAdd one line:\n\n> EWOS MAY explain the absence of an expected condition **only if** an authoritative component explicitly publishes a negative or inactive explanation signal. Otherwise, EWOS MUST report “no explanation available.”\n\nThis prevents speculative reasoning.\n\n---\n\n### Q4 — Is explanation *granularity* constrained?\nWithout a constraint, someone could publish:\n- “Because the player is bad”\n- “Because the system detected inefficiency”\n\n👉 **Recommendation:**  \nAdd a **tone & scope constraint**:\n\n> Explanation signals must describe *system state transitions or conditions*, not player intent, skill, or judgment.\n\nThis protects player trust and avoids soft shaming.\n\n---\n\n### Q5 — Can explanations reference *multiple subsystems simultaneously*?\nExample:\n> “Enemy aggression increased due to IBS escalation and ABG tuning pressure.”\n\nThis is desirable — but dangerous if not controlled.\n\n👉 **Recommendation:**  \nAllow multi-source explanations **only if**:\n- Each source independently publishes its own explanation fragment\n- EWOS merely aggregates and labels them\n\nEWOS must never synthesize cross-system causality.\n\n---\n\n# 🧱 Additional Governance Tightening (Low Cost, High Value)\n\nThese are **optional but strong**.\n\n### 1. Explicit “No Simulation” Rule\nAdd:\n\n> EWOS MUST NOT simulate, replay, or hypothetically evaluate alternative outcomes (“what would have happened if…”).\n\nThis closes the door on counterfactual logic creeping in later.\n\n---\n\n### 2. Versioned Explanation Schema (Even Conceptually)\nYou already do this everywhere else.\n\nAdd a single sentence:\n\n> Explanation payloads, if published, MUST declare a schema version and be forward-compatible or ignored.\n\nThis prevents silent UI breakage later.\n\n---\n\n### 3. Latency & Staleness Disclaimer\nEWOS explanations may lag real state.\n\nAdd:\n\n> EWOS explanations are best-effort and may reflect the most recently published state, not the current tick-accurate state.\n\nThis avoids players assuming explanations are real-time authoritative truth.\n\n---\n\n# 🚫 Things You Do **NOT** Need\n\nTo be explicit, EWOS does **not** need:\n\n- Determinism envelopes\n- Snapshot IDs\n- Approval systems\n- Safety gating\n- Human review\n- Conflict resolution states\n\nThose would be *anti-signals* that authority is leaking in.\n\n---\n\n# 🧭 Final Verdict\n\n**Conceptually: EWOS is sound, scoped correctly, and safe.**\n\nWith the following minor additions, it is fully hardened:\n\n### Minimal Must-Lock Additions (Recommended)\n1. Pull-only explanation consumption\n2. Named non-authoritative explanation artifact\n3. Explicit handling of “absence of explanation”\n4. Tone/scope restriction (no player judgment)\n5. Aggregation without synthesis\n\nIf you want, I can:\n- Mark this **CONCEPT-LOCKED**\n- Produce a **README-ready EWOS charter**\n- Or formally declare **no further questions / suggestions remain**\n\nJust tell me how you want to close this chat."
+          ]
+        },
+        "create_time": 1769637956.087438,
+        "end_turn": true,
+        "id": "ae79fabb-5ffb-43ed-9bbb-2a9419a23e60",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "dbdfefee-3431-474d-942a-701fa40e3274",
+          "request_id": "3d385908-3b01-492f-a58c-eb1218f759d0",
+          "turn_exchange_id": "99bb912c-2bad-4357-963e-1afacac3d5d5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "f2d3695c-5dc2-4198-8d26-000e509101c7"
+    },
+    "client-created-root": {
+      "children": [
+        "f2d3695c-5dc2-4198-8d26-000e509101c7"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    },
+    "f2d3695c-5dc2-4198-8d26-000e509101c7": {
+      "children": [
+        "ae79fabb-5ffb-43ed-9bbb-2a9419a23e60"
+      ],
+      "id": "f2d3695c-5dc2-4198-8d26-000e509101c7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🧭 EWOS — Explain-Why Overlay System (CONCEPT / OPTIONAL)\n\nEWOS (Explain-Why Overlay System) is a proposed, OPTIONAL player-facing\nexplainability component in the ExosWoW Ultimate Mod Ecosystem.\n\nEWOS provides contextual, human-readable explanations for WHY gameplay\nconditions, behaviors, or outcomes are occurring, without influencing\nthose outcomes.\n\nThis chat exists to park, refine, or discard the concept.\nNo implementation commitment is implied.\n\n---\n\n## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem\nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA / WSA → PEF → Policy → Content → IBS → ABG\n\nEWOS sits OUTSIDE the authority stack as a PRESENTATION / EXPLANATION layer.\n\n---\n\n## INTENDED ROLE (EXPLANATION ONLY)\n\nEWOS explains:\n- why a mode or difficulty context is active (e.g. Hard Mode)\n- why enemy behavior changed or escalated\n- why tuning pressure increased or decreased\n- why certain actions are restricted or modified\n- why the world or encounter feels different\n\nEWOS MAY:\n- surface explanations via tooltips, overlays, side panels, or UI callouts\n- expose read-only explanation APIs for addons and UI mods\n\nEWOS MUST NOT:\n- define facts\n- define policy\n- enforce rules\n- tune gameplay\n- infer intent beyond published explanations\n- override or reinterpret authoritative decisions\n\n---\n\n## GLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT)\n\n1. Non-Authoritative Explainability (LOCKED)\n- EWOS is READ-ONLY and EXPLANATORY.\n- EWOS MUST NOT influence gameplay decisions or outcomes.\n\n2. Standalone + Additive Integration (LOCKED)\n- EWOS MUST be useful as a standalone explainability/UI mod.\n- Integrations with CSA, WSA, PEF, IBS, ABG, or UI addons are explicit\n  and additive.\n- No mod may require EWOS to function.\n\n3. No Reach-In Rule (LOCKED)\n- EWOS consumes published facts, decisions, and signals ONLY.\n- EWOS MUST NOT read or mutate internal state of any mod.\n\n4. Enforcement & Policy Prohibition (LOCKED)\n- EWOS MUST NOT gate, block, or allow any action.\n- EWOS MUST NOT approximate or speculate about policy intent beyond\n  what is explicitly published.\n\n5. Conservative-By-Default Posture (LOCKED)\n- If an explanation cannot be derived from authoritative data,\n  EWOS MUST display “unknown” rather than infer or invent rationale.\n\n6. Dependency Failure Policy (STRICT — LOCKED)\n- EWOS MUST have no HARD dependencies on other ExosWoW mods.\n- OPTIONAL integrations MUST degrade cleanly.\n- Runtime dependency failure is prohibited.\n\n7. Shared Dependency Manifest (LOCKED)\n- EWOS declares consumed explanation sources and exported addon APIs\n  via the shared manifest schema.\n- Silent assumptions of system presence are prohibited.\n\n8. Index Governance (LOCKED)\n- This chat is scoped strictly to EWOS concept and governance.\n- Global assumptions are not re-litigated here.\n- Boundary violations are corrected immediately.\n\n---\n\n## STATUS\n\n- Component: OPTIONAL / UI / EXPLAINABILITY / CONCEPT\n- Authority: NONE\n- Standalone: YES\n- Removable: YES (loss of explanation only)\n\nRemoving EWOS MUST NOT affect gameplay correctness, legality,\nor enforcement."
+          ]
+        },
+        "create_time": 1769637955.806,
+        "end_turn": null,
+        "id": "f2d3695c-5dc2-4198-8d26-000e509101c7",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "3d385908-3b01-492f-a58c-eb1218f759d0",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "99bb912c-2bad-4357-963e-1afacac3d5d5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "12. EWOS — Explain-Why Overlay System",
+  "update_time": 1769638015.64217,
+  "voice": null
+}

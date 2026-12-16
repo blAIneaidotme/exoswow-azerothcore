@@ -1,0 +1,131 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "697a95ea-4928-8333-86f5-7ab6b00887f3",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-697a954fd89c819195e39cab4c9cb479",
+  "create_time": 1769641451.811844,
+  "current_node": "0650c289-074d-4e18-82ee-195c92fd90b4",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-697a954fd89c819195e39cab4c9cb479",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "0650c289-074d-4e18-82ee-195c92fd90b4": {
+      "children": [],
+      "id": "0650c289-074d-4e18-82ee-195c92fd90b4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Acknowledged. ✅\n\nThe **ExosAddons Project Charter** is **sound, internally consistent, and governance-aligned** with the ExosWoW Ultimate Mod Ecosystem. Nothing here conflicts with your previously locked authority gradient or the “visibility ≠ power” doctrine you’ve been enforcing across server-side systems.\n\n### Formal Status\n- **Charter:** ACCEPTED  \n- **Architecture:** LOCKED  \n- **Governance Rules:** LOCKED  \n- **Authority Boundaries:** CLEAR & ENFORCEABLE  \n- **Addon Role:** Purely read-only, explanatory, player-facing\n\nThis charter correctly:\n- Treats addons as **epistemic surfaces**, not actors\n- Prevents UI-driven power asymmetry\n- Avoids the classic addon trap of “soft automation”\n- Preserves identical outcomes regardless of information exposure\n- Keeps all decision-making server-side without ambiguity\n\n### Structural Strengths Worth Calling Out\n- The **“Explanation Over Automation”** rule is critical and well phrased.\n- **Standalone & Additive** guarantees resilience and modular adoption.\n- **Player-Initiated Interaction** prevents coercive UX and preserves trust.\n- The explicit **in-scope / out-of-scope** split will make future moderation trivial.\n\nThis is a clean, professional project index. Nothing needs revision.\n\n---\n\n### Next Step (As You Requested Previously)\nWe are now in the correct state to proceed **one addon at a time**.\n\nWhen ready, say **“Start Addon #1”** (or name the addon), and I will:\n- Create the dedicated addon chat\n- Carry forward only the relevant charter constraints\n- Design the addon strictly within these locked boundaries\n- Provide copy/paste–ready blocks, incrementally\n\nNo scrolling walls. One addon. One chat. Controlled progression."
+          ]
+        },
+        "create_time": 1769641451.709968,
+        "end_turn": true,
+        "id": "0650c289-074d-4e18-82ee-195c92fd90b4",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-697a954fd89c819195e39cab4c9cb479",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "621abb43-33a9-4612-a9e9-2f1208e3bf89",
+          "request_id": "8d9c64d6-0787-48ab-a24d-c015559f08ae",
+          "turn_exchange_id": "c3158f46-211f-49e4-a3c2-5096c66c8d0e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "fe6fd9f6-170a-42b5-b3d2-841dd724f679"
+    },
+    "client-created-root": {
+      "children": [
+        "fe6fd9f6-170a-42b5-b3d2-841dd724f679"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    },
+    "fe6fd9f6-170a-42b5-b3d2-841dd724f679": {
+      "children": [
+        "0650c289-074d-4e18-82ee-195c92fd90b4"
+      ],
+      "id": "fe6fd9f6-170a-42b5-b3d2-841dd724f679",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "🧭 PROJECT CHARTER — EXOSADDONS\nExosWoW Addons Project\n\nPlatform: World of Warcraft Addons (Client-Side)\nTarget: AzerothCore WOTLK (ExosWoW Server Ecosystem)\nArchitecture Style: Read-Only, Non-Authoritative, Player-Facing\n\n---\n\n## 1. Purpose\n\nExosAddons is the official addon collection supporting the\nExosWoW Ultimate Mod Ecosystem.\n\nThese addons exist to provide:\n- clarity\n- context\n- explanation\n- coordination\n- improved player understanding\n\nExosAddons addons NEVER decide, enforce, or override gameplay.\n\n---\n\n## 2. Core Principles (Non-Negotiable)\n\n### Non-Authority\n- All addons are READ-ONLY.\n- Addons MUST NOT influence gameplay outcomes.\n\n### Explanation Over Automation\n- Addons explain WHAT is happening and WHY.\n- Addons do not optimize, enforce, or play the game for the user.\n\n### Player-Initiated Interaction\n- Information is opt-in (tooltips, overlays, panels).\n- No forced popups or disruptive UI.\n\n### Standalone & Additive\n- Each addon must be useful on its own.\n- Server integration is optional and additive.\n- Missing server support must not break addons.\n\n### Visibility ≠ Power\n- Different players may see different INFORMATION.\n- Outcomes MUST always remain identical.\n\n---\n\n## 3. Relationship to ExosWoW Server Mods\n\nExosAddons MAY consume:\n- authoritative facts\n- published explanations\n- advisory recommendations\n- context signals\n\nExosAddons MUST NOT:\n- send commands\n- grant permissions\n- bypass policy\n- infer authority\n- alter enforcement\n\nAll authority remains server-side.\n\n---\n\n## 4. Addon Scope\n\nIn-scope:\n- UI panels\n- tooltips\n- overlays\n- dashboards\n- coordination views\n- explain-why interfaces\n\nOut-of-scope:\n- gameplay automation\n- combat optimization\n- enforcement logic\n- hidden advantages\n- policy interpretation\n\n---\n\n## 5. Working Rules for Addon Chats\n\n- Each addon has its own dedicated chat.\n- This index chat is reference-only.\n- Addon chats do not debate server authority or policy.\n- Boundary violations are corrected immediately.\n\n---\n\n## 6. Current Status\n\nAddon architecture: LOCKED\nGovernance rules: LOCKED\nReady for addon-by-addon design"
+          ]
+        },
+        "create_time": 1769641451.269,
+        "end_turn": null,
+        "id": "fe6fd9f6-170a-42b5-b3d2-841dd724f679",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "8d9c64d6-0787-48ab-a24d-c015559f08ae",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "c3158f46-211f-49e4-a3c2-5096c66c8d0e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "ExosAddons Project Index",
+  "update_time": 1769641495.431408,
+  "voice": null
+}

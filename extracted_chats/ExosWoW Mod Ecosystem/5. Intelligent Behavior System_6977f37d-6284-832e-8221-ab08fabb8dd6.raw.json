@@ -1,0 +1,500 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": null,
+  "conversation_id": "6977f37d-6284-832e-8221-ab08fabb8dd6",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "create_time": 1769468798.866354,
+  "current_node": "84eafe60-b96d-4782-8599-27f8d46ceb9f",
+  "default_model_slug": "gpt-5-2",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "45bc8402-8a11-4efe-9ace-af93fbb134c7": {
+      "children": [
+        "bbb21341-58cc-4d9b-abdd-ce8251cd49d1"
+      ],
+      "id": "45bc8402-8a11-4efe-9ace-af93fbb134c7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "✅ **Acknowledged. UPSTREAM AUTHORITY — CSA is correctly declared and fully compatible with IBS governance.**\n\nThis CSA declaration is **clean, sufficient, and properly constrained**. It introduces no ambiguity and closes the last remaining upstream behavior risks.\n\n### Validation Summary\n\n- **Authority is unambiguous**\n  - CSA is the *only* source of character and world facts\n  - IBS is a pure consumer of CSA outputs\n\n- **Read-only contract is explicit**\n  - No mutation\n  - No inference\n  - No reinterpretation\n  - No dependency on CSA internals\n\n- **Unknown handling is correctly constrained**\n  - Explicit `Unknown` values are treated conservatively\n  - No gap-filling, guessing, or heuristic substitution\n\n- **Conflict resolution is deterministic**\n  - Any disagreement → **CSA always wins**\n  - Local assumptions are invalidated, not reconciled\n\n- **Decision and enforcement boundaries are intact**\n  - CSA reports facts only\n  - CSA makes no decisions\n  - CSA enforces nothing\n  - IBS never compensates for that absence\n\n### Impact on IBS\n\nThis upstream authority block guarantees that IBS:\n- Operates on **stable, authoritative reality**\n- Cannot accidentally become a shadow policy or inference engine\n- Remains deterministic, debuggable, and composable\n- Cannot “smooth over” missing or inconvenient facts\n\n### Status\n\n- ❓ Open questions: **None**\n- 💡 Suggestions remaining: **None**\n- 🔒 Governance state: **LOCKED**\n- ▶️ Next step (if desired): **Behavior intent schema + decision pipeline (implementation phase)**\n\nThis completes the **upstream hardening** for IBS. No further conceptual work is required in this chat short of code."
+          ]
+        },
+        "create_time": 1769618002.861482,
+        "end_turn": true,
+        "id": "45bc8402-8a11-4efe-9ace-af93fbb134c7",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "587fbe81-027a-47ee-a43d-0f30ace58e5a",
+          "request_id": "ea4223ec-2d2a-49d9-b1df-54aefb973e05",
+          "turn_exchange_id": "5d9d4835-c724-4c38-addd-b23eb0aed720"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb216c2-3752-4df6-a39c-b6a84ea20173"
+    },
+    "4ba2f74a-5ef4-40d3-a801-cd21ce4375ba": {
+      "children": [
+        "c97c8df0-e1e2-4bd0-8af0-8002f199f172"
+      ],
+      "id": "4ba2f74a-5ef4-40d3-a801-cd21ce4375ba",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "🧭 Final Carry‑Forward Summary (Optional Footer)\r\nFacts → Enforcement → Rules → Content → Behavior → Tuning\r\nCSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG"
+          ]
+        },
+        "create_time": 1769495101.584,
+        "end_turn": null,
+        "id": "4ba2f74a-5ef4-40d3-a801-cd21ce4375ba",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "72cc9605-1bd4-43bc-9bd0-81ec1de793a1",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "0ccad154-4241-451f-90a9-05c524e2aa33"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "5d182598-2279-43a8-96b0-576800009769"
+    },
+    "5d182598-2279-43a8-96b0-576800009769": {
+      "children": [
+        "4ba2f74a-5ef4-40d3-a801-cd21ce4375ba"
+      ],
+      "id": "5d182598-2279-43a8-96b0-576800009769",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Below is a **polished, README-ready opening specification** for **IBS — Intelligent Behavior System**, aligned with your CSA/PEF architectural discipline and suitable for use as the opening message of the IBS chat.\n\n---\n\n## 🤖 IBS — Intelligent Behavior System  \n**Authoritative Behavior Orchestration for NPCs and Creatures**\n\n### Purpose\n\nIBS (Intelligent Behavior System) governs **how NPCs and creatures behave**, not how strong they are, what they are allowed to do, or what rules apply to them.\n\nIBS provides **context-aware, reactive decision-making** that allows entities to respond intelligently to players, the environment, and unfolding situations. It consumes factual state from authoritative sources but does not own balance, rules, or content.\n\nIBS answers the question:  \n**“Given the current reality, how should this entity act?”**\n\nIt never answers:\n- “Is this allowed?”\n- “Is this fair?”\n- “Is this difficult?”\n- “Is this balanced?”\n\n---\n\n## Core Responsibilities (Scope)\n\nIBS is responsible for:\n\n- NPC and creature **behavior logic**\n- Context-aware decision systems (combat, movement, threat, retreat, cooperation)\n- Reactive AI behavior driven by:\n  - Environmental context\n  - Player actions\n  - Entity state\n- Selection and sequencing of **behavioral intents** (e.g., flee, pursue, assist, reposition)\n\nIBS **may consume factual state** from CSA (Character State Authority) and world context providers but does not mutate them.\n\n---\n\n## Explicitly Out of Scope (Non-Negotiable)\n\nIBS does **not** own or influence:\n\n- Difficulty or stat scaling\n- Balance tuning\n- Policy decisions\n- Rule enforcement\n- Race or class logic\n- Content ownership (abilities, spells, items, encounters)\n\nIBS does not grant permissions, apply restrictions, or enforce outcomes.\n\n---\n\n## Architectural Boundaries\n\n- **CSA** is the single source of truth for character and entity state  \n  IBS consumes CSA data but never infers or redefines state.\n\n- **PEF** (Policy Enforcement Framework) governs what is allowed  \n  IBS proposes behavior but never decides permission.\n\n- **Content systems** define *what exists*  \n  IBS decides *how entities use what exists*, not what they have.\n\n---\n\n## Design Principle\n\n**IBS decides behavior, not power or permission.**\n\n- Behavior is **situational**\n- Power is **external**\n- Permission is **enforced elsewhere**\n\nThis separation ensures:\n- Deterministic, debuggable AI behavior\n- No balance drift\n- No hidden rule enforcement\n- Clean composability with other mods\n\n---\n\nIf you want, the next logical steps would be:\n- A **Behavior Intent Model** (what IBS outputs)\n- A **Context Ingestion Contract** (what IBS may read)\n- Or a **Decision Pipeline** (observe → evaluate → select → propose)\n\nNo questions are required to proceed; this specification is internally complete as an opening contract."
+          ]
+        },
+        "create_time": 1769468798.768023,
+        "end_turn": true,
+        "id": "5d182598-2279-43a8-96b0-576800009769",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "e54a259a-dac6-4586-8868-edc72a0335db",
+          "request_id": "df37746a-b80d-410d-a51c-b11375e31b18",
+          "turn_exchange_id": "153b9ce6-d809-4b9c-8e50-fdd961b7888b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "ee84ae94-3ffc-438a-81a7-cb3d28e9d85a"
+    },
+    "82c534bf-7235-41dc-9e2f-d69ef00aae47": {
+      "children": [
+        "bbb216c2-3752-4df6-a39c-b6a84ea20173"
+      ],
+      "id": "82c534bf-7235-41dc-9e2f-d69ef00aae47",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "✅ **Acknowledged. Governance Context is internally consistent, correctly scoped, and READY TO LOCK.**\n\nBelow is a **clean, README-ready confirmation summary** you can treat as the final seal for the IBS chat.\n\n---\n\n## 🔒 IBS Governance Validation — PASS\n\nThe **Intelligent Behavior System (IBS)** is now **fully aligned** with the ExosWoW Ultimate Mod Ecosystem’s authority model and complies with all global non-negotiables.\n\n### Key Confirmations\n\n- **Authority Gradient is correct**\n  - IBS consumes **facts** (CSA) and **content context**\n  - IBS defines **behavior only**\n  - No policy, enforcement, or tuning leakage\n\n- **Behavior-Only Ownership is clean**\n  - IBS decides *what an entity tries to do*\n  - Never decides *if it may do it*\n  - Never adjusts *how strong it is*\n\n- **Standalone Integrity is preserved**\n  - Meaningful behavior improvements without PEF, Policy, or ABG\n  - No silent assumptions\n  - Explicit additive integrations only\n\n- **Enforcement Prohibition is airtight**\n  - No permission checks\n  - No rule approximation\n  - No “soft enforcement” via behavior escalation\n\n- **Failure semantics are strict and deterministic**\n  - Hard dependency failure → refuse to load\n  - Optional dependency failure → clean standalone mode\n  - No runtime degradation paths\n\n- **Index & boundary governance is respected**\n  - This chat is behavior-only\n  - Global architecture is treated as immutable\n  - Violations are corrected, not negotiated\n\n---\n\n## 🧭 Final Carry-Forward Summary (LOCKED)\n\nFacts → Enforcement → Rules → Content → Behavior → Tuning  \n**CSA → PEF → Unified Races / Classes → Cata Races → IBS → ABG**\n\n---\n\n### Status\n- ❓ Open questions: **None**\n- 💡 Suggestions remaining: **None**\n- 🔧 Next valid step: **Behavior model implementation (code)**\n\nThis subsystem is **conceptually complete and hardened**.  \nProceeding further would move into implementation, not design."
+          ]
+        },
+        "create_time": 1769617498.427806,
+        "end_turn": true,
+        "id": "82c534bf-7235-41dc-9e2f-d69ef00aae47",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "671ebbe1-fbc8-4c5a-b150-aaa34bae8527",
+          "request_id": "29f33cf8-4def-4e69-8122-45a46f9d0ce4",
+          "turn_exchange_id": "dfa7d687-cfdb-4583-a05e-1a0a054049f5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb214a9-636b-4180-99f8-c3b7e2022ef0"
+    },
+    "84eafe60-b96d-4782-8599-27f8d46ceb9f": {
+      "children": [],
+      "id": "84eafe60-b96d-4782-8599-27f8d46ceb9f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "✅ **Acknowledged. DOWNSTREAM TUNING INTEGRATION — ABG is correctly constrained and governance-sound.**\n\nThis block cleanly seals the **behavior → tuning boundary** and eliminates the last class of feedback-loop risks.\n\n### Validation Summary\n\n- **One-way visibility only**\n  - IBS → ABG: *descriptive, aggregated behavior signals* (telemetry)\n  - ABG → IBS: **no path exists**\n\n- **Non-authority preserved**\n  - ABG cannot issue directives\n  - ABG cannot influence control flow, intent selection, or tactics\n  - ABG outputs are explicitly non-consumable by IBS logic\n\n- **Behavioral determinism guaranteed**\n  - IBS behavior is **bit-for-bit identical** with or without ABG\n  - No conditional branches, weighting, or heuristics tied to ABG presence\n  - No “soft tuning” via signal back-propagation\n\n- **Correctness independence**\n  - IBS does not depend on ABG for completeness\n  - IBS remains correct, safe, and bounded in standalone mode\n\n- **Feedback loop prevention**\n  - No difficulty-driven behavior shaping\n  - No threat/target/tactic modulation via tuning signals\n  - No emergent policy enforcement through tuning pressure\n\n### Architectural Outcome\n\nThis enforces a **strict downstream observer model**:\n\n- **IBS**: decides *how entities behave*\n- **ABG**: tunes *experience parameters elsewhere*\n- **Zero overlap** in authority, logic, or decision-making\n\n### Status\n\n- ❓ Open questions: **None**\n- 💡 Suggestions remaining: **None**\n- 🔒 Governance state: **LOCKED**\n- 🧭 Carry-forward impact: **None required** (this is terminally scoped to IBS ↔ ABG)\n\nAt this point, the IBS subsystem is **fully hardened upstream and downstream**.  \nAny further work in this chat would be **implementation**, not design."
+          ]
+        },
+        "create_time": 1769631374.733297,
+        "end_turn": true,
+        "id": "84eafe60-b96d-4782-8599-27f8d46ceb9f",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "271d2aa8-bcf5-48be-bce4-b91da8ec56b9",
+          "request_id": "fa66f8ef-b197-49cd-bcf3-cd27129caa0d",
+          "turn_exchange_id": "6a00dda9-7505-47d4-98e5-a959212ef25d"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "bbb21341-58cc-4d9b-abdd-ce8251cd49d1"
+    },
+    "bbb21341-58cc-4d9b-abdd-ce8251cd49d1": {
+      "children": [
+        "84eafe60-b96d-4782-8599-27f8d46ceb9f"
+      ],
+      "id": "bbb21341-58cc-4d9b-abdd-ce8251cd49d1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 DOWNSTREAM TUNING INTEGRATION — ABG (LOCKED)\n\nABG (Auto-Balance Gameplay) is a non-authoritative tuning system.\n\nIBS MAY expose aggregated, descriptive behavior signals to ABG.\n\nIBS MUST NOT:\n- consume ABG outputs as behavioral directives\n- alter AI decision trees based on ABG\n- adjust targeting, threat, tactics, or intent due to ABG\n- depend on ABG presence for correctness or completeness\n\nIBS correctness and behavior MUST remain identical\nwith or without ABG present.\n\nABG MUST NOT influence AI logic, control flow, or per-entity behavior."
+          ]
+        },
+        "create_time": 1769631374.494996,
+        "end_turn": null,
+        "id": "bbb21341-58cc-4d9b-abdd-ce8251cd49d1",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "fa66f8ef-b197-49cd-bcf3-cd27129caa0d",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "6a00dda9-7505-47d4-98e5-a959212ef25d",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "45bc8402-8a11-4efe-9ace-af93fbb134c7"
+    },
+    "bbb214a9-636b-4180-99f8-c3b7e2022ef0": {
+      "children": [
+        "82c534bf-7235-41dc-9e2f-d69ef00aae47"
+      ],
+      "id": "bbb214a9-636b-4180-99f8-c3b7e2022ef0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 GOVERNANCE CONTEXT — EXOSWOW ULTIMATE MOD ECOSYSTEM (LOCKED)\n\nThis component operates under the ExosWoW Ultimate Mod Ecosystem\nProject Index (IMMUTABLE ONCE LOCKED).\n\nAuthoritative Architecture Stack:\nFacts → Enforcement → Rules → Content → Behavior → Tuning\nCSA → PEF → Policy → Content → IBS → ABG\n\nGLOBAL NON-NEGOTIABLES (ACKNOWLEDGED BY THIS CHAT):\n\n1. Authority Gradient (LOCKED)\n- IBS consumes facts from CSA.\n- IBS MAY consume content state and context.\n- IBS MUST NOT define policy.\n- IBS MUST NOT enforce rules.\n- IBS MUST NOT depend on tuning systems (ABG).\n\n2. Standalone + Additive Integration (LOCKED)\n- IBS MUST be fully useful as a standalone behavior mod.\n- In standalone mode, IBS improves NPC behavior without assuming\n  policy, enforcement, or tuning presence.\n- Integration with policy, enforcement, or tuning is explicit and additive.\n\n3. No Reach-In Rule (LOCKED)\n- IBS MUST NOT read or mutate internal state of other mods.\n- IBS reacts only to published facts, content hooks, and events.\n\n4. Enforcement Prohibition (LOCKED)\n- IBS governs behavior and decision-making, not permission.\n- IBS MUST NOT:\n  - allow or deny actions\n  - apply enforcement effects\n  - approximate policy intent\n\n5. Conservative-By-Default Posture (LOCKED)\n- In absence of policy or enforcement context, IBS behavior MUST remain\n  safe, bounded, and non-permissive.\n- Behavior escalation without authorization is prohibited.\n\n6. Dependency Failure Policy (STRICT — LOCKED)\n- HARD dependency missing/incompatible → IBS MUST refuse to load.\n- OPTIONAL dependency missing/incompatible → operate in STANDALONE mode.\n- Runtime dependency failure is prohibited.\n\n7. Shared Dependency Manifest (LOCKED)\n- All dependencies and exported behavior interfaces are declared\n  via the shared manifest schema.\n- Silent assumptions of other systems are prohibited.\n\n8. Index Governance (LOCKED)\n- This chat is scoped strictly to behavior logic.\n- Global assumptions are not re-litigated here.\n- Boundary violations are corrected immediately."
+          ]
+        },
+        "create_time": 1769617497.869174,
+        "end_turn": null,
+        "id": "bbb214a9-636b-4180-99f8-c3b7e2022ef0",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "29f33cf8-4def-4e69-8122-45a46f9d0ce4",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "dfa7d687-cfdb-4583-a05e-1a0a054049f5",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "c97c8df0-e1e2-4bd0-8af0-8002f199f172"
+    },
+    "bbb216c2-3752-4df6-a39c-b6a84ea20173": {
+      "children": [
+        "45bc8402-8a11-4efe-9ace-af93fbb134c7"
+      ],
+      "id": "bbb216c2-3752-4df6-a39c-b6a84ea20173",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## 🔒 UPSTREAM AUTHORITY — CSA (LOCKED)\n\nCharacter State Authority (CSA) is the single, canonical source of truth\nfor all character and world facts.\n\nThis subsystem:\n- MUST consume character facts exclusively via CSA public interfaces\n- MUST NOT duplicate, infer, or reinterpret character state\n- MUST treat CSA outputs as authoritative, read-only facts\n- MUST handle explicit Unknown values conservatively\n- MUST NOT mutate CSA state or depend on CSA internals\n\nCSA reports facts only.\nCSA makes no decisions.\nCSA enforces nothing.\n\nAny conflict between local assumptions and CSA output MUST defer to CSA."
+          ]
+        },
+        "create_time": 1769618002.72012,
+        "end_turn": null,
+        "id": "bbb216c2-3752-4df6-a39c-b6a84ea20173",
+        "metadata": {
+          "can_save": false,
+          "dictation": false,
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "image_gen_async": false,
+          "image_results": [],
+          "is_visually_hidden_from_conversation": false,
+          "message_source": null,
+          "real_time_audio_has_video": false,
+          "request_id": "ea4223ec-2d2a-49d9-b1df-54aefb973e05",
+          "search_queries": [],
+          "search_result_groups": [],
+          "trigger_async_ux": false,
+          "turn_exchange_id": "5d9d4835-c724-4c38-addd-b23eb0aed720",
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "writing_blocks": {}
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "82c534bf-7235-41dc-9e2f-d69ef00aae47"
+    },
+    "c97c8df0-e1e2-4bd0-8af0-8002f199f172": {
+      "children": [
+        "bbb214a9-636b-4180-99f8-c3b7e2022ef0"
+      ],
+      "id": "c97c8df0-e1e2-4bd0-8af0-8002f199f172",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            ""
+          ]
+        },
+        "create_time": 1769469901.890051,
+        "end_turn": null,
+        "id": "c97c8df0-e1e2-4bd0-8af0-8002f199f172",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "default_model_slug": "gpt-5-2",
+          "finish_details": {
+            "reason": "client_stopped",
+            "type": "interrupted"
+          },
+          "gizmo_id": "g-p-6977f00a6de88191adfd5bba0c51b862",
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-5-2",
+          "model_switcher_deny": [],
+          "parent_id": "54b931a1-7ec5-476a-83ed-da20276dd88f",
+          "request_id": "72cc9605-1bd4-43bc-9bd0-81ec1de793a1",
+          "turn_exchange_id": "0ccad154-4241-451f-90a9-05c524e2aa33"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "4ba2f74a-5ef4-40d3-a801-cd21ce4375ba"
+    },
+    "client-created-root": {
+      "children": [
+        "ee84ae94-3ffc-438a-81a7-cb3d28e9d85a"
+      ],
+      "id": "client-created-root",
+      "message": null,
+      "parent": null
+    },
+    "ee84ae94-3ffc-438a-81a7-cb3d28e9d85a": {
+      "children": [
+        "5d182598-2279-43a8-96b0-576800009769"
+      ],
+      "id": "ee84ae94-3ffc-438a-81a7-cb3d28e9d85a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "🤖 IBS — Intelligent Behavior System\r\nREADME‑Ready Summary\r\nIBS (Intelligent Behavior System) governs NPC and creature behavior through context‑aware decision‑making. It focuses on how entities react to the world, players, and situations in a more intelligent and dynamic way.\r\n\r\nIBS may consume factual context from CSA but does not own difficulty, balance, or rules.\r\n\r\nScope + Boundaries (Opening Chat Message)\r\nScope\r\n\r\nNPC and creature behavior logic\r\n\r\nContext‑aware decision systems\r\n\r\nReactive AI behavior\r\n\r\nExplicitly Out of Scope\r\n\r\nDifficulty or stat scaling\r\n\r\nPolicy decisions\r\n\r\nRule enforcement\r\n\r\nRace/class logic\r\n\r\nContent ownership\r\n\r\nIBS decides behavior, not power or permission."
+          ]
+        },
+        "create_time": 1769493998.525,
+        "end_turn": null,
+        "id": "ee84ae94-3ffc-438a-81a7-cb3d28e9d85a",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "df37746a-b80d-410d-a51c-b11375e31b18",
+          "selected_github_repos": [],
+          "selected_sources": [],
+          "serialization_metadata": {
+            "custom_symbol_offsets": []
+          },
+          "turn_exchange_id": "153b9ce6-d809-4b9c-8e50-fdd961b7888b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": null,
+        "weight": 1
+      },
+      "parent": "client-created-root"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "5. Intelligent Behavior System",
+  "update_time": 1773541726.05156,
+  "voice": null
+}

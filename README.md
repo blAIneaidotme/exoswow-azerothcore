@@ -9,6 +9,8 @@ This repository preserves conversation evidence and will become the consolidated
 - [Extracted historical chats](extracted_chats/) — 45 paired Markdown/raw JSON conversations at initial import, organized by historical project folders.
 - [Source inventory](reconciliation/SOURCE_INVENTORY.md) — pinned Git trees and file-level identities.
 - [Initial reconciliation findings](reconciliation/INITIAL_FINDINGS.md) — early evidence and unresolved authority boundary.
+- [Ultimate Mod Ecosystem index reconciliation](reconciliation/ultimate-index/FINDINGS.md) — recovered 25-component concept catalog, 12-addon catalog, and unresolved architectural boundaries.
+- [Recovered index blocks](reconciliation/ultimate-index/RECOVERED_BLOCKS.md) — 23 historical governance/concept blocks and 12 narrative artifacts, pinned to source nodes.
 - [Project status](PROJECT_STATUS.md).
 
 Original repositories remain independent evidence sources:

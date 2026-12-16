@@ -2,7 +2,7 @@
 
 Consolidation and historical reconciliation workspace for Blaine Smith's AzerothCore and ExosWoW projects.
 
-This repository preserves conversation evidence and will become the consolidated project only after component boundaries, dependencies, historical variants and existing implementations have been reconciled. It is not presently a merged or deployable server.
+The first historical pass is complete: 45 paired conversations and 22 corresponding older operational export variants reconciled. This repository preserves source evidence and proposed component boundaries. It is not yet a merged or deployable server; the [proposed consolidation plan](reconciliation/CONSOLIDATION_PLAN.md) requires owner review before source/history migration.
 
 ## Sources
 
@@ -14,6 +14,7 @@ This repository preserves conversation evidence and will become the consolidated
 - [Server mod concept and contract reconciliation](reconciliation/mod-ecosystem/) — 17 dedicated conversations, including CSA, PEF, Unified Races / Classes, Cata Races, IBS, ABG, and optional authority, explanation, telemetry, UI and transport concepts.
 - [Addon reconciliation](reconciliation/addons/) — four conversations; ExosAddons charter, ExosInsight, and both MyGrid histories with 98 fenced artifacts plus directly pasted Core.lua.
 - [Operational conversation reconciliation](reconciliation/operational/) — historical realm builds, AHBot/derived realms, launcher and control-plane development, source variant comparison, historical file-creation payloads and sanitized recovery records.
+- [Proposed modular monorepo structure and migration gates](reconciliation/CONSOLIDATION_PLAN.md).
 - [Project status](PROJECT_STATUS.md).
 
 Original repositories remain independent evidence sources:

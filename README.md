@@ -1,0 +1,22 @@
+# ExosWoW — AzerothCore
+
+Consolidation and historical reconciliation workspace for Blaine Smith's AzerothCore and ExosWoW projects.
+
+This repository preserves conversation evidence and will become the consolidated project only after component boundaries, dependencies, historical variants and existing implementations have been reconciled. It is not presently a merged or deployable server.
+
+## Sources
+
+- [Extracted historical chats](extracted_chats/) — 45 paired Markdown/raw JSON conversations at initial import, organized by historical project folders.
+- [Source inventory](reconciliation/SOURCE_INVENTORY.md) — pinned Git trees and file-level identities.
+- [Initial reconciliation findings](reconciliation/INITIAL_FINDINGS.md) — early evidence and unresolved authority boundary.
+- [Project status](PROJECT_STATUS.md).
+
+Original repositories remain independent evidence sources:
+- [blaine-azerothcore](https://github.com/blainesmith33/blaine-azerothcore)
+- [mod-compainion](https://github.com/blainesmith33/mod-compainion)
+- [blaine-compainion-control](https://github.com/blainesmith33/blaine-compainion-control)
+- [mod_ultimate](https://github.com/blainesmith33/mod_ultimate)
+
+## Reconciliation policy
+
+Preserve source exports, historical variants, provenance, implementation evidence and unresolved contradictions. Do not assume a more recent export supersedes an older one. Distinguish intended features from verified implementation. No final monorepo layout or retirement of the original repositories until the reconciliation and migration plan are reviewed.

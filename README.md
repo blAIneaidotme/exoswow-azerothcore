@@ -11,6 +11,8 @@ This repository preserves conversation evidence and will become the consolidated
 - [Initial reconciliation findings](reconciliation/INITIAL_FINDINGS.md) — early evidence and unresolved authority boundary.
 - [Ultimate Mod Ecosystem index reconciliation](reconciliation/ultimate-index/FINDINGS.md) — recovered 25-component concept catalog, 12-addon catalog, and unresolved architectural boundaries.
 - [Recovered index blocks](reconciliation/ultimate-index/RECOVERED_BLOCKS.md) — 23 historical governance/concept blocks and 12 narrative artifacts, pinned to source nodes.
+- [Server mod concept and contract reconciliation](reconciliation/mod-ecosystem/) — 17 dedicated conversations, including CSA, PEF, Unified Races / Classes, Cata Races, IBS, ABG, and optional authority, explanation, telemetry, UI and transport concepts.
+- [Addon reconciliation](reconciliation/addons/) — four conversations; ExosAddons charter, ExosInsight, and both MyGrid histories with 98 fenced artifacts plus directly pasted Core.lua.
 - [Project status](PROJECT_STATUS.md).
 
 Original repositories remain independent evidence sources:
